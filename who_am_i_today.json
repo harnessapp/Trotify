@@ -1,53 +1,53 @@
 {
-  "date": "2026-11-29",
-  "puzzle_number": 59,
-  "type": "HORSE",
-  "answer": "Rocketon",
+  "date": "2026-11-30",
+  "puzzle_number": 60,
+  "type": "TRAINER",
+  "answer": "Tyrone Abela",
   "stats": {
-    "starts": 90,
-    "wins": 9,
-    "places": 24
+    "recent_starts": 170,
+    "recent_wins": 17,
+    "horses": 25
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 90 race starts.",
+      "text": "My stable has had 170 race starts in the past 12 months.",
       "difficulty": 15,
-      "source": "career_starts",
-      "revealed_letters": 0,
-      "name_pattern": "_ _ _ _ _ _ _ _"
+      "source": "recent_starts",
+      "revealed_letters": 1,
+      "name_pattern": "T _ _ _ _ _    _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "All of my recorded starts have been in New South Wales.",
-      "difficulty": 35,
-      "source": "state",
-      "revealed_letters": 1,
-      "name_pattern": "R _ _ _ _ _ _ _"
+      "text": "I've trained 17 winners in the past 12 months.",
+      "difficulty": 40,
+      "source": "recent_wins",
+      "revealed_letters": 2,
+      "name_pattern": "T _ _ _ _ _    A _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Penrith, Bankstown, Goulburn.",
+      "text": "The track where I've had the most runners in the past 12 months is Melton.",
       "difficulty": 55,
-      "source": "winning_tracks",
-      "revealed_letters": 2,
-      "name_pattern": "R _ _ K _ _ _ _"
+      "source": "favourite_venue",
+      "revealed_letters": 3,
+      "name_pattern": "T _ _ _ _ E    A _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer John Micallef.",
-      "difficulty": 75,
-      "source": "trainer",
-      "revealed_letters": 3,
-      "name_pattern": "R _ _ K _ T _ _"
+      "text": "The driver used most often by my stable recently is Chris Alford.",
+      "difficulty": 70,
+      "source": "favourite_driver",
+      "revealed_letters": 4,
+      "name_pattern": "T _ _ _ _ E    A B _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Penrith on 19 November 2026, where I finished 9th for trainer John Micallef and driver Lucas Bucca.",
+      "text": "My first name is Tyrone. ",
       "difficulty": 95,
-      "source": "last_start",
-      "revealed_letters": 4,
-      "name_pattern": "R _ C K _ T _ _"
+      "source": "first_name",
+      "revealed_letters": 5,
+      "name_pattern": "T _ _ O _ E    A B _ _ _"
     }
   ]
 }
