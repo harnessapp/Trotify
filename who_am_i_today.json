@@ -1,53 +1,53 @@
 {
-  "date": "2026-11-30",
-  "puzzle_number": 60,
+  "date": "2026-12-01",
+  "puzzle_number": 61,
   "type": "TRAINER",
-  "answer": "Tyrone Abela",
+  "answer": "Steve Lukac",
   "stats": {
-    "recent_starts": 170,
-    "recent_wins": 17,
-    "horses": 25
+    "recent_starts": 50,
+    "recent_wins": 5,
+    "horses": 7
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "My stable has had 170 race starts in the past 12 months.",
+      "text": "My stable has had 50 race starts in the past 12 months.",
       "difficulty": 15,
       "source": "recent_starts",
       "revealed_letters": 1,
-      "name_pattern": "T _ _ _ _ _    _ _ _ _ _"
+      "name_pattern": "S _ _ _ _    _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've trained 17 winners in the past 12 months.",
+      "text": "I've trained 5 winners in the past 12 months.",
       "difficulty": 40,
       "source": "recent_wins",
       "revealed_letters": 2,
-      "name_pattern": "T _ _ _ _ _    A _ _ _ _"
+      "name_pattern": "S _ _ _ _    L _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "The track where I've had the most runners in the past 12 months is Melton.",
+      "text": "The track where I've had the most runners in the past 12 months is Hobart.",
       "difficulty": 55,
       "source": "favourite_venue",
       "revealed_letters": 3,
-      "name_pattern": "T _ _ _ _ E    A _ _ _ _"
+      "name_pattern": "S _ _ _ E    L _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "The driver used most often by my stable recently is Chris Alford.",
+      "text": "The driver used most often by my stable recently is Luke Alcorn.",
       "difficulty": 70,
       "source": "favourite_driver",
       "revealed_letters": 4,
-      "name_pattern": "T _ _ _ _ E    A B _ _ _"
+      "name_pattern": "S _ _ _ E    L U _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Tyrone. ",
+      "text": "My first name is Steve. ",
       "difficulty": 95,
       "source": "first_name",
       "revealed_letters": 5,
-      "name_pattern": "T _ _ O _ E    A B _ _ _"
+      "name_pattern": "S _ E _ E    L U _ _ _"
     }
   ]
 }
