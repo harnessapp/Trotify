@@ -8,3 +8,6 @@ publish_trotify_log.txt
 
 data/*
 !data/first100.json
+
+!data/horse_h2h/
+!data/horse_h2h/*.json
