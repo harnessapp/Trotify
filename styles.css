@@ -12622,3 +12622,181 @@ body.legal-modal-open {
     border-color: #174a70;
     color: white;
 }
+
+/* =========================================================
+   HORSE HEAD-TO-HEAD POPUPS
+   ========================================================= */
+
+#horseH2HPopup,
+#individualH2HPopup,
+#h2hHistoryPopup {
+    position: fixed !important;
+    inset: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+
+/* Popup stacking order */
+
+#horseH2HPopup {
+    z-index: 1000000 !important;
+}
+
+#individualH2HPopup {
+    z-index: 1000001 !important;
+}
+
+#h2hHistoryPopup {
+    z-index: 1000002 !important;
+}
+
+
+/* Shared popup dimensions */
+
+#horseH2HPopup .hra-popup,
+#individualH2HPopup .hra-popup,
+#h2hHistoryPopup .hra-popup {
+    position: relative !important;
+
+    width: 100% !important;
+    max-height: 85vh !important;
+    max-height: 85dvh !important;
+
+    margin: 0 !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    overscroll-behavior: contain;
+}
+
+
+/* Individual popup widths */
+
+#horseH2HPopup .hra-popup {
+    max-width: 560px !important;
+}
+
+#individualH2HPopup .hra-popup {
+    max-width: 420px !important;
+}
+
+#h2hHistoryPopup .hra-popup {
+    max-width: 600px !important;
+}
+
+
+/* Popup headings */
+
+#horseH2HPopup h3,
+#individualH2HPopup h3,
+#h2hHistoryPopup h3 {
+    margin: 0 !important;
+    font-size: 16px !important;
+}
+
+
+/* Clickable horse numbers */
+
+#horseH2HPopup [data-h2h-horse] {
+    transition: transform 0.15s ease;
+}
+
+#horseH2HPopup [data-h2h-horse]:hover {
+    transform: scale(1.12);
+}
+
+
+/* Individual opponent rows */
+
+#individualH2HPopup [data-h2h-opponent]:hover {
+    background: rgba(128,128,128,0.08);
+}
+
+
+/* Main matchup separators */
+
+#horseH2HPopup .hra-popup-body > div {
+    border-bottom-color: rgba(128,128,128,0.2) !important;
+}
+
+
+/* Show all / show fewer button */
+
+#horseH2HToggle {
+    padding: 8px 16px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #f2f2f2;
+    color: #222222;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   H2H - MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #horseH2HPopup,
+    #individualH2HPopup,
+    #h2hHistoryPopup {
+        padding: 10px !important;
+    }
+
+    #horseH2HPopup .hra-popup,
+    #individualH2HPopup .hra-popup,
+    #h2hHistoryPopup .hra-popup {
+        padding: 12px !important;
+        max-height: 88vh !important;
+        max-height: 88dvh !important;
+    }
+
+    #horseH2HPopup h3,
+    #individualH2HPopup h3,
+    #h2hHistoryPopup h3 {
+        font-size: 14px !important;
+    }
+
+    #h2hHistoryPopup .hra-popup-body > div[style*="grid-template-columns"] {
+        grid-template-columns:
+            65px minmax(0,1fr) 32px 32px 24px !important;
+
+        gap: 4px !important;
+        font-size: 10px !important;
+    }
+
+    #horseH2HPopup .hra-popup-body > div[style*="grid-template-columns"] {
+        grid-template-columns:
+            minmax(0,1fr) 52px minmax(0,1fr) !important;
+
+        gap: 5px !important;
+        font-size: 11px !important;
+    }
+}
+
+
+/* =========================================================
+   H2H - IPAD
+   ========================================================= */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    #horseH2HPopup,
+    #individualH2HPopup,
+    #h2hHistoryPopup {
+        left: 260px !important;
+    }
+}
