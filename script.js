@@ -20783,7 +20783,9 @@ function renderIndividualHorseH2H(race, horseKey) {
                 behind: matchup
                     ? (isA ? matchup.b_wins : matchup.a_wins)
                     : 0,
-                ties: matchup?.ties || 0
+                ties: matchup?.ties || 0,
+                matchup: matchup || null,
+                isA: isA
             };
         });
 
@@ -20836,14 +20838,18 @@ function renderIndividualHorseH2H(race, horseKey) {
                     Head-to-head against today's opponents
                 </div>
 
-                ${opponents.map(r => `
-                    <div style="
-                        display:flex;
-                        align-items:center;
-                        gap:10px;
-                        padding:10px 0;
-                        border-bottom:1px solid rgba(128,128,128,0.2);
-                    ">
+                ${opponents.map((r, index) => `
+                    <div
+                        data-h2h-opponent="${index}"
+                        style="
+                            display:flex;
+                            align-items:center;
+                            gap:10px;
+                            padding:10px 0;
+                            border-bottom:1px solid rgba(128,128,128,0.2);
+                            cursor:${r.meetings ? "pointer" : "default"};
+                        "
+                    >
                         <div class="runner-number saddlecloth-${escapeHtml(r.number)}">
                             ${escapeHtml(r.number)}
                         </div>
@@ -20874,7 +20880,9 @@ function renderIndividualHorseH2H(race, horseKey) {
                     font-size:12px;
                     text-align:center;
                 ">
-                    <strong>Overall: ${totalAhead} – ${totalBehind}</strong>
+                    <strong style="color:${getH2HScoreColour(totalAhead, totalBehind)};">
+                        Overall: ${totalAhead} – ${totalBehind}
+                    </strong>
                     <div style="opacity:0.7; margin-top:5px;">
                         ${totalMeetings} head-to-head encounters
                         ${totalTies ? ` • ${totalTies} ties` : ""}
