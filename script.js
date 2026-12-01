@@ -20652,6 +20652,38 @@ function renderHorseH2HPopup(race, showAll = false) {
                     ${escapeHtml(race.venue)} • Last 365 days
                 </div>
 
+            <div style="
+                display:flex;
+                justify-content:center;
+                flex-wrap:wrap;
+                gap:8px;
+                margin-bottom:8px;
+            ">
+                ${[...race.runners]
+                    .sort((a, b) => Number(a.number) - Number(b.number))
+                    .map(runner => `
+                        <div
+                            class="runner-number saddlecloth-${escapeHtml(runner.number)}"
+                            data-h2h-horse="${escapeHtml(runner.horse_key)}"
+                            title="${escapeHtml(runner.horse)}"
+                            style="cursor:pointer;"
+                        >
+                            ${escapeHtml(runner.number)}
+                        </div>
+                    `).join("")}
+            </div>
+
+            <div style="
+                text-align:center;
+                font-size:11px;
+                opacity:0.7;
+                margin-bottom:15px;
+            ">
+                Select a horse to view its individual record
+            </div>
+
+
+
                 ${visibleMatchups.length ? visibleMatchups.map(m => `
                     <div style="
                         display:grid;
