@@ -20613,7 +20613,7 @@ async function openHorseH2H(event, raceAnchorFull) {
     }
 }
 
-function renderHorseH2HPopup(race) {
+function renderHorseH2HPopup(race, showAll = false) {
     document.getElementById("horseH2HPopup")?.remove();
 
     const popup = document.createElement("div");
@@ -20633,7 +20633,9 @@ function renderHorseH2HPopup(race) {
         visibleMatchups = matchups;
     }
 
-    visibleMatchups = visibleMatchups.slice(0, 10);
+    visibleMatchups = showAll
+        ? matchups
+        : visibleMatchups.slice(0, 10);
 
     popup.innerHTML = `
         <div class="hra-popup">
