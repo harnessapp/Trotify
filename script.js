@@ -20623,19 +20623,71 @@ function renderHorseH2HPopup(race, showAll = false) {
 
     const matchups = race.matchups || [];
 
-    let visibleMatchups = matchups.filter(m => m.meetings >= 3);
+    const normaliseHorse = name =>
+        String(name || "")
+            .trim()
+            .toUpperCase()
+            .replace(/\s+/g, " ");
 
-    if (visibleMatchups.length < 5) {
-        visibleMatchups = matchups.filter(m => m.meetings >= 2);
+    // Calculate overall H2H records for every runner.
+    const runnerScores = race.runners.map(runner => {
+        const horseName = normaliseHorse(runner.horse);
+
+        let wins = 0;
+        let losses = 0;
+
+        matchups.forEach(m => {
+            if (normaliseHorse(m.horse_a) === horseName) {
+                wins += Number(m.a_wins) || 0;
+                losses += Number(m.b_wins) || 0;
+            } else if (normaliseHorse(m.horse_b) === horseName) {
+                wins += Number(m.b_wins) || 0;
+                losses += Number(m.a_wins) || 0;
+            }
+        });
+
+        return {
+            ...runner,
+            wins,
+            losses,
+            encounters: wins + losses,
+            net: wins - losses
+        };
+    });
+
+    // Sort by net H2H score, then encounters.
+    runnerScores.sort((a, b) =>
+        b.net - a.net ||
+        b.encounters - a.encounters ||
+        Number(a.number) - Number(b.number)
+    );
+
+    // Common symmetrical scale for all bars.
+    const maxNet = Math.max(
+        1,
+        ...runnerScores.map(r => Math.abs(r.net))
+    );
+
+    // Check that the field's net H2H score balances.
+    const totalNet = runnerScores.reduce(
+        (sum, runner) => sum + runner.net,
+        0
+    );
+
+    if (totalNet !== 0) {
+        console.warn("H2H scores do not balance:", totalNet);
     }
 
-    if (visibleMatchups.length < 5) {
-        visibleMatchups = matchups;
-    }
+    // Display the three most frequent matchups by default.
+    const sortedMatchups = [...matchups].sort(
+        (a, b) => Number(b.meetings) - Number(a.meetings)
+    );
 
-    visibleMatchups = showAll
-        ? matchups
-        : visibleMatchups.slice(0, 10);
+    const visibleMatchups = showAll
+        ? sortedMatchups
+        : sortedMatchups.slice(0, 3);
+
+
 
     popup.innerHTML = `
         <div class="hra-popup">
