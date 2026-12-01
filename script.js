@@ -20900,6 +20900,19 @@ function renderIndividualHorseH2H(race, horseKey) {
     });
 
     document.body.appendChild(popup);
+
+    popup.querySelectorAll("[data-h2h-opponent]")
+        .forEach(row => {
+            row.addEventListener("click", () => {
+                const opponent = opponents[
+                    Number(row.dataset.h2hOpponent)
+                ];
+
+                if (opponent?.meetings) {
+                    renderH2HHistory(horse, opponent);
+                }
+            });
+        });
 }
 
 function getH2HScoreColour(ahead, behind) {
@@ -20913,4 +20926,150 @@ function getH2HScoreColour(ahead, behind) {
     if (rate < 0.40) return "#d64545";
 
     return "#c49018";
+}
+
+function renderH2HHistory(horse, opponent) {
+    document.getElementById("h2hHistoryPopup")?.remove();
+
+    const history = opponent.matchup?.history || [];
+
+    const popup = document.createElement("div");
+
+    popup.id = "h2hHistoryPopup";
+    popup.className = "hra-popup-overlay";
+    popup.style.zIndex = "100000";
+
+    popup.innerHTML = `
+        <div class="hra-popup" style="
+            max-width:650px;
+            max-height:85vh;
+            overflow-y:auto;
+        ">
+
+            <div class="hra-popup-header">
+                <h3>Historical Encounters</h3>
+
+                <button onclick="this.closest('.hra-popup-overlay').remove()">
+                    ✕
+                </button>
+            </div>
+
+            <div class="hra-popup-body">
+
+                <div style="
+                    text-align:center;
+                    font-weight:700;
+                    font-size:13px;
+                    margin-bottom:15px;
+                ">
+                    ${escapeHtml(horse.horse)}
+
+                    <span style="
+                        color:${getH2HScoreColour(opponent.ahead, opponent.behind)};
+                        font-size:20px;
+                        margin:0 8px;
+                    ">
+                        ${opponent.ahead} – ${opponent.behind}
+                    </span>
+
+                    ${escapeHtml(opponent.horse)}
+                </div>
+
+                <div style="
+                    display:grid;
+                    grid-template-columns:75px minmax(0,1fr) 45px 45px 30px;
+                    gap:6px;
+                    padding:8px 0;
+                    font-size:11px;
+                    font-weight:700;
+                    border-bottom:1px solid #cccccc;
+                ">
+                    <span>Date</span>
+                    <span>Venue</span>
+                    <span style="text-align:center;">
+                        #${escapeHtml(horse.number)}
+                    </span>
+                    <span style="text-align:center;">
+                        #${escapeHtml(opponent.number)}
+                    </span>
+                    <span></span>
+                </div>
+
+                ${history.map(h => {
+                    const selected = opponent.isA ? h.a : h.b;
+                    const other = opponent.isA ? h.b : h.a;
+
+                    const ahead = selected.placing < other.placing;
+                    const behind = selected.placing > other.placing;
+
+                    const date = String(h.date || "")
+                        .slice(0, 10)
+                        .split("-")
+                        .reverse()
+                        .join("/");
+
+                    return `
+                        <div style="
+                            display:grid;
+                            grid-template-columns:75px minmax(0,1fr) 45px 45px 30px;
+                            align-items:center;
+                            gap:6px;
+                            padding:10px 0;
+                            font-size:11px;
+                            border-bottom:1px solid rgba(128,128,128,0.2);
+                        ">
+                            <span>${escapeHtml(date)}</span>
+
+                            <span>
+                                ${escapeHtml(h.venue)}
+                            </span>
+
+                            <strong style="
+                                text-align:center;
+                                color:${ahead ? "#229954" : behind ? "#d64545" : "#c49018"};
+                            ">
+                                ${selected.placing}
+                            </strong>
+
+                            <strong style="
+                                text-align:center;
+                                color:${behind ? "#229954" : ahead ? "#d64545" : "#c49018"};
+                            ">
+                                ${other.placing}
+                            </strong>
+
+                            <span style="text-align:center;">
+                                ${h.video && /^https?:\/\//i.test(h.video) ? `
+                                    <a
+                                        href="${escapeHtml(h.video)}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Watch race replay"
+                                    >▶</a>
+                                ` : ""}
+                            </span>
+                        </div>
+                    `;
+                }).join("")}
+
+                <div style="
+                    text-align:center;
+                    margin-top:15px;
+                    font-size:11px;
+                    opacity:0.7;
+                ">
+                    ${history.length} historical encounters
+                </div>
+
+            </div>
+        </div>
+    `;
+
+    popup.addEventListener("click", e => {
+        if (e.target === popup) {
+            popup.remove();
+        }
+    });
+
+    document.body.appendChild(popup);
 }
