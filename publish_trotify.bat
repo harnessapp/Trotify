@@ -39,6 +39,33 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Build latest Horse Head-to-Head data.
+echo Building Horse Head-to-Head data...
+
+pushd "C:\harness_scraper\harness_api"
+
+python build_horse_h2h.py
+
+if errorlevel 1 (
+    popd
+    echo ERROR: Failed to build Horse Head-to-Head data.
+    exit /b 1
+)
+
+popd
+
+REM Synchronise Horse Head-to-Head meeting files.
+echo Copying latest Horse Head-to-Head data...
+
+robocopy "C:\harness_scraper\harness_api\horse_h2h" "C:\trotify_dashboard\data\horse_h2h" *.json /MIR /R:2 /W:1
+
+if errorlevel 8 (
+    echo ERROR: Failed to copy Horse Head-to-Head data.
+    exit /b 1
+)
+
+echo Horse Head-to-Head data ready.
+
 REM Make sure the large race chart file is ignored by Git.
 git check-ignore -q chart_race_data.json
 if errorlevel 1 (
