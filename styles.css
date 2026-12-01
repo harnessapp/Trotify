@@ -12800,3 +12800,37 @@ body.legal-modal-open {
         left: 260px !important;
     }
 }
+
+/* H2H dark theme */
+#horseH2HPopup .hra-popup,
+#individualH2HPopup .hra-popup,
+#h2hHistoryPopup .hra-popup {
+    background: #111b22 !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #2b3b45;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+#horseH2HPopup .hra-popup-header,
+#individualH2HPopup .hra-popup-header,
+#h2hHistoryPopup .hra-popup-header,
+#horseH2HPopup .hra-popup-body,
+#individualH2HPopup .hra-popup-body,
+#h2hHistoryPopup .hra-popup-body {
+    color: #e2e8f0 !important;
+}
+
+#horseH2HPopup .hra-popup-header button,
+#individualH2HPopup .hra-popup-header button,
+#h2hHistoryPopup .hra-popup-header button,
+#horseH2HToggle {
+    background: #1c2b34;
+    color: #e2e8f0;
+    border: 1px solid #344650;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#h2hHistoryPopup a {
+    color: #5eead4;
+}

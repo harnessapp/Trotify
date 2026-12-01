@@ -20761,6 +20761,22 @@ function renderIndividualHorseH2H(race, horseKey) {
 
     if (!horse) return;
 
+    const orderedRunners = [...race.runners]
+        .sort((a, b) => Number(a.number) - Number(b.number));
+
+    const currentIndex = orderedRunners.findIndex(
+        r => r.horse_key === horseKey
+    );
+
+    const previousHorse = orderedRunners[
+        (currentIndex - 1 + orderedRunners.length)
+        % orderedRunners.length
+    ];
+
+    const nextHorse = orderedRunners[
+        (currentIndex + 1) % orderedRunners.length
+    ];
+
     const opponents = race.runners
         .filter(r => r.horse_key !== horseKey)
         .sort((a, b) => Number(a.number) - Number(b.number))
