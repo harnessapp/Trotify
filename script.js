@@ -20740,4 +20740,155 @@ function renderHorseH2HPopup(race, showAll = false) {
         ?.addEventListener("click", () => {
             renderHorseH2HPopup(race, !showAll);
         });
+
+    popup.querySelectorAll("[data-h2h-horse]")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                renderIndividualHorseH2H(
+                    race,
+                    button.dataset.h2hHorse
+                );
+            });
+        });
+}
+
+function renderIndividualHorseH2H(race, horseKey) {
+    document.getElementById("individualH2HPopup")?.remove();
+
+    const horse = race.runners.find(
+        r => r.horse_key === horseKey
+    );
+
+    if (!horse) return;
+
+    const opponents = race.runners
+        .filter(r => r.horse_key !== horseKey)
+        .sort((a, b) => Number(a.number) - Number(b.number))
+        .map(opponent => {
+            const matchup = race.matchups.find(m =>
+                (m.horse_a === horseKey &&
+                 m.horse_b === opponent.horse_key) ||
+                (m.horse_b === horseKey &&
+                 m.horse_a === opponent.horse_key)
+            );
+
+            const isA = matchup?.horse_a === horseKey;
+
+            return {
+                ...opponent,
+                meetings: matchup?.meetings || 0,
+                ahead: matchup
+                    ? (isA ? matchup.a_wins : matchup.b_wins)
+                    : 0,
+                behind: matchup
+                    ? (isA ? matchup.b_wins : matchup.a_wins)
+                    : 0,
+                ties: matchup?.ties || 0
+            };
+        });
+
+    const totalAhead = opponents.reduce(
+        (sum, r) => sum + r.ahead, 0
+    );
+
+    const totalBehind = opponents.reduce(
+        (sum, r) => sum + r.behind, 0
+    );
+
+    const totalMeetings = opponents.reduce(
+        (sum, r) => sum + r.meetings, 0
+    );
+
+    const totalTies = opponents.reduce(
+        (sum, r) => sum + r.ties, 0
+    );
+
+    const popup = document.createElement("div");
+
+    popup.id = "individualH2HPopup";
+    popup.className = "hra-popup-overlay";
+    popup.style.zIndex = "99999";
+
+    popup.innerHTML = `
+        <div class="hra-popup" style="max-width:480px;">
+
+            <div class="hra-popup-header">
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:10px;
+                ">
+                    <div class="runner-number saddlecloth-${escapeHtml(horse.number)}">
+                        ${escapeHtml(horse.number)}
+                    </div>
+
+                    <h3>${escapeHtml(horse.horse)}</h3>
+                </div>
+
+                <button onclick="this.closest('.hra-popup-overlay').remove()">
+                    ✕
+                </button>
+            </div>
+
+            <div class="hra-popup-body">
+
+                <div style="opacity:0.7; margin-bottom:15px;">
+                    Head-to-head against today's opponents
+                </div>
+
+                ${opponents.map(r => `
+                    <div style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        padding:10px 0;
+                        border-bottom:1px solid rgba(128,128,128,0.2);
+                    ">
+                        <div class="runner-number saddlecloth-${escapeHtml(r.number)}">
+                            ${escapeHtml(r.number)}
+                        </div>
+
+                        <div style="
+                            flex:1;
+                            font-size:12px;
+                            font-weight:700;
+                        ">
+                            ${escapeHtml(r.horse)}
+                        </div>
+
+                        <div style="
+                            font-weight:700;
+                            font-size:16px;
+                            opacity:${r.meetings ? 1 : 0.4};
+                        ">
+                            ${r.meetings
+                                ? `${r.ahead} – ${r.behind}`
+                                : "—"}
+                        </div>
+                    </div>
+                `).join("")}
+
+                <div style="
+                    margin-top:18px;
+                    font-size:12px;
+                    text-align:center;
+                ">
+                    <strong>Overall: ${totalAhead} – ${totalBehind}</strong>
+                    <div style="opacity:0.7; margin-top:5px;">
+                        ${totalMeetings} head-to-head encounters
+                        ${totalTies ? ` • ${totalTies} ties` : ""}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    `;
+
+    popup.addEventListener("click", e => {
+        if (e.target === popup) {
+            popup.remove();
+        }
+    });
+
+    document.body.appendChild(popup);
 }
