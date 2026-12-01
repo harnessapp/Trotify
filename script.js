@@ -20685,6 +20685,14 @@ function renderHorseH2HPopup(race, showAll = false) {
                     Scores represent times finished ahead.
                 </div>
 
+                ${matchups.length > visibleMatchups.length || showAll ? `
+                    <div style="text-align:center; margin-top:12px;">
+                        <button type="button" id="horseH2HToggle">
+                            ${showAll ? "Show Fewer" : `Show All ${matchups.length} Matchups`}
+                        </button>
+                    </div>
+                ` : ""}
+
             </div>
         </div>
     `;
@@ -20696,4 +20704,8 @@ function renderHorseH2HPopup(race, showAll = false) {
     });
 
     document.body.appendChild(popup);
+    popup.querySelector("#horseH2HToggle")
+        ?.addEventListener("click", () => {
+            renderHorseH2HPopup(race, !showAll);
+        });
 }
