@@ -20859,6 +20859,7 @@ function renderIndividualHorseH2H(race, horseKey) {
                         <div style="
                             font-weight:700;
                             font-size:16px;
+                            color:${getH2HScoreColour(r.ahead, r.behind)};
                             opacity:${r.meetings ? 1 : 0.4};
                         ">
                             ${r.meetings
@@ -20891,4 +20892,17 @@ function renderIndividualHorseH2H(race, horseKey) {
     });
 
     document.body.appendChild(popup);
+}
+
+function getH2HScoreColour(ahead, behind) {
+    const total = ahead + behind;
+
+    if (!total) return "#999999";
+
+    const rate = ahead / total;
+
+    if (rate > 0.60) return "#229954";
+    if (rate < 0.40) return "#d64545";
+
+    return "#c49018";
 }
