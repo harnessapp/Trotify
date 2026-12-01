@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-01",
-  "puzzle_number": 61,
+  "date": "2026-12-02",
+  "puzzle_number": 62,
   "type": "TRAINER",
-  "answer": "Steve Lukac",
+  "answer": "Justin Prentice",
   "stats": {
-    "recent_starts": 50,
-    "recent_wins": 5,
-    "horses": 7
+    "recent_starts": 157,
+    "recent_wins": 33,
+    "horses": 32
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "My stable has had 50 race starts in the past 12 months.",
+      "text": "My stable has had 157 race starts in the past 12 months.",
       "difficulty": 15,
       "source": "recent_starts",
       "revealed_letters": 1,
-      "name_pattern": "S _ _ _ _    _ _ _ _ _"
+      "name_pattern": "J _ _ _ _ _    _ _ _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've trained 5 winners in the past 12 months.",
+      "text": "I've trained 33 winners in the past 12 months.",
       "difficulty": 40,
       "source": "recent_wins",
       "revealed_letters": 2,
-      "name_pattern": "S _ _ _ _    L _ _ _ _"
+      "name_pattern": "J _ _ _ _ _    P _ _ _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "The track where I've had the most runners in the past 12 months is Hobart.",
+      "text": "The track where I've had the most runners in the past 12 months is Gloucester Park.",
       "difficulty": 55,
       "source": "favourite_venue",
-      "revealed_letters": 3,
-      "name_pattern": "S _ _ _ E    L _ _ _ _"
+      "revealed_letters": 4,
+      "name_pattern": "J _ _ _ _ _    P R _ N _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "The driver used most often by my stable recently is Luke Alcorn.",
+      "text": "The driver used most often by my stable recently is Gary Hall Jnr.",
       "difficulty": 70,
       "source": "favourite_driver",
-      "revealed_letters": 4,
-      "name_pattern": "S _ _ _ E    L U _ _ _"
+      "revealed_letters": 5,
+      "name_pattern": "J _ _ T _ _    P R _ N _ _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Steve. ",
+      "text": "My first name is Justin. ",
       "difficulty": 95,
       "source": "first_name",
-      "revealed_letters": 5,
-      "name_pattern": "S _ E _ E    L U _ _ _"
+      "revealed_letters": 7,
+      "name_pattern": "J U _ T _ _    P R _ N _ _ C _"
     }
   ]
 }
