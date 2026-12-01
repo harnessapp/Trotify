@@ -20739,7 +20739,8 @@ function renderHorseH2HPopup(race, showAll = false) {
                         </div>
 
                         <div class="h2h-race-navigation-subtitle">
-                            Last 365 days
+                            Last 365 days •
+                            <strong>${runnerScores.reduce((sum, runner) => sum + runner.wins, 0)} H2H encounters</strong>
                         </div>
                     </div>
 
