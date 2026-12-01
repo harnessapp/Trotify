@@ -13022,3 +13022,51 @@ body.legal-modal-open {
         margin-right: 75px;
     }
 }
+
+/* H2H race navigation */
+
+.h2h-race-navigation {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.h2h-race-navigation-title {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.h2h-race-navigation-subtitle {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+.h2h-race-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.h2h-race-arrow:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.h2h-race-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+}

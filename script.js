@@ -20895,6 +20895,49 @@ function renderHorseH2HPopup(race, showAll = false) {
     });
 
     document.body.appendChild(popup);
+
+    async function navigateH2HRace(direction) {
+        const raceKeys = race.h2hRaceKeys || [];
+
+        if (raceKeys.length < 2) {
+            return;
+        }
+
+        const currentIndex = raceKeys.indexOf(race.h2hRaceKey);
+
+        if (currentIndex === -1) {
+            return;
+        }
+
+        const nextIndex =
+            (currentIndex + direction + raceKeys.length)
+            % raceKeys.length;
+
+        const nextRaceKey = raceKeys[nextIndex];
+
+        try {
+            const nextRace = await loadHorseH2H(nextRaceKey);
+
+            if (nextRace) {
+                renderHorseH2HPopup(nextRace);
+            }
+
+        } catch (error) {
+            console.error("H2H race navigation error:", error);
+        }
+    }
+
+    popup.querySelector("#h2hPreviousRace")
+        ?.addEventListener("click", () => {
+            navigateH2HRace(-1);
+        });
+
+    popup.querySelector("#h2hNextRace")
+        ?.addEventListener("click", () => {
+            navigateH2HRace(1);
+        });
+
+
     popup.querySelector("#horseH2HToggle")
         ?.addEventListener("click", () => {
             renderHorseH2HPopup(race, !showAll);
