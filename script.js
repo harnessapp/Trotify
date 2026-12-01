@@ -20704,35 +20704,90 @@ function renderHorseH2HPopup(race, showAll = false) {
                     ${escapeHtml(race.venue)} • Last 365 days
                 </div>
 
-            <div style="
-                display:flex;
-                justify-content:center;
-                flex-wrap:wrap;
-                gap:8px;
-                margin-bottom:8px;
-            ">
-                ${[...race.runners]
-                    .sort((a, b) => Number(a.number) - Number(b.number))
-                    .map(runner => `
-                        <div
-                            class="runner-number saddlecloth-${escapeHtml(runner.number)}"
-                            data-h2h-horse="${escapeHtml(runner.horse_key)}"
-                            title="${escapeHtml(runner.horse)}"
-                            style="cursor:pointer;"
-                        >
+
+            <div class="h2h-dominance-chart">
+
+                <div class="h2h-chart-heading">
+                    <span>Net H2H Record</span>
+                    <span>W–L / Net</span>
+                </div>
+
+                <div class="h2h-chart-legend">
+                    <span>Finished behind</span>
+                    <span>Finished ahead</span>
+                </div>
+
+                ${runnerScores.map(runner => `
+                    <div
+                        class="h2h-chart-row"
+                        data-h2h-horse="${escapeHtml(runner.horse_key)}"
+                        title="View ${escapeHtml(runner.horse)} H2H record"
+                    >
+                        <div class="runner-number saddlecloth-${escapeHtml(runner.number)}">
                             ${escapeHtml(runner.number)}
                         </div>
-                    `).join("")}
+
+                        <div class="h2h-chart-runner">
+
+                            <div class="h2h-chart-horse">
+                                ${escapeHtml(runner.horse)}
+                            </div>
+
+                            <div class="h2h-chart-track">
+
+                                <div class="h2h-chart-zero"></div>
+
+                                ${runner.net !== 0 ? `
+                                    <div
+                                        class="h2h-chart-bar ${runner.net > 0 ? "positive" : "negative"}"
+                                        style="
+                                            width:${Math.abs(runner.net) / maxNet * 50}%;
+                                            ${runner.net > 0 ? "left:50%;" : "right:50%;"}
+                                        "
+                                    ></div>
+                                ` : runner.encounters > 0 ? `
+                                    <div class="h2h-chart-even"></div>
+                                ` : ""}
+
+                            </div>
+
+                        </div>
+
+                        <div class="h2h-chart-record">
+                            ${runner.wins}–${runner.losses}
+                        </div>
+
+                        <div class="h2h-chart-net ${
+                            runner.net > 0
+                                ? "positive"
+                                : runner.net < 0
+                                    ? "negative"
+                                    : "neutral"
+                        }">
+                            ${runner.encounters === 0
+                                ? "—"
+                                : runner.net > 0
+                                    ? "+" + runner.net
+                                    : runner.net}
+                        </div>
+
+                    </div>
+                `).join("")}
+
             </div>
 
-            <div style="
-                text-align:center;
-                font-size:11px;
-                opacity:0.7;
-                margin-bottom:15px;
-            ">
-                Select a horse to view its individual record
+            <div class="h2h-chart-hint">
+                Select any horse to view its individual record
             </div>
+
+            ${matchups.length ? `
+                <div class="h2h-matchups-heading">
+                    Most Frequent Matchups
+                </div>
+            ` : ""}
+
+
+
 
 
 
