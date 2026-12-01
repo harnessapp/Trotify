@@ -10551,6 +10551,11 @@ const selectionsText = selections
                         </span>
                     ` : ""}
 
+                    <button type="button"
+                        onclick="event.stopPropagation(); console.log('H2H:', '${escapeHtml(raceAnchorFull)}')">
+                        H2H
+                    </button>
+
                     <span class="toggle-divider"></span>
 
                     <button class="${runnerDisplayMode === "form" ? "selected" : ""}"
@@ -20561,4 +20566,43 @@ function showNotificationSettingsView() {
     }
 
     loadPreferences();
+}
+
+
+const horseH2HCache = new Map();
+
+async function loadHorseH2H(raceAnchorFull) {
+    const raceKey = normaliseRaceAnchor(raceAnchorFull);
+    const meetingKey = raceKey.replace(/_R\d+$/, "");
+
+    if (!horseH2HCache.has(meetingKey)) {
+        const response = await fetch(
+            `horse_h2h/${encodeURIComponent(meetingKey)}.json`
+        );
+
+        if (!response.ok) {
+            throw new Error(`H2H data unavailable: ${meetingKey}`);
+        }
+
+        const data = await response.json();
+
+        horseH2HCache.set(meetingKey, data);
+    }
+
+    const meeting = horseH2HCache.get(meetingKey);
+
+    return meeting.races[raceKey] || null;
+}
+
+async function openHorseH2H(event, raceAnchorFull) {
+    event.stopPropagation();
+
+    try {
+        const race = await loadHorseH2H(raceAnchorFull);
+
+        console.log("H2H race data:", race);
+
+    } catch (error) {
+        console.error("H2H loading error:", error);
+    }
 }
