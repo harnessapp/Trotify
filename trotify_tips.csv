@@ -1,3 +1,4 @@
 RaceAnchorFull,Date,Venue,State,Race No,RaceStartUTC,Horse,Barrier,TrotifyPrice,TABFixedWin,TABOpenPrice,TABHighPrice,PriceDifference,TAB_URL,CapturedAtUTC
 PC011226_R7,2026-12-01,Menangle,NSW,7,2026-12-01T04:51:00Z,INTEMPERANCE,Fr9,1.80,1.80,2.30,2.30,0.00,https://www.tab.com.au/racing/2026-12-01/MENANGLE/MEN/H/7?jurisdiction=VIC,2026-12-01T03:10:20.928089+00:00
 YU011226_R5,2026-12-01,Young,NSW,5,2026-12-01T09:10:00Z,MIRADOR LASS,Sr1,1.60,3.30,4.00,4.20,1.70,https://www.tab.com.au/racing/2026-12-01/YOUNG/YON/H/5?jurisdiction=VIC,2026-12-01T03:50:20.505780+00:00
+VV011226_R5,2026-12-01,Shepparton,VIC,5,2026-12-01T09:30:00Z,LILSTREPO,Sr4,1.70,3.30,3.80,3.80,1.60,https://www.tab.com.au/racing/2026-12-01/SHEPPARTON/SHE/H/5?jurisdiction=VIC,2026-12-01T04:00:20.966702+00:00
