@@ -20577,7 +20577,7 @@ async function loadHorseH2H(raceAnchorFull) {
 
     if (!horseH2HCache.has(meetingKey)) {
         const response = await fetch(
-            `horse_h2h/${encodeURIComponent(meetingKey)}.json`
+            `data/horse_h2h/${encodeURIComponent(meetingKey)}.json`
         );
 
         if (!response.ok) {
@@ -20600,9 +20600,98 @@ async function openHorseH2H(event, raceAnchorFull) {
     try {
         const race = await loadHorseH2H(raceAnchorFull);
 
-        console.log("H2H race data:", race);
+        if (!race) {
+            alert("H2H data unavailable for this race.");
+            return;
+        }
+
+        renderHorseH2HPopup(race);
 
     } catch (error) {
         console.error("H2H loading error:", error);
+        alert("Unable to load H2H data.");
     }
+}
+
+function renderHorseH2HPopup(race) {
+    document.getElementById("horseH2HPopup")?.remove();
+
+    const popup = document.createElement("div");
+
+    popup.id = "horseH2HPopup";
+    popup.className = "hra-popup-overlay";
+
+    const matchups = race.matchups || [];
+
+    let visibleMatchups = matchups.filter(m => m.meetings >= 3);
+
+    if (visibleMatchups.length < 5) {
+        visibleMatchups = matchups.filter(m => m.meetings >= 2);
+    }
+
+    if (visibleMatchups.length < 5) {
+        visibleMatchups = matchups;
+    }
+
+    visibleMatchups = visibleMatchups.slice(0, 10);
+
+    popup.innerHTML = `
+        <div class="hra-popup">
+            <div class="hra-popup-header">
+                <h3>Horse Head-to-Head</h3>
+                <button onclick="this.closest('.hra-popup-overlay').remove()">
+                    ✕
+                </button>
+            </div>
+
+            <div class="hra-popup-body">
+
+                <div style="margin-bottom:15px; opacity:0.7;">
+                    ${escapeHtml(race.venue)} • Last 365 days
+                </div>
+
+                ${visibleMatchups.length ? visibleMatchups.map(m => `
+                    <div style="
+                        display:grid;
+                        grid-template-columns:1fr 65px 1fr;
+                        align-items:center;
+                        gap:8px;
+                        padding:12px 0;
+                        border-bottom:1px solid rgba(255,255,255,0.1);
+                        font-size:12px;
+                        font-weight:700;
+                    ">
+                        <span style="text-align:right;">
+                            ${escapeHtml(m.horse_a)}
+                        </span>
+
+                        <span style="text-align:center; font-size:16px;">
+                            ${m.a_wins} – ${m.b_wins}
+                        </span>
+
+                        <span>
+                            ${escapeHtml(m.horse_b)}
+                        </span>
+                    </div>
+                `).join("") : `
+                    <div>No historical matchups found.</div>
+                `}
+
+                <div style="margin-top:15px; opacity:0.6; font-size:11px;">
+                    Showing ${visibleMatchups.length} of
+                    ${matchups.length} matchups.
+                    Scores represent times finished ahead.
+                </div>
+
+            </div>
+        </div>
+    `;
+
+    popup.addEventListener("click", e => {
+        if (e.target === popup) {
+            popup.remove();
+        }
+    });
+
+    document.body.appendChild(popup);
 }
