@@ -20591,7 +20591,28 @@ async function loadHorseH2H(raceAnchorFull) {
 
     const meeting = horseH2HCache.get(meetingKey);
 
-    return meeting.races[raceKey] || null;
+    const race = meeting.races[raceKey];
+
+    if (!race) {
+        return null;
+    }
+
+    // Sort meeting races numerically by race number.
+    const raceKeys = Object.keys(meeting.races).sort((a, b) => {
+        const raceA = Number(a.match(/_R(\d+)$/)?.[1] || 0);
+        const raceB = Number(b.match(/_R(\d+)$/)?.[1] || 0);
+
+        return raceA - raceB;
+    });
+
+    return {
+        ...race,
+        h2hRaceKey: raceKey,
+        h2hRaceKeys: raceKeys,
+        h2hRaceNumber: Number(raceKey.match(/_R(\d+)$/)?.[1] || 0)
+    };
+
+
 }
 
 async function openHorseH2H(event, raceAnchorFull) {
@@ -20700,9 +20721,40 @@ function renderHorseH2HPopup(race, showAll = false) {
 
             <div class="hra-popup-body">
 
-                <div style="margin-bottom:15px; opacity:0.7;">
-                    ${escapeHtml(race.venue)} • Last 365 days
+                <div class="h2h-race-navigation">
+
+                    <button
+                        type="button"
+                        id="h2hPreviousRace"
+                        class="h2h-race-arrow"
+                        title="Previous race"
+                        ${race.h2hRaceKeys?.length > 1 ? "" : "disabled"}
+                    >
+                        ❮
+                    </button>
+
+                    <div class="h2h-race-navigation-title">
+                        <div>
+                            ${escapeHtml(race.venue)} – Race ${race.h2hRaceNumber}
+                        </div>
+
+                        <div class="h2h-race-navigation-subtitle">
+                            Last 365 days
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="h2hNextRace"
+                        class="h2h-race-arrow"
+                        title="Next race"
+                        ${race.h2hRaceKeys?.length > 1 ? "" : "disabled"}
+                    >
+                        ❯
+                    </button>
+
                 </div>
+
 
 
             <div class="h2h-dominance-chart">
