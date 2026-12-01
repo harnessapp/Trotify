@@ -10552,7 +10552,7 @@ const selectionsText = selections
                     ` : ""}
 
                     <button type="button"
-                        onclick="event.stopPropagation(); console.log('H2H:', '${escapeHtml(raceAnchorFull)}')">
+                        onclick="openHorseH2H(event, '${escapeHtml(raceAnchorFull)}')">
                         H2H
                     </button>
 
