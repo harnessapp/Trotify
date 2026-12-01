@@ -20843,9 +20843,22 @@ function renderIndividualHorseH2H(race, horseKey) {
                     <h3>${escapeHtml(horse.horse)}</h3>
                 </div>
 
-                <button onclick="this.closest('.hra-popup-overlay').remove()">
-                    ✕
-                </button>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <button type="button" id="h2hPreviousHorse"
+                        title="Previous runner">
+                        ❮
+                    </button>
+
+                    <button type="button" id="h2hNextHorse"
+                        title="Next runner">
+                        ❯
+                    </button>
+
+                    <button onclick="this.closest('.hra-popup-overlay').remove()">
+                        ✕
+                    </button>
+                </div>
+
             </div>
 
             <div class="hra-popup-body">
@@ -20916,6 +20929,24 @@ function renderIndividualHorseH2H(race, horseKey) {
     });
 
     document.body.appendChild(popup);
+
+    popup.querySelector("#h2hPreviousHorse")
+        ?.addEventListener("click", () => {
+            renderIndividualHorseH2H(
+                race,
+                previousHorse.horse_key
+            );
+        });
+
+    popup.querySelector("#h2hNextHorse")
+        ?.addEventListener("click", () => {
+            renderIndividualHorseH2H(
+                race,
+                nextHorse.horse_key
+            );
+        });
+
+
 
     popup.querySelectorAll("[data-h2h-opponent]")
         .forEach(row => {
