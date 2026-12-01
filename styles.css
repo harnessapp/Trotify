@@ -13000,3 +13000,25 @@ body.legal-modal-open {
         font-size: 11px;
     }
 }
+
+.h2h-chart-row {
+    grid-template-columns: 38px minmax(0, 1fr) 42px 30px;
+    gap: 10px;
+}
+
+.h2h-chart-legend {
+    margin-left: 52px;
+    margin-right: 94px;
+}
+
+@media (max-width: 480px) {
+    .h2h-chart-row {
+        grid-template-columns: 38px minmax(0, 1fr) 36px 25px;
+        gap: 6px;
+    }
+
+    .h2h-chart-legend {
+        margin-left: 46px;
+        margin-right: 75px;
+    }
+}
