@@ -21141,8 +21141,6 @@ function renderIndividualHorseH2H(race, horseKey) {
                             </div>
                         `).join("")}
                     </div>
-                        ${escapeHtml(horse.number)}
-                    </div>
 
                     <h3>${escapeHtml(horse.horse)}</h3>
                 </div>
@@ -21431,16 +21429,16 @@ async function renderH2HHistory(horse, opponent) {
                                 color:${ahead ? "#229954" : behind ? "#d64545" : "#c49018"};
                             ">
                                 ${isDriver ? `
-                                    <div style="
-                                        font-weight:400;
-                                        color:inherit;
-                                        margin-bottom:3px;
-                                        overflow-wrap:anywhere;
-                                    ">
-                                        ${escapeHtml(selected.horse || "")}
-                                    </div>
-                                ` : ""}
-                                ${selected.placing}
+                                    <span style="font-weight:400;">
+                                        ${escapeHtml(
+                                            String(selected.horse || "")
+                                                .toLowerCase()
+                                                .replace(/\b\w/g, c => c.toUpperCase())
+                                                .replace(/\b(Nz|Usa|Aus|Gb|Can)\b/g, s => s.toUpperCase())
+                                        )}
+                                    </span>
+                                    (${selected.placing})
+                                ` : selected.placing}
                             </strong>
 
                             <strong style="
@@ -21448,16 +21446,16 @@ async function renderH2HHistory(horse, opponent) {
                                 color:${behind ? "#229954" : ahead ? "#d64545" : "#c49018"};
                             ">
                                 ${isDriver ? `
-                                    <div style="
-                                        font-weight:400;
-                                        color:inherit;
-                                        margin-bottom:3px;
-                                        overflow-wrap:anywhere;
-                                    ">
-                                        ${escapeHtml(other.horse || "")}
-                                    </div>
-                                ` : ""}
-                                ${other.placing}
+                                    <span style="font-weight:400;">
+                                        ${escapeHtml(
+                                            String(other.horse || "")
+                                                .toLowerCase()
+                                                .replace(/\b\w/g, c => c.toUpperCase())
+                                                .replace(/\b(Nz|Usa|Aus|Gb|Can)\b/g, s => s.toUpperCase())
+                                        )}
+                                    </span>
+                                    (${other.placing})
+                                ` : other.placing}
                             </strong>
 
                             <span style="text-align:center;">
