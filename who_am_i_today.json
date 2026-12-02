@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-02",
-  "puzzle_number": 62,
-  "type": "TRAINER",
-  "answer": "Justin Prentice",
+  "date": "2026-12-03",
+  "puzzle_number": 63,
+  "type": "HORSE",
+  "answer": "Feel The Reign",
   "stats": {
-    "recent_starts": 157,
-    "recent_wins": 33,
-    "horses": 32
+    "starts": 197,
+    "wins": 15,
+    "places": 54
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "My stable has had 157 race starts in the past 12 months.",
+      "text": "I've had 197 race starts.",
       "difficulty": 15,
-      "source": "recent_starts",
+      "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "J _ _ _ _ _    _ _ _ _ _ _ _ _"
+      "name_pattern": "F _ _ _    _ _ _    _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've trained 33 winners in the past 12 months.",
-      "difficulty": 40,
-      "source": "recent_wins",
+      "text": "I've won 15 races and placed 54 times.",
+      "difficulty": 25,
+      "source": "career_record",
       "revealed_letters": 2,
-      "name_pattern": "J _ _ _ _ _    P _ _ _ _ _ _ _"
+      "name_pattern": "F _ _ _    T _ _    _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "The track where I've had the most runners in the past 12 months is Gloucester Park.",
+      "text": "I've won at tracks including Albion Park, Kilmore, Echuca.",
       "difficulty": 55,
-      "source": "favourite_venue",
-      "revealed_letters": 4,
-      "name_pattern": "J _ _ _ _ _    P R _ N _ _ _ _"
+      "source": "winning_tracks",
+      "revealed_letters": 3,
+      "name_pattern": "F _ _ _    T _ _    R _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "The driver used most often by my stable recently is Gary Hall Jnr.",
-      "difficulty": 70,
-      "source": "favourite_driver",
-      "revealed_letters": 5,
-      "name_pattern": "J _ _ T _ _    P R _ N _ _ _ _"
+      "text": "I'm currently associated most often with trainer Michael Laugher.",
+      "difficulty": 75,
+      "source": "trainer",
+      "revealed_letters": 4,
+      "name_pattern": "F _ _ _    T H _    R _ _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Justin. ",
+      "text": "My most recent start was at Kilmore on 26 November 2026, where I finished 5th for trainer Michael Laugher and driver Jack Laugher.",
       "difficulty": 95,
-      "source": "first_name",
-      "revealed_letters": 7,
-      "name_pattern": "J U _ T _ _    P R _ N _ _ C _"
+      "source": "last_start",
+      "revealed_letters": 6,
+      "name_pattern": "F _ _ L    T H _    R E _ _ _"
     }
   ]
 }
