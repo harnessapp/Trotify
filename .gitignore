@@ -11,3 +11,8 @@ data/*
 
 !data/horse_h2h/
 !data/horse_h2h/*.json
+
+!data/driver_h2h/
+!data/driver_h2h/*.json
+!data/driver_h2h/pairs/
+!data/driver_h2h/pairs/*.json

@@ -64,6 +64,31 @@ if errorlevel 8 (
     exit /b 1
 )
 
+REM Build latest Driver Head-to-Head data.
+echo Building Driver Head-to-Head data...
+
+pushd "C:\harness_scraper\harness_api"
+
+python build_driver_h2h.py
+
+if errorlevel 1 (
+    popd
+    echo ERROR: Failed to build Driver Head-to-Head data.
+    exit /b 1
+)
+
+popd
+
+REM Synchronise Driver Head-to-Head meeting files.
+echo Copying latest Driver Head-to-Head data...
+
+robocopy "C:\harness_scraper\harness_api\driver_h2h" "C:\trotify_dashboard\data\driver_h2h" *.json /MIR /R:2 /W:1
+
+if errorlevel 8 (
+    echo ERROR: Failed to copy Driver Head-to-Head data.
+    exit /b 1
+)
+
 echo Horse Head-to-Head data ready.
 
 REM Make sure the large race chart file is ignored by Git.
