@@ -13070,3 +13070,74 @@ body.legal-modal-open {
     opacity: 0.25;
     cursor: default;
 }
+
+/* H2H mode selection buttons */
+
+.h2h-mode-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hra-popup-header .h2h-mode-button {
+    padding: 7px 12px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.65;
+    white-space: nowrap;
+}
+
+.hra-popup-header .h2h-mode-button.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+    opacity: 1;
+}
+
+.hra-popup-header .h2h-mode-button:hover {
+    opacity: 1;
+}
+
+/* Multiple saddlecloth nominations */
+
+.h2h-saddlecloth-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+/* Additional space for driver H2H scores */
+
+.h2h-chart-row {
+    grid-template-columns: 38px minmax(0, 1fr) 76px 44px;
+}
+
+.h2h-chart-legend {
+    margin-left: 52px;
+    margin-right: 140px;
+}
+
+@media (max-width: 600px) {
+
+    .hra-popup-header .h2h-mode-button {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+
+    .h2h-chart-row {
+        grid-template-columns: 38px minmax(0, 1fr) 66px 38px;
+        gap: 6px;
+    }
+
+    .h2h-chart-legend {
+        margin-left: 46px;
+        margin-right: 122px;
+    }
+}

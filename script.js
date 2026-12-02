@@ -20571,31 +20571,64 @@ function showNotificationSettingsView() {
 
 const horseH2HCache = new Map();
 
-async function loadHorseH2H(raceAnchorFull) {
+const driverH2HCache = new Map();
+
+async function loadHorseH2H(raceAnchorFull, mode = "horse") {
     const raceKey = normaliseRaceAnchor(raceAnchorFull);
     const meetingKey = raceKey.replace(/_R\d+$/, "");
 
-    if (!horseH2HCache.has(meetingKey)) {
+    const cache = mode === "driver"
+        ? driverH2HCache
+        : horseH2HCache;
+
+    const folder = mode === "driver"
+        ? "driver_h2h"
+        : "horse_h2h";
+
+    if (!cache.has(meetingKey)) {
         const response = await fetch(
-            `data/horse_h2h/${encodeURIComponent(meetingKey)}.json`
+            `data/${folder}/${encodeURIComponent(meetingKey)}.json`
         );
 
         if (!response.ok) {
-            throw new Error(`H2H data unavailable: ${meetingKey}`);
+            throw new Error(
+                `H2H data unavailable: ${mode} ${meetingKey}`
+            );
         }
 
         const data = await response.json();
 
-        horseH2HCache.set(meetingKey, data);
+        cache.set(meetingKey, data);
     }
 
-    const meeting = horseH2HCache.get(meetingKey);
+    const meeting = cache.get(meetingKey);
 
-    const race = meeting.races[raceKey];
+    let race = meeting.races[raceKey];
 
     if (!race) {
         return null;
     }
+
+    // Adapt driver data to the shared H2H rendering structure.
+    if (mode === "driver") {
+
+        race = {
+            ...race,
+
+            runners: race.runners.map(runner => ({
+                ...runner,
+                horse_key: runner.driver_key,
+                horse: runner.driver
+            })),
+
+            matchups: race.matchups.map(matchup => ({
+                ...matchup,
+                horse_a: matchup.driver_a,
+                horse_b: matchup.driver_b
+            }))
+        };
+    }
+
 
     // Sort meeting races numerically by race number.
     const raceKeys = Object.keys(meeting.races).sort((a, b) => {
@@ -20607,12 +20640,13 @@ async function loadHorseH2H(raceAnchorFull) {
 
     return {
         ...race,
+        h2hMode: mode,
         h2hRaceKey: raceKey,
         h2hRaceKeys: raceKeys,
-        h2hRaceNumber: Number(raceKey.match(/_R(\d+)$/)?.[1] || 0)
+        h2hRaceNumber: Number(
+            raceKey.match(/_R(\d+)$/)?.[1] || 0
+        )
     };
-
-
 }
 
 async function openHorseH2H(event, raceAnchorFull) {
@@ -20713,7 +20747,26 @@ function renderHorseH2HPopup(race, showAll = false) {
     popup.innerHTML = `
         <div class="hra-popup">
             <div class="hra-popup-header">
-                <h3>Horse Head-to-Head</h3>
+            <div class="h2h-mode-buttons">
+
+                <button
+                    type="button"
+                    id="h2hHorseMode"
+                    class="h2h-mode-button ${race.h2hMode !== "driver" ? "active" : ""}"
+                >
+                    Horse H2H
+                </button>
+
+                <button
+                    type="button"
+                    id="h2hDriverMode"
+                    class="h2h-mode-button ${race.h2hMode === "driver" ? "active" : ""}"
+                >
+                    Driver H2H
+                </button>
+
+            </div>
+
                 <button onclick="this.closest('.hra-popup-overlay').remove()">
                     ✕
                 </button>
@@ -20740,7 +20793,7 @@ function renderHorseH2HPopup(race, showAll = false) {
 
                         <div class="h2h-race-navigation-subtitle">
                             Last 365 days •
-                            <strong>${runnerScores.reduce((sum, runner) => sum + runner.wins, 0)} H2H encounters</strong>
+                            <strong>${runnerScores.reduce((sum, runner) => sum + runner.wins, 0).toLocaleString("en-AU")} H2H encounters</strong>
                         </div>
                     </div>
 
@@ -20776,8 +20829,12 @@ function renderHorseH2HPopup(race, showAll = false) {
                         data-h2h-horse="${escapeHtml(runner.horse_key)}"
                         title="View ${escapeHtml(runner.horse)} H2H record"
                     >
-                        <div class="runner-number saddlecloth-${escapeHtml(runner.number)}">
-                            ${escapeHtml(runner.number)}
+                        <div class="h2h-saddlecloth-group">
+                            ${(runner.numbers || [runner.number]).map(number => `
+                                <div class="runner-number saddlecloth-${escapeHtml(number)}">
+                                    ${escapeHtml(number)}
+                                </div>
+                            `).join("")}
                         </div>
 
                         <div class="h2h-chart-runner">
@@ -20830,7 +20887,7 @@ function renderHorseH2HPopup(race, showAll = false) {
             </div>
 
             <div class="h2h-chart-hint">
-                Select any horse to view its individual record
+                Select any ${race.h2hMode === "driver" ? "driver" : "horse"} to view its individual record
             </div>
 
             ${matchups.length ? `
@@ -20897,6 +20954,41 @@ function renderHorseH2HPopup(race, showAll = false) {
 
     document.body.appendChild(popup);
 
+    async function switchH2HMode(mode) {
+        if ((race.h2hMode || "horse") === mode) {
+            return;
+        }
+
+        try {
+            const selectedRace = await loadHorseH2H(
+                race.h2hRaceKey,
+                mode
+            );
+
+            if (selectedRace) {
+                renderHorseH2HPopup(selectedRace);
+            } else {
+                alert("H2H data unavailable for this race.");
+            }
+
+        } catch (error) {
+            console.error("H2H mode switching error:", error);
+            alert("Unable to load H2H data.");
+        }
+    }
+
+    popup.querySelector("#h2hHorseMode")
+        ?.addEventListener("click", () => {
+            switchH2HMode("horse");
+        });
+
+    popup.querySelector("#h2hDriverMode")
+        ?.addEventListener("click", () => {
+            switchH2HMode("driver");
+        });
+
+
+
     async function navigateH2HRace(direction) {
         const raceKeys = race.h2hRaceKeys || [];
 
@@ -20917,7 +21009,10 @@ function renderHorseH2HPopup(race, showAll = false) {
         const nextRaceKey = raceKeys[nextIndex];
 
         try {
-            const nextRace = await loadHorseH2H(nextRaceKey);
+            const nextRace = await loadHorseH2H(
+                nextRaceKey,
+                race.h2hMode || "horse"
+            );
 
             if (nextRace) {
                 renderHorseH2HPopup(nextRace);
