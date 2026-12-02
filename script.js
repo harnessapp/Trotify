@@ -21134,7 +21134,13 @@ function renderIndividualHorseH2H(race, horseKey) {
                     align-items:center;
                     gap:10px;
                 ">
-                    <div class="runner-number saddlecloth-${escapeHtml(horse.number)}">
+                    <div class="h2h-saddlecloth-group">
+                        ${(horse.numbers || [horse.number]).map(number => `
+                            <div class="runner-number saddlecloth-${escapeHtml(number)}">
+                                ${escapeHtml(number)}
+                            </div>
+                        `).join("")}
+                    </div>
                         ${escapeHtml(horse.number)}
                     </div>
 
@@ -21177,8 +21183,12 @@ function renderIndividualHorseH2H(race, horseKey) {
                             cursor:${r.meetings ? "pointer" : "default"};
                         "
                     >
-                        <div class="runner-number saddlecloth-${escapeHtml(r.number)}">
-                            ${escapeHtml(r.number)}
+                        <div class="h2h-saddlecloth-group">
+                            ${(r.numbers || [r.number]).map(number => `
+                                <div class="runner-number saddlecloth-${escapeHtml(number)}">
+                                    ${escapeHtml(number)}
+                                </div>
+                            `).join("")}
                         </div>
 
                         <div style="
@@ -21211,7 +21221,7 @@ function renderIndividualHorseH2H(race, horseKey) {
                         Overall: ${totalAhead} – ${totalBehind}
                     </strong>
                     <div style="opacity:0.7; margin-top:5px;">
-                        ${totalMeetings} head-to-head encounters
+                        ${totalMeetings.toLocaleString("en-AU")} head-to-head encounters
                         ${totalTies ? ` • ${totalTies} ties` : ""}
                     </div>
                 </div>
@@ -21248,17 +21258,18 @@ function renderIndividualHorseH2H(race, horseKey) {
 
     popup.querySelectorAll("[data-h2h-opponent]")
         .forEach(row => {
-            row.addEventListener("click", () => {
+            row.addEventListener("click", async () => {
                 const opponent = opponents[
                     Number(row.dataset.h2hOpponent)
                 ];
 
                 if (opponent?.meetings) {
-                    renderH2HHistory(horse, opponent);
+                    await renderH2HHistory(horse, opponent);
                 }
             });
         });
-}
+    }
+
 
 function getH2HScoreColour(ahead, behind) {
     const total = ahead + behind;
@@ -21273,10 +21284,48 @@ function getH2HScoreColour(ahead, behind) {
     return "#c49018";
 }
 
-function renderH2HHistory(horse, opponent) {
+const driverH2HHistoryCache = new Map();
+
+async function renderH2HHistory(horse, opponent) {
     document.getElementById("h2hHistoryPopup")?.remove();
 
-    const history = opponent.matchup?.history || [];
+    const isDriver = Boolean(opponent.matchup?.pair_id);
+
+    let history = opponent.matchup?.history || [];
+
+    if (isDriver) {
+        const pairId = opponent.matchup.pair_id;
+
+        try {
+            if (!driverH2HHistoryCache.has(pairId)) {
+
+                const response = await fetch(
+                    `data/driver_h2h/pairs/${encodeURIComponent(pairId)}.json`
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Driver H2H history unavailable: ${pairId}`
+                    );
+                }
+
+                const data = await response.json();
+
+                driverH2HHistoryCache.set(
+                    pairId,
+                    data.history || []
+                );
+            }
+
+            history = driverH2HHistoryCache.get(pairId);
+
+        } catch (error) {
+            console.error("Driver H2H history error:", error);
+            alert("Unable to load driver H2H history.");
+            return;
+        }
+    }
+
 
     const popup = document.createElement("div");
 
@@ -21322,7 +21371,9 @@ function renderH2HHistory(horse, opponent) {
 
                 <div style="
                     display:grid;
-                    grid-template-columns:75px minmax(0,1fr) 45px 45px 30px;
+                    grid-template-columns:${isDriver
+                        ? "75px minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr) 25px"
+                        : "75px minmax(0,1fr) 45px 45px 30px"};
                     gap:6px;
                     padding:8px 0;
                     font-size:11px;
@@ -21332,10 +21383,14 @@ function renderH2HHistory(horse, opponent) {
                     <span>Date</span>
                     <span>Venue</span>
                     <span style="text-align:center;">
-                        #${escapeHtml(horse.number)}
+                        ${isDriver
+                            ? escapeHtml(horse.horse)
+                            : `#${escapeHtml(horse.number)}`}
                     </span>
                     <span style="text-align:center;">
-                        #${escapeHtml(opponent.number)}
+                        ${isDriver
+                            ? escapeHtml(opponent.horse)
+                            : `#${escapeHtml(opponent.number)}`}
                     </span>
                     <span></span>
                 </div>
@@ -21356,7 +21411,9 @@ function renderH2HHistory(horse, opponent) {
                     return `
                         <div style="
                             display:grid;
-                            grid-template-columns:75px minmax(0,1fr) 45px 45px 30px;
+                            grid-template-columns:${isDriver
+                                ? "75px minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr) 25px"
+                                : "75px minmax(0,1fr) 45px 45px 30px"};
                             align-items:center;
                             gap:6px;
                             padding:10px 0;
@@ -21373,6 +21430,16 @@ function renderH2HHistory(horse, opponent) {
                                 text-align:center;
                                 color:${ahead ? "#229954" : behind ? "#d64545" : "#c49018"};
                             ">
+                                ${isDriver ? `
+                                    <div style="
+                                        font-weight:400;
+                                        color:inherit;
+                                        margin-bottom:3px;
+                                        overflow-wrap:anywhere;
+                                    ">
+                                        ${escapeHtml(selected.horse || "")}
+                                    </div>
+                                ` : ""}
                                 ${selected.placing}
                             </strong>
 
@@ -21380,6 +21447,16 @@ function renderH2HHistory(horse, opponent) {
                                 text-align:center;
                                 color:${behind ? "#229954" : ahead ? "#d64545" : "#c49018"};
                             ">
+                                ${isDriver ? `
+                                    <div style="
+                                        font-weight:400;
+                                        color:inherit;
+                                        margin-bottom:3px;
+                                        overflow-wrap:anywhere;
+                                    ">
+                                        ${escapeHtml(other.horse || "")}
+                                    </div>
+                                ` : ""}
                                 ${other.placing}
                             </strong>
 
@@ -21403,7 +21480,7 @@ function renderH2HHistory(horse, opponent) {
                     font-size:11px;
                     opacity:0.7;
                 ">
-                    ${history.length} historical encounters
+                    ${history.length.toLocaleString("en-AU")} historical encounters
                 </div>
 
             </div>
