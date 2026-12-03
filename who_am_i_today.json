@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-03",
-  "puzzle_number": 63,
+  "date": "2026-12-04",
+  "puzzle_number": 64,
   "type": "HORSE",
-  "answer": "Feel The Reign",
+  "answer": "Dembe",
   "stats": {
-    "starts": 197,
-    "wins": 15,
-    "places": 54
+    "starts": 17,
+    "wins": 6,
+    "places": 8
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 197 race starts.",
+      "text": "I've had 17 race starts.",
       "difficulty": 15,
       "source": "career_starts",
-      "revealed_letters": 1,
-      "name_pattern": "F _ _ _    _ _ _    _ _ _ _ _"
+      "revealed_letters": 0,
+      "name_pattern": "_ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've won 15 races and placed 54 times.",
+      "text": "I've won 6 races and placed 8 times.",
       "difficulty": 25,
       "source": "career_record",
-      "revealed_letters": 2,
-      "name_pattern": "F _ _ _    T _ _    _ _ _ _ _"
+      "revealed_letters": 1,
+      "name_pattern": "D _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Albion Park, Kilmore, Echuca.",
+      "text": "I've won at tracks including Shepparton, Riverina Paceway, Kilmore.",
       "difficulty": 55,
       "source": "winning_tracks",
-      "revealed_letters": 3,
-      "name_pattern": "F _ _ _    T _ _    R _ _ _ _"
+      "revealed_letters": 1,
+      "name_pattern": "D _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Michael Laugher.",
+      "text": "I'm currently associated most often with trainer Isabel Walsh.",
       "difficulty": 75,
       "source": "trainer",
-      "revealed_letters": 4,
-      "name_pattern": "F _ _ _    T H _    R _ _ _ _"
+      "revealed_letters": 2,
+      "name_pattern": "D _ M _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Kilmore on 26 November 2026, where I finished 5th for trainer Michael Laugher and driver Jack Laugher.",
+      "text": "My most recent start was at Melton on 7 November 2026, where I finished 4th for trainer Isabel Walsh and driver Leigh Sutton.",
       "difficulty": 95,
       "source": "last_start",
-      "revealed_letters": 6,
-      "name_pattern": "F _ _ L    T H _    R E _ _ _"
+      "revealed_letters": 2,
+      "name_pattern": "D _ M _ _"
     }
   ]
 }
