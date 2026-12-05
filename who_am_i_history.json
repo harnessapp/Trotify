@@ -3471,5 +3471,58 @@
         "name_pattern": "S _ _ D _ S    O _    M I _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "puzzle_number": 66,
+    "type": "HORSE",
+    "answer": "My Ultimate Banjo",
+    "stats": {
+      "starts": 28,
+      "wins": 2,
+      "places": 14
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "I've had 28 race starts.",
+        "difficulty": 15,
+        "source": "career_starts",
+        "revealed_letters": 1,
+        "name_pattern": "M _    _ _ _ _ _ _ _ _    _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've won 2 races and placed 14 times.",
+        "difficulty": 25,
+        "source": "career_record",
+        "revealed_letters": 3,
+        "name_pattern": "M _    U _ _ _ _ _ _ _    B _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "I've won at tracks including Globe Derby Park.",
+        "difficulty": 55,
+        "source": "winning_tracks",
+        "revealed_letters": 4,
+        "name_pattern": "M _    U _ _ _ _ A _ _    B _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "I'm currently associated most often with trainer Trent Hoare.",
+        "difficulty": 75,
+        "source": "trainer",
+        "revealed_letters": 6,
+        "name_pattern": "M _    U L _ _ _ A _ _    B A _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My most recent start was at Globe Derby Park on 2 December 2026, where I finished 2nd for trainer Trent Hoare and driver Corey Johnson.",
+        "difficulty": 95,
+        "source": "last_start",
+        "revealed_letters": 7,
+        "name_pattern": "M _    U L _ _ _ A _ _    B A N _ _"
+      }
+    ]
   }
 ]
