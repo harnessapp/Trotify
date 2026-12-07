@@ -3577,5 +3577,60 @@
         "name_pattern": "M _ _    W R _ G _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "puzzle_number": 68,
+    "type": "DRIVER",
+    "answer": "Tony Pullicino",
+    "stats": {
+      "career_starts": 727,
+      "career_wins": 29,
+      "recent_starts": 195,
+      "recent_wins": 6,
+      "recent_places": 54
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "In the past 12 months, I've had 195 drives.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 1,
+        "name_pattern": "T _ _ _    _ _ _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "The track I've driven at most in the past 12 months is Globe Derby Park.",
+        "difficulty": 40,
+        "source": "favourite_venue",
+        "revealed_letters": 2,
+        "name_pattern": "T _ _ _    P _ _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "My win strike rate over the past 12 months is about 3%.",
+        "difficulty": 50,
+        "source": "win_pct",
+        "revealed_letters": 3,
+        "name_pattern": "T _ _ _    P U _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "One of my most recent winners was A Major Starr NZ at Globe Derby Park.",
+        "difficulty": 75,
+        "source": "recent_winner",
+        "revealed_letters": 5,
+        "name_pattern": "T _ _ Y    P U _ _ _ C _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Tony. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 6,
+        "name_pattern": "T _ _ Y    P U _ _ _ C _ N _"
+      }
+    ]
   }
 ]
