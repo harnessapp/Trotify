@@ -10,6 +10,8 @@ const CSV_URL = "./upcoming_fields.csv";
 const FIELDSIZE_STATS_URL = RAW_BASE_URL + "fieldsize_stats.csv";
 const BOX_TICKERS_URL = RAW_BASE_URL + "unicorn_tiers_refined.csv";
 const TRIALS_URL = "./data/trials.json";
+const DRIVER_AFFINITY_URL = "./driver_affinity.json";
+let driverAffinityData = {};
 
 const FIRST100_URL = "./data/first100.json";
 
@@ -693,6 +695,31 @@ async function loadUpcomingFields() {
             { Venue: "Gloucester Park", State: "WA", "Race No": "R1", Time: "6:50pm", Date: addDaysIso(1), "Ld %": "17" },
             { Venue: "Bathurst", State: "NSW", "Race No": "R1", Time: "3:23pm", Date: addDaysIso(2), "Ld %": "18" }
         ];
+    }
+}
+
+async function loadDriverAffinity() {
+    try {
+        const response = await fetch(
+            DRIVER_AFFINITY_URL + "?v=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Driver Affinity data unavailable");
+        }
+
+        driverAffinityData = await response.json();
+
+        console.log(
+            "Driver Affinity loaded:",
+            Object.keys(driverAffinityData).length,
+            "runners"
+        );
+
+    } catch (error) {
+        driverAffinityData = {};
+        console.warn("Driver Affinity loading error:", error);
     }
 }
 
