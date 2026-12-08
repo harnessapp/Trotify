@@ -1,55 +1,53 @@
 {
-  "date": "2026-12-08",
-  "puzzle_number": 68,
-  "type": "DRIVER",
-  "answer": "Tony Pullicino",
+  "date": "2026-12-09",
+  "puzzle_number": 69,
+  "type": "TRAINER",
+  "answer": "James Rattray",
   "stats": {
-    "career_starts": 727,
-    "career_wins": 29,
-    "recent_starts": 195,
-    "recent_wins": 6,
-    "recent_places": 54
+    "recent_starts": 239,
+    "recent_wins": 32,
+    "horses": 40
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "In the past 12 months, I've had 195 drives.",
+      "text": "My stable has had 239 race starts in the past 12 months.",
       "difficulty": 15,
       "source": "recent_starts",
       "revealed_letters": 1,
-      "name_pattern": "T _ _ _    _ _ _ _ _ _ _ _ _"
+      "name_pattern": "J _ _ _ _    _ _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "The track I've driven at most in the past 12 months is Globe Derby Park.",
+      "text": "I've trained 32 winners in the past 12 months.",
       "difficulty": 40,
-      "source": "favourite_venue",
+      "source": "recent_wins",
       "revealed_letters": 2,
-      "name_pattern": "T _ _ _    P _ _ _ _ _ _ _ _"
+      "name_pattern": "J _ _ _ _    R _ _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "My win strike rate over the past 12 months is about 3%.",
-      "difficulty": 50,
-      "source": "win_pct",
+      "text": "The track where I've had the most runners in the past 12 months is Menangle.",
+      "difficulty": 55,
+      "source": "favourite_venue",
       "revealed_letters": 3,
-      "name_pattern": "T _ _ _    P U _ _ _ _ _ _ _"
+      "name_pattern": "J _ _ _ _    R A _ _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "One of my most recent winners was A Major Starr NZ at Globe Derby Park.",
-      "difficulty": 75,
-      "source": "recent_winner",
-      "revealed_letters": 5,
-      "name_pattern": "T _ _ Y    P U _ _ _ C _ _ _"
+      "text": "The driver used most often by my stable recently is Taylah Osmond.",
+      "difficulty": 70,
+      "source": "favourite_driver",
+      "revealed_letters": 4,
+      "name_pattern": "J _ _ _ _    R A _ T _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Tony. ",
+      "text": "My first name is James. ",
       "difficulty": 95,
       "source": "first_name",
       "revealed_letters": 6,
-      "name_pattern": "T _ _ Y    P U _ _ _ C _ N _"
+      "name_pattern": "J _ _ E _    R A _ T _ A _"
     }
   ]
 }
