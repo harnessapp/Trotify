@@ -13141,3 +13141,131 @@ body.legal-modal-open {
         margin-right: 122px;
     }
 }
+
+/* ==============================
+   DRIVER AFFINITY
+   ============================== */
+
+.driver-affinity-card {
+    min-width: 0;
+}
+
+.driver-affinity-card .stable-change-row-one-line {
+    cursor: pointer;
+}
+
+.driver-affinity-card .stable-change-row-one-line:hover {
+    border-color: rgba(128, 216, 195, 0.45);
+}
+
+.driver-affinity-details[hidden] {
+    display: none !important;
+}
+
+.driver-affinity-details {
+    padding: 12px 16px;
+    margin: 4px 0 8px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(128, 216, 195, 0.15);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.driver-affinity-period {
+    margin-bottom: 14px;
+}
+
+.driver-affinity-period-title {
+    color: #80d8c3;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.driver-affinity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.driver-affinity-table th,
+.driver-affinity-table td {
+    padding: 6px 8px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.driver-affinity-table th:first-child,
+.driver-affinity-table td:first-child {
+    text-align: left;
+}
+
+.driver-affinity-table th {
+    color: #9caab8;
+    font-size: 10px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.driver-affinity-table tbody tr:first-child {
+    background: rgba(128, 216, 195, 0.06);
+    font-weight: 700;
+}
+
+.driver-affinity-table tbody tr:last-child {
+    color: #aebbc7;
+}
+
+.driver-affinity-note {
+    font-size: 10px;
+    color: #9caab8;
+    line-height: 1.5;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+    .driver-affinity-details {
+        padding: 8px;
+    }
+
+    .driver-affinity-table {
+        font-size: 10px;
+    }
+
+    .driver-affinity-table th,
+    .driver-affinity-table td {
+        padding: 5px 4px;
+    }
+}
+
+.driver-affinity-driver {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.driver-affinity-chevron {
+    display: inline-block;
+    font-size: 16px;
+    color: #80d8c3;
+    transition: transform 0.2s ease;
+}
+
+.driver-affinity-card
+[aria-expanded="true"]
+.driver-affinity-chevron {
+    transform: rotate(180deg);
+}
+
+.driver-affinity-race-link {
+    cursor: pointer;
+}
+
+.driver-affinity-race-link:hover {
+    color: #80d8c3;
+    text-decoration: underline;
+}

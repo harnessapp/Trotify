@@ -5462,6 +5462,187 @@ function getDriverAffinityItems() {
     .sort((a, b) => a.raceDateTime - b.raceDateTime);
 }
 
+function renderDriverAffinityDayGroup(group) {
+    const midpoint = Math.ceil(group.items.length / 2);
+    const leftItems = group.items.slice(0, midpoint);
+    const rightItems = group.items.slice(midpoint);
+
+    return `
+        <div class="stable-change-day-group">
+            <div class="day-heading stable-change-day-heading">
+                <span></span>
+                <strong>${escapeHtml(group.label)}</strong>
+                <span></span>
+            </div>
+
+            <div class="stable-change-two-pane">
+                <div class="stable-change-list-one-column">
+                    ${leftItems.map(renderDriverAffinityRow).join("")}
+                </div>
+
+                <div class="stable-change-list-one-column">
+                    ${rightItems.map(renderDriverAffinityRow).join("")}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderDriverAffinityStats(item) {
+    const periods = [
+        ["career", "CAREER"],
+        ["24m", "LAST 24 MONTHS"],
+        ["12m", "LAST 12 MONTHS"]
+    ];
+
+    const pct = value =>
+        value == null ? "—" : Number(value).toFixed(1) + "%";
+
+    return `
+        <div class="driver-affinity-details" hidden>
+
+            ${periods.map(([key, label]) => {
+                const p = item.periods?.[key];
+
+                if (!p || !p.with || !p.other) {
+                    return `
+                        <div class="driver-affinity-period">
+                            <strong>${label}</strong>
+                            <p>Insufficient historical data</p>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="driver-affinity-period">
+
+                        <div class="driver-affinity-period-title">
+                            ${label} ${p.qualifies ? "✓" : ""}
+                        </div>
+
+                        <table class="driver-affinity-table">
+                            <thead>
+                                <tr>
+                                    <th>Driver</th>
+                                    <th>Starts</th>
+                                    <th>Wins</th>
+                                    <th>Top 3</th>
+                                    <th>Win %</th>
+                                    <th>Top 3 %</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>${escapeHtml(item.driver)}</td>
+                                    <td>${p.with.starts}</td>
+                                    <td>${p.with.wins}</td>
+                                    <td>${p.with.top3}</td>
+                                    <td>${pct(p.with.win_pct)}</td>
+                                    <td>${pct(p.with.top3_pct)}</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Other drivers</td>
+                                    <td>${p.other.starts}</td>
+                                    <td>${p.other.wins}</td>
+                                    <td>${p.other.top3}</td>
+                                    <td>${pct(p.other.win_pct)}</td>
+                                    <td>${pct(p.other.top3_pct)}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }).join("")}
+
+            <div class="driver-affinity-note">
+                ✓ Meets affinity qualification criteria.
+                Historical association, not necessarily causation.
+            </div>
+
+        </div>
+    `;
+}
+
+function toggleDriverAffinityDetails(element) {
+    const details = element.nextElementSibling;
+
+    if (details) {
+        details.hidden = !details.hidden;
+        element.setAttribute(
+            "aria-expanded",
+            String(!details.hidden)
+        );
+    }
+}
+
+function renderDriverAffinityRow(item) {
+    const timeDisplay = item.dateKey === todayIso()
+        ? item.timeUntil
+        : item.raceDateTime.toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit"
+        });
+
+    const positive =
+        String(item.affinity).toLowerCase() === "positive";
+
+    const colour = positive ? "#80d8c3" : "#f87171";
+
+    return `
+        <div class="driver-affinity-card">
+            <div class="stable-change-row-one-line"
+                 onclick="toggleDriverAffinityDetails(this)"
+                 role="button"
+                 tabindex="0"
+                 aria-expanded="false"
+                 onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleDriverAffinityDetails(this); }">
+
+
+
+            <div class="stable-change-time">
+                ${escapeHtml(timeDisplay)}
+            </div>
+
+            <div class="stable-change-race driver-affinity-race-link"
+                 onclick="event.stopPropagation(); openRaceFromHomeByKey('${escapeHtml(item.key)}')"
+                 title="View race field">
+                ${escapeHtml(shortVenueName(item.venue))}
+                R${escapeHtml(item.raceNo)}
+                No ${escapeHtml(item.horseNo)}
+            </div>
+
+            <div class="stable-change-horse"
+                 style="color: ${colour}">
+                ${escapeHtml(item.horse)}
+            </div>
+
+            <div class="stable-change-trainers driver-affinity-driver">
+                ${escapeHtml(item.driver)}
+                <span class="driver-affinity-chevron">⌄</span>
+            </div>
+
+        </div>
+
+        ${renderDriverAffinityStats(item)}
+    </div>
+    `;
+}
+
+let selectedDriverAffinityState = "ALL";
+let selectedDriverAffinityType = "ALL";
+
+function setDriverAffinityState(state) {
+    selectedDriverAffinityState = state;
+    showDriverAffinityView();
+}
+
+function setDriverAffinityType(type) {
+    selectedDriverAffinityType = type;
+    showDriverAffinityView();
+}
+
 function showDriverAffinityView() {
     stopTimelineRefresh();
     clearNextUpTimer();
@@ -5475,7 +5656,19 @@ function showDriverAffinityView() {
         <span>Driver Affinity</span>
     `;
 
-    const items = getDriverAffinityItems();
+    const items = getDriverAffinityItems().filter(item => {
+        const stateMatch =
+            selectedDriverAffinityState === "ALL" ||
+            item.state === selectedDriverAffinityState;
+
+        const typeMatch =
+            selectedDriverAffinityType === "ALL" ||
+            String(item.affinity).toUpperCase() ===
+                selectedDriverAffinityType;
+
+        return stateMatch && typeMatch;
+    });
+
     const grouped = groupGoodLeadersByDay(items);
 
     document.getElementById("meetingStrip").innerHTML = `
@@ -5486,30 +5679,28 @@ function showDriverAffinityView() {
                 </div>
             </div>
 
-            ${grouped.map(group => `
-                <div>
-                    <h3>${escapeHtml(group.label)}</h3>
+            <div class="driver-state-filter stable-change-filter">
+                ${["ALL", "VIC", "NSW", "QLD", "SA", "WA", "TAS"].map(state => `
+                    <button
+                        class="driver-state-button ${selectedDriverAffinityState === state ? "selected" : ""}"
+                        onclick="setDriverAffinityState('${state}')">
+                        ${state}
+                    </button>
+                `).join("")}
+            </div>
 
-                    ${group.items.map(item => `
-                        <div style="padding: 6px;">
-                            ${escapeHtml(item.timeUntil)} •
-                            ${escapeHtml(item.venue)}
-                            R${escapeHtml(item.raceNo)}
-                            NO ${escapeHtml(item.horseNo)} •
+            <div class="driver-state-filter stable-change-filter">
+                ${["ALL", "POSITIVE", "NEGATIVE"].map(type => `
+                    <button
+                        class="driver-state-button ${selectedDriverAffinityType === type ? "selected" : ""}"
+                        onclick="setDriverAffinityType('${type}')">
+                        ${type}
+                    </button>
+                `).join("")}
+            </div>
 
-                            <strong style="color: ${
-                                String(item.affinity).toLowerCase() === "positive"
-                                    ? "#80d8c3"
-                                    : "#f87171"
-                            }">
-                                ${escapeHtml(item.horse)}
-                            </strong>
 
-                            • ${escapeHtml(item.driver)}
-                        </div>
-                    `).join("")}
-                </div>
-            `).join("")}
+            ${grouped.map(renderDriverAffinityDayGroup).join("")}
         </div>
     `;
 }
