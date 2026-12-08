@@ -266,6 +266,8 @@ document.addEventListener("DOMContentLoaded", async () => {
        =====================================================
     */
 
+    loadDriverAffinity();
+
     const trialsPromise = loadTrialsData()
         .then(data => {
             trialsPayload = data;
@@ -1159,6 +1161,8 @@ function setupNavigation() {
                 showWatchlistView();
             } else if (view === "good-leaders") {
                 showGoodLeadersView();
+            } else if (view === "driver-affinity") {
+                showDriverAffinityView();
             } else if (view === "model-tips") {
                 showModelTipsView();
             } else if (view === "av-previews") {
@@ -5394,6 +5398,118 @@ function showStableChangesView() {
                     <p>No runners match the selected state filter.</p>
                 </div>
             `}
+        </div>
+    `;
+}
+
+function getDriverAffinityItems() {
+    const now = new Date();
+
+    return allRows.map(row => {
+        const anchor = clean(row.RunnerAnchor || "");
+        const affinity = driverAffinityData[anchor];
+
+        if (!affinity) return null;
+
+        const barrier = clean(
+            row.Barrier || row.BARRIER || ""
+        ).toUpperCase();
+
+        if (barrier.includes("SCR")) return null;
+
+        const venue = clean(row.Venue || "");
+        const state = clean(
+            row.State || row.STATE || row["State "] || ""
+        ).toUpperCase();
+
+        const dateValue = clean(
+            row.Date || row.DATE || row["Meeting Date"] || ""
+        );
+
+        const raceNo = clean(
+            row["Race No"] || row.RaceNo || row.Race || ""
+        ).replace(/^R/i, "");
+
+        const dateKey = parseDateToKey(dateValue);
+        const raceDateTime = getRaceDateTime(row);
+
+        if (!raceDateTime || !Number.isFinite(raceDateTime.getTime())) {
+            return null;
+        }
+
+        if (raceDateTime < now) return null;
+
+        return {
+            key: `${venue}|${state}|${dateValue}|${raceNo}`,
+            anchor,
+            venue,
+            state,
+            dateValue,
+            dateKey,
+            raceNo,
+            raceDateTime,
+            timeUntil: formatTimeUntil(raceDateTime, now),
+            horseNo: formatWholeNumber(
+                row["Horse No"] || row.HorseNo || row.Tab || ""
+            ),
+            horse: clean(row.Horse || ""),
+            driver: toProperCase(clean(row.Driver || "")),
+            affinity: affinity.affinity,
+            periods: affinity.periods
+        };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.raceDateTime - b.raceDateTime);
+}
+
+function showDriverAffinityView() {
+    stopTimelineRefresh();
+    clearNextUpTimer();
+
+    document.querySelector(".hero").style.display = "none";
+    document.querySelector(".dashboard-grid").style.display = "none";
+    document.querySelector(".meetings-panel").style.display = "";
+
+    document.querySelector(".panel-heading").innerHTML = `
+        <span>🤝</span>
+        <span>Driver Affinity</span>
+    `;
+
+    const items = getDriverAffinityItems();
+    const grouped = groupGoodLeadersByDay(items);
+
+    document.getElementById("meetingStrip").innerHTML = `
+        <div class="stable-changes-layout">
+            <div class="stable-changes-header">
+                <div>
+                    <h2>${items.length} combinations found</h2>
+                </div>
+            </div>
+
+            ${grouped.map(group => `
+                <div>
+                    <h3>${escapeHtml(group.label)}</h3>
+
+                    ${group.items.map(item => `
+                        <div style="padding: 6px;">
+                            ${escapeHtml(item.timeUntil)} •
+                            ${escapeHtml(item.venue)}
+                            R${escapeHtml(item.raceNo)}
+                            NO ${escapeHtml(item.horseNo)} •
+
+                            <strong style="color: ${
+                                String(item.affinity).toLowerCase() === "positive"
+                                    ? "#80d8c3"
+                                    : "#f87171"
+                            }">
+                                ${escapeHtml(item.horse)}
+                            </strong>
+
+                            • ${escapeHtml(item.driver)}
+                        </div>
+                    `).join("")}
+                </div>
+            `).join("")}
         </div>
     `;
 }
