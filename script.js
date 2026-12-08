@@ -5676,6 +5676,16 @@ function showDriverAffinityView() {
             <div class="stable-changes-header">
                 <div>
                     <h2>${items.length} combinations found</h2>
+                    <div class="driver-affinity-description">
+                        Upcoming horse and driver combinations with
+                        statistically noteworthy historical performances
+                        compared with other drivers of the same horse.
+                        <span style="color: #80d8c3;">Green</span> indicates
+                        positive affinity and
+                        <span style="color: #f87171;">red</span> indicates
+                        negative affinity. Click a runner to explore
+                        career, 24-month and 12-month statistics.
+                    </div>
                 </div>
             </div>
 

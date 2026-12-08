@@ -91,6 +91,33 @@ if errorlevel 8 (
 
 echo Horse Head-to-Head data ready.
 
+REM Build latest Driver Affinity data.
+echo Building Driver Affinity data...
+
+pushd "C:\harness_scraper\harness_api"
+
+python build_driver_affinity.py
+
+if errorlevel 1 (
+    popd
+    echo ERROR: Failed to build Driver Affinity data.
+    exit /b 1
+)
+
+popd
+
+REM Copy latest Driver Affinity data.
+echo Copying latest Driver Affinity data...
+
+copy /Y "C:\harness_scraper\harness_api\driver_affinity.json" "C:\trotify_dashboard\driver_affinity.json"
+
+if errorlevel 1 (
+    echo ERROR: Failed to copy Driver Affinity data.
+    exit /b 1
+)
+
+echo Driver Affinity data ready.
+
 REM Make sure the large race chart file is ignored by Git.
 git check-ignore -q chart_race_data.json
 if errorlevel 1 (

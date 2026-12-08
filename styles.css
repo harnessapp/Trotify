@@ -13269,3 +13269,12 @@ body.legal-modal-open {
     color: #80d8c3;
     text-decoration: underline;
 }
+
+.driver-affinity-description {
+    font-size: 12px;
+    color: #aebbc7;
+    line-height: 1.6;
+    margin-top: 6px;
+    margin-bottom: 4px;
+    max-width: 1000px;
+}
