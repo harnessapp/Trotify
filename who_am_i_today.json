@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-09",
-  "puzzle_number": 69,
-  "type": "TRAINER",
-  "answer": "James Rattray",
+  "date": "2026-12-10",
+  "puzzle_number": 70,
+  "type": "HORSE",
+  "answer": "Saint Louis Beat",
   "stats": {
-    "recent_starts": 239,
-    "recent_wins": 32,
-    "horses": 40
+    "starts": 140,
+    "wins": 16,
+    "places": 43
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "My stable has had 239 race starts in the past 12 months.",
+      "text": "I've had 140 race starts.",
       "difficulty": 15,
-      "source": "recent_starts",
+      "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "J _ _ _ _    _ _ _ _ _ _ _"
+      "name_pattern": "S _ _ _ _    _ _ _ _ _    _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've trained 32 winners in the past 12 months.",
-      "difficulty": 40,
-      "source": "recent_wins",
+      "text": "All of my recorded starts have been in Queensland.",
+      "difficulty": 35,
+      "source": "state",
       "revealed_letters": 2,
-      "name_pattern": "J _ _ _ _    R _ _ _ _ _ _"
+      "name_pattern": "S _ _ _ _    L _ _ _ _    _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "The track where I've had the most runners in the past 12 months is Menangle.",
+      "text": "I've won at tracks including Redcliffe, Albion Park, Marburg.",
       "difficulty": 55,
-      "source": "favourite_venue",
-      "revealed_letters": 3,
-      "name_pattern": "J _ _ _ _    R A _ _ _ _ _"
+      "source": "winning_tracks",
+      "revealed_letters": 4,
+      "name_pattern": "S _ _ _ _    L O _ _ _    B _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "The driver used most often by my stable recently is Taylah Osmond.",
-      "difficulty": 70,
-      "source": "favourite_driver",
-      "revealed_letters": 4,
-      "name_pattern": "J _ _ _ _    R A _ T _ _ _"
+      "text": "I'm currently associated most often with trainer Joedy Whitaker.",
+      "difficulty": 75,
+      "source": "trainer",
+      "revealed_letters": 5,
+      "name_pattern": "S _ _ _ _    L O _ _ S    B _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is James. ",
+      "text": "My most recent start was at Albion Park on 3 December 2026, where I finished 6th for trainer Joedy Whitaker and driver Gary Whitaker.",
       "difficulty": 95,
-      "source": "first_name",
-      "revealed_letters": 6,
-      "name_pattern": "J _ _ E _    R A _ T _ A _"
+      "source": "last_start",
+      "revealed_letters": 7,
+      "name_pattern": "S _ _ _ T    L O _ _ S    B E _ _"
     }
   ]
 }
