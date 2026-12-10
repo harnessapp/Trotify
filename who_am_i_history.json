@@ -3738,5 +3738,58 @@
         "name_pattern": "S _ _ _ T    L O _ _ S    B E _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "puzzle_number": 71,
+    "type": "HORSE",
+    "answer": "Final Deadline NZ",
+    "stats": {
+      "starts": 23,
+      "wins": 13,
+      "places": 19
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "I've had 23 race starts.",
+        "difficulty": 15,
+        "source": "career_starts",
+        "revealed_letters": 1,
+        "name_pattern": "F _ _ _ _    _ _ _ _ _ _ _ _    N Z"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've won 13 races and placed 19 times.",
+        "difficulty": 25,
+        "source": "career_record",
+        "revealed_letters": 2,
+        "name_pattern": "F _ _ _ _    D _ _ _ _ _ _ _    N Z"
+      },
+      {
+        "clue_number": 3,
+        "text": "I've won at tracks including Albion Park, Redcliffe.",
+        "difficulty": 55,
+        "source": "winning_tracks",
+        "revealed_letters": 3,
+        "name_pattern": "F _ _ _ _    D E _ _ _ _ _ _    N Z"
+      },
+      {
+        "clue_number": 4,
+        "text": "I'm currently associated most often with trainer Shannon Price.",
+        "difficulty": 75,
+        "source": "trainer",
+        "revealed_letters": 5,
+        "name_pattern": "F _ _ A _    D E _ _ L _ _ _    N Z"
+      },
+      {
+        "clue_number": 5,
+        "text": "My most recent start was at Albion Park on 5 December 2026, where I finished 12th for trainer Shannon Price and driver Adam Sanderson.",
+        "difficulty": 95,
+        "source": "last_start",
+        "revealed_letters": 6,
+        "name_pattern": "F _ _ A _    D E _ _ L _ N _    N Z"
+      }
+    ]
   }
 ]
