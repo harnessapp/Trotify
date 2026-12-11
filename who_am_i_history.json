@@ -3791,5 +3791,58 @@
         "name_pattern": "F _ _ A _    D E _ _ L _ N _    N Z"
       }
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "puzzle_number": 72,
+    "type": "TRAINER",
+    "answer": "Peter Bain",
+    "stats": {
+      "recent_starts": 165,
+      "recent_wins": 54,
+      "horses": 48
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "My stable has had 165 race starts in the past 12 months.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 0,
+        "name_pattern": "_ _ _ _ _    _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've trained 54 winners in the past 12 months.",
+        "difficulty": 40,
+        "source": "recent_wins",
+        "revealed_letters": 1,
+        "name_pattern": "P _ _ _ _    _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "The track where I've had the most runners in the past 12 months is Globe Derby Park.",
+        "difficulty": 55,
+        "source": "favourite_venue",
+        "revealed_letters": 2,
+        "name_pattern": "P _ _ _ _    B _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "The driver used most often by my stable recently is Wayne Hill.",
+        "difficulty": 70,
+        "source": "favourite_driver",
+        "revealed_letters": 3,
+        "name_pattern": "P _ _ _ R    B _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Peter. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 4,
+        "name_pattern": "P _ _ _ R    B A _ _"
+      }
+    ]
   }
 ]

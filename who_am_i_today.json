@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-11",
-  "puzzle_number": 71,
-  "type": "HORSE",
-  "answer": "Final Deadline NZ",
+  "date": "2026-12-12",
+  "puzzle_number": 72,
+  "type": "TRAINER",
+  "answer": "Peter Bain",
   "stats": {
-    "starts": 23,
-    "wins": 13,
-    "places": 19
+    "recent_starts": 165,
+    "recent_wins": 54,
+    "horses": 48
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 23 race starts.",
+      "text": "My stable has had 165 race starts in the past 12 months.",
       "difficulty": 15,
-      "source": "career_starts",
-      "revealed_letters": 1,
-      "name_pattern": "F _ _ _ _    _ _ _ _ _ _ _ _    N Z"
+      "source": "recent_starts",
+      "revealed_letters": 0,
+      "name_pattern": "_ _ _ _ _    _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've won 13 races and placed 19 times.",
-      "difficulty": 25,
-      "source": "career_record",
-      "revealed_letters": 2,
-      "name_pattern": "F _ _ _ _    D _ _ _ _ _ _ _    N Z"
+      "text": "I've trained 54 winners in the past 12 months.",
+      "difficulty": 40,
+      "source": "recent_wins",
+      "revealed_letters": 1,
+      "name_pattern": "P _ _ _ _    _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Albion Park, Redcliffe.",
+      "text": "The track where I've had the most runners in the past 12 months is Globe Derby Park.",
       "difficulty": 55,
-      "source": "winning_tracks",
-      "revealed_letters": 3,
-      "name_pattern": "F _ _ _ _    D E _ _ _ _ _ _    N Z"
+      "source": "favourite_venue",
+      "revealed_letters": 2,
+      "name_pattern": "P _ _ _ _    B _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Shannon Price.",
-      "difficulty": 75,
-      "source": "trainer",
-      "revealed_letters": 5,
-      "name_pattern": "F _ _ A _    D E _ _ L _ _ _    N Z"
+      "text": "The driver used most often by my stable recently is Wayne Hill.",
+      "difficulty": 70,
+      "source": "favourite_driver",
+      "revealed_letters": 3,
+      "name_pattern": "P _ _ _ R    B _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Albion Park on 5 December 2026, where I finished 12th for trainer Shannon Price and driver Adam Sanderson.",
+      "text": "My first name is Peter. ",
       "difficulty": 95,
-      "source": "last_start",
-      "revealed_letters": 6,
-      "name_pattern": "F _ _ A _    D E _ _ L _ N _    N Z"
+      "source": "first_name",
+      "revealed_letters": 4,
+      "name_pattern": "P _ _ _ R    B A _ _"
     }
   ]
 }
