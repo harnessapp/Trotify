@@ -700,6 +700,35 @@ async function loadUpcomingFields() {
     }
 }
 
+let h2hHeroesData = [];
+
+async function loadH2HHeroes() {
+    try {
+        const response = await fetch(
+            "h2h_heroes.json?v=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("H2H Heroes data unavailable");
+        }
+
+        const data = await response.json();
+
+        h2hHeroesData = data.heroes || [];
+
+        console.log(
+            "H2H Heroes loaded:",
+            h2hHeroesData.length,
+            "runners"
+        );
+
+    } catch (error) {
+        h2hHeroesData = [];
+        console.warn("H2H Heroes loading error:", error);
+    }
+}
+
 async function loadDriverAffinity() {
     try {
         const response = await fetch(
@@ -1161,6 +1190,8 @@ function setupNavigation() {
                 showWatchlistView();
             } else if (view === "good-leaders") {
                 showGoodLeadersView();
+            } else if (view === "h2h-heroes") {
+                showH2HHeroesView();
             } else if (view === "driver-affinity") {
                 showDriverAffinityView();
             } else if (view === "model-tips") {
@@ -5641,6 +5672,112 @@ function setDriverAffinityState(state) {
 function setDriverAffinityType(type) {
     selectedDriverAffinityType = type;
     showDriverAffinityView();
+}
+
+function getH2HHeroesItems() {
+    const now = new Date();
+
+    const heroMap = new Map(
+        h2hHeroesData.map(hero => [
+            `${normaliseRaceAnchor(hero.race_key)}|${Number(hero.number)}`,
+            hero
+        ])
+    );
+
+    return allRows.map(row => {
+
+        const anchor = normaliseRaceAnchor(
+            row.RaceAnchorFull || ""
+        );
+
+        const horseNo = formatWholeNumber(
+            row["Horse No"] || row.HorseNo || row.Tab || ""
+        );
+
+        const hero = heroMap.get(
+            `${anchor}|${Number(horseNo)}`
+        );
+
+        if (!hero) return null;
+
+        const barrier = clean(
+            row.Barrier || row.BARRIER || ""
+        ).toUpperCase();
+
+        if (barrier.includes("SCR")) return null;
+
+        const venue = clean(row.Venue || "");
+
+        const state = clean(
+            row.State || row.STATE || row["State "] || ""
+        ).toUpperCase();
+
+        const dateValue = clean(
+            row.Date || row.DATE || row["Meeting Date"] || ""
+        );
+
+        const raceNo = clean(
+            row["Race No"] || row.RaceNo || row.Race || ""
+        ).replace(/^R/i, "");
+
+        const dateKey = parseDateToKey(dateValue);
+        const raceDateTime = getRaceDateTime(row);
+
+        if (!raceDateTime ||
+            !Number.isFinite(raceDateTime.getTime())) {
+            return null;
+        }
+
+        if (raceDateTime < now) return null;
+
+        return {
+            ...hero,
+            key: `${venue}|${state}|${dateValue}|${raceNo}`,
+            anchor,
+            venue,
+            state,
+            dateValue,
+            dateKey,
+            raceNo,
+            raceDateTime,
+            timeUntil: formatTimeUntil(raceDateTime, now),
+            horseNo,
+            horse: clean(row.Horse || "")
+        };
+
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.raceDateTime - b.raceDateTime);
+}
+
+async function showH2HHeroesView() {
+    stopTimelineRefresh();
+    clearNextUpTimer();
+
+    document.querySelector(".hero").style.display = "none";
+    document.querySelector(".dashboard-grid").style.display = "none";
+    document.querySelector(".meetings-panel").style.display = "";
+
+    document.querySelector(".panel-heading").innerHTML = `
+        <span>⚔️</span>
+        <span>Head 2 Head Heroes</span>
+    `;
+
+    await loadH2HHeroes();
+
+    const items = getH2HHeroesItems();
+
+    console.table(items);
+
+    document.getElementById("meetingStrip").innerHTML = `
+        <div class="stable-changes-layout">
+            <div class="stable-changes-header">
+                <div>
+                    <h2>${h2hHeroesData.length} heroes loaded</h2>
+                </div>
+            </div>
+        </div>
+    `;
 }
 
 function showDriverAffinityView() {
@@ -21831,9 +21968,4 @@ async function renderH2HHistory(horse, opponent) {
 
     popup.addEventListener("click", e => {
         if (e.target === popup) {
-            popup.remove();
-        }
-    });
-
-    document.body.appendChild(popup);
-}
+            popup.r
