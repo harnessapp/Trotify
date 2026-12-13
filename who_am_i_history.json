@@ -3897,5 +3897,58 @@
         "name_pattern": "M I _ _ E _    A M _ _ I _ A _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "puzzle_number": 74,
+    "type": "TRAINER",
+    "answer": "Glenn Bull",
+    "stats": {
+      "recent_starts": 534,
+      "recent_wins": 39,
+      "horses": 42
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "My stable has had 534 race starts in the past 12 months.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 0,
+        "name_pattern": "_ _ _ _ _    _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've trained 39 winners in the past 12 months.",
+        "difficulty": 40,
+        "source": "recent_wins",
+        "revealed_letters": 1,
+        "name_pattern": "G _ _ _ _    _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "The track where I've had the most runners in the past 12 months is Shepparton.",
+        "difficulty": 55,
+        "source": "favourite_venue",
+        "revealed_letters": 2,
+        "name_pattern": "G _ _ _ _    B _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "I am the driver used most often by my stable recently.",
+        "difficulty": 70,
+        "source": "favourite_driver",
+        "revealed_letters": 3,
+        "name_pattern": "G _ _ _ N    B _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Glenn. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 4,
+        "name_pattern": "G _ _ _ N    B U _ _"
+      }
+    ]
   }
 ]
