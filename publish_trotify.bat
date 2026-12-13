@@ -64,6 +64,18 @@ if errorlevel 8 (
     exit /b 1
 )
 
+REM Copy latest Head 2 Head Heroes data.
+echo Copying latest Head 2 Head Heroes data...
+
+copy /Y "C:\harness_scraper\harness_api\h2h_heroes.json" "C:\trotify_dashboard\h2h_heroes.json"
+
+if errorlevel 1 (
+    echo ERROR: Failed to copy Head 2 Head Heroes data.
+    exit /b 1
+)
+
+echo Head 2 Head Heroes data ready.
+
 REM Build latest Driver Head-to-Head data.
 echo Building Driver Head-to-Head data...
 

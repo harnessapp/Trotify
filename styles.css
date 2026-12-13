@@ -13278,3 +13278,19 @@ body.legal-modal-open {
     margin-bottom: 4px;
     max-width: 1000px;
 }
+
+/* ==============================
+   HEAD 2 HEAD HEROES
+   ============================== */
+
+.h2h-heroes-table tbody tr:first-child {
+    background: transparent;
+    font-weight: 400;
+}
+
+.h2h-heroes-table tbody tr:last-child {
+    background: rgba(128, 216, 195, 0.06);
+    color: #80d8c3;
+    font-weight: 700;
+    border-top: 1px solid rgba(128, 216, 195, 0.15);
+}
