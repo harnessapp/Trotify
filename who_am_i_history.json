@@ -3950,5 +3950,60 @@
         "name_pattern": "G _ _ _ N    B U _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "puzzle_number": 75,
+    "type": "DRIVER",
+    "answer": "Mark Pitt",
+    "stats": {
+      "career_starts": 2307,
+      "career_wins": 813,
+      "recent_starts": 449,
+      "recent_wins": 159,
+      "recent_places": 283
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "In the past 12 months, I've had 449 drives.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 0,
+        "name_pattern": "_ _ _ _    _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "The track I've driven at most in the past 12 months is Melton.",
+        "difficulty": 40,
+        "source": "favourite_venue",
+        "revealed_letters": 1,
+        "name_pattern": "M _ _ _    _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "My win strike rate over the past 12 months is about 35%.",
+        "difficulty": 50,
+        "source": "win_pct",
+        "revealed_letters": 2,
+        "name_pattern": "M _ _ _    P _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "One of my most recent winners was Willows Girl at Melton.",
+        "difficulty": 75,
+        "source": "recent_winner",
+        "revealed_letters": 3,
+        "name_pattern": "M _ _ K    P _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Mark. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 4,
+        "name_pattern": "M _ _ K    P I _ _"
+      }
+    ]
   }
 ]
