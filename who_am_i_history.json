@@ -4005,5 +4005,60 @@
         "name_pattern": "M _ _ K    P I _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "puzzle_number": 76,
+    "type": "DRIVER",
+    "answer": "Adam Sanderson",
+    "stats": {
+      "career_starts": 3680,
+      "career_wins": 525,
+      "recent_starts": 660,
+      "recent_wins": 88,
+      "recent_places": 252
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "In the past 12 months, I've had 660 drives.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 1,
+        "name_pattern": "A _ _ _    _ _ _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "The track I've driven at most in the past 12 months is Albion Park.",
+        "difficulty": 40,
+        "source": "favourite_venue",
+        "revealed_letters": 2,
+        "name_pattern": "A _ _ _    S _ _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "My win strike rate over the past 12 months is about 13%.",
+        "difficulty": 50,
+        "source": "win_pct",
+        "revealed_letters": 3,
+        "name_pattern": "A _ _ _    S A _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "One of my most recent winners was Shankys Shot NZ at Albion Park.",
+        "difficulty": 75,
+        "source": "recent_winner",
+        "revealed_letters": 5,
+        "name_pattern": "A _ _ M    S A _ _ _ R _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Adam. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 6,
+        "name_pattern": "A _ _ M    S A _ _ _ R _ O _"
+      }
+    ]
   }
 ]
