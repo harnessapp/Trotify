@@ -356,6 +356,44 @@ document.addEventListener("DOMContentLoaded", async () => {
        =====================================================
     */
 
+    const requestedRace = new URLSearchParams(
+        window.location.search
+    ).get("race");
+
+    if (requestedRace) {
+        const raceKey = normaliseRaceAnchor(requestedRace);
+
+        const fieldRow = allRows.find(row =>
+            normaliseRaceAnchor(row.RaceAnchorFull) === raceKey &&
+            parseDateToKey(
+                clean(row.Date || row.DATE || row["Meeting Date"] || "")
+            ) >= todayIso()
+        );
+
+        const race = fieldRow ? {
+            venue: clean(fieldRow.Venue),
+            state: clean(fieldRow.State || fieldRow.STATE || fieldRow["State "] || ""),
+            dateValue: clean(fieldRow.Date || fieldRow.DATE || fieldRow["Meeting Date"] || ""),
+            raceNo: clean(fieldRow["Race No"] || fieldRow.RaceNo || fieldRow.Race || "").replace(/^R/i, "")
+        } : null;
+
+        if (race) {
+            await Promise.allSettled([
+                trialsPromise,
+                first100Promise,
+                hraPromise,
+                raceMediaPromise,
+                fieldSizePromise,
+                liveResultsPromise,
+                dividendsPromise
+            ]);
+
+            openRaceFromHome(race);
+        } else {
+            clearRaceUrl();
+        }
+    }
+
     if (RACE_CHART_SOCIAL_MODE) {
         document.body.classList.add("race-chart-social");
 
@@ -1117,6 +1155,14 @@ function clearRaceUrl() {
 function selectRace(venue, state, dateValue, raceNo) {
     selectedRaceNo = raceNo;
 
+    const raceAnchorFull = getRaceAnchorForUpcomingRace(
+        venue, state, dateValue, raceNo
+    );
+
+    if (raceAnchorFull) {
+        setRaceUrl(raceAnchorFull);
+    }
+
     renderRaceDetail(venue, state, dateValue, raceNo);
     enterUpcomingRaceFocus();
 
@@ -1166,6 +1212,8 @@ function setupNavigation() {
             this.classList.add("active");
 
             const view = this.dataset.view;
+
+            clearRaceUrl();
 
             if (view === "home") {
                 showHomeView();
@@ -10586,8 +10634,7 @@ function openRaceFromHome(race) {
         }
 
         setTimeout(() => {
-            renderRaceDetail(race.venue, race.state, race.dateValue, race.raceNo);
-            enterUpcomingRaceFocus();
+            selectRace(race.venue, race.state, race.dateValue, race.raceNo);
         }, 0);
     }, 0);
 }
