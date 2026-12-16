@@ -13294,3 +13294,143 @@ body.legal-modal-open {
     font-weight: 700;
     border-top: 1px solid rgba(128, 216, 195, 0.15);
 }
+
+/* ==================================================
+   BARRIER STRATEGY
+   ================================================== */
+
+.barrier-strategy-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.barrier-strategy-summary {
+    border: 1px solid var(--border);
+    background: var(--panel-soft);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.barrier-strategy-summary h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin: 0 0 14px;
+}
+
+.barrier-strategy-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.barrier-strategy-table {
+    width: 100%;
+    table-layout: auto;
+    font-size: 13px;
+}
+
+.barrier-strategy-table th,
+.barrier-strategy-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+.barrier-strategy-table th:first-child,
+.barrier-strategy-table td:first-child {
+    width: auto;
+    text-align: left;
+}
+
+.barrier-strategy-table th:not(:first-child),
+.barrier-strategy-table td:not(:first-child) {
+    width: auto;
+    text-align: right;
+}
+
+.barrier-strategy-race {
+    border: 1px solid var(--border);
+    background: var(--panel-soft);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+}
+
+.barrier-strategy-race-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.barrier-strategy-race-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+
+.barrier-strategy-race-result {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.barrier-strategy-race-result span {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.barrier-strategy-race-result small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.barrier-strategy-note {
+    color: #ffbe50;
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+.barrier-strategy-disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 16px 4px;
+}
+
+#barrierStrategyDate {
+    background: #101923;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#barrierStrategyDailySummary {
+    margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+    .barrier-strategy-summary,
+    .barrier-strategy-race {
+        padding: 12px;
+    }
+
+    .barrier-strategy-table th,
+    .barrier-strategy-table td {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .barrier-strategy-race-header h3 {
+        font-size: 15px;
+    }
+
+    .barrier-strategy-race-result span {
+        font-size: 16px;
+    }
+}

@@ -1271,6 +1271,8 @@ function setupNavigation() {
                 showBoxTickersView();
             } else if (view === "race-charts") {
                 showPositionRaceChartView();
+            } else if (view === "barrier-strategy") {
+                showBarrierStrategyView();
             } else if (view === "race-finder") {
                 showRaceFinderView();
             } else {
@@ -16295,6 +16297,8 @@ function parseCSV(text) {
         return result;
     });
 }
+
+
 function splitCSVLine(line) {
     const result = [];
     let current = "";
@@ -22261,4 +22265,467 @@ async function renderH2HHistory(horse, opponent) {
     });
 
     document.body.appendChild(popup);
+}
+
+async function showBarrierStrategyView() {
+    stopTimelineRefresh();
+    clearNextUpTimer();
+    disposeRaceChart();
+
+    document.querySelector(".hero").style.display = "none";
+    document.querySelector(".dashboard-grid").style.display = "none";
+    document.querySelector(".meetings-panel").style.display = "";
+
+    document.querySelector(".panel-heading").innerHTML = `
+        <span>📊</span>
+        <span>Barrier Strategy</span>
+    `;
+
+    document.getElementById("meetingStrip").innerHTML = `
+        <div class="barrier-strategy-page">
+
+            <div class="race-charts-intro">
+                <div>
+                    <div class="race-panel-eyebrow">
+                        Forward performance tracking
+                    </div>
+
+                    <h2>Barrier Strategy</h2>
+
+                    <p>
+                        Tracking simulated BACK and LAY selections
+                        based on historical barrier profitability
+                        since 16 December 2026.
+                    </p>
+                </div>
+
+                <div class="race-chart-badge">
+                    MINIMUM 100 BSP STARTS
+                </div>
+            </div>
+
+            <div id="barrierStrategyCumulative"></div>
+
+            <div class="race-chart-controls-card">
+                <div class="race-chart-control-group">
+                    <label>Race date</label>
+
+                    <select id="barrierStrategyDate">
+                        <option value="">Loading...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="barrierStrategyDailySummary"></div>
+
+            <div id="barrierStrategySelections">
+                Loading Barrier Strategy data...
+            </div>
+
+            <div class="barrier-strategy-disclaimer">
+                Simulated performance only.
+                BACK to collect $100.
+                LAY with $100 liability.
+                Commission of 5% on positive net race profit.
+                SP results are provisional until BSP is available.
+            </div>
+
+        </div>
+    `;
+    await loadBarrierStrategyData();
+}
+
+async function loadBarrierStrategyData() {
+    try {
+        const response = await fetch(
+            "barrier_strategy_results.csv?v=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load Barrier Strategy data.");
+        }
+
+        const rows = parseCSV(await response.text());
+
+        const dateSelect = document.getElementById(
+            "barrierStrategyDate"
+        );
+
+        if (!dateSelect) return;
+
+        const today = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Australia/Melbourne",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).format(new Date());
+
+        const dates = [...new Set([
+            today,
+            ...rows.map(row => row.Date).filter(Boolean)
+        ])].sort().reverse();
+
+        dateSelect.innerHTML = dates.map(date => {
+            const label = date.split("-").reverse().join("/");
+
+            return `
+                <option value="${escapeHtml(date)}">
+                    ${escapeHtml(label)}
+                    ${date === today ? " (Today)" : ""}
+                </option>
+            `;
+        }).join("");
+
+        dateSelect.value = today;
+
+        dateSelect.addEventListener("change", () => {
+            renderBarrierStrategyDay(rows, dateSelect.value);
+        });
+
+        renderBarrierStrategySummary(
+            rows,
+            "barrierStrategyCumulative",
+            "Cumulative Performance"
+        );
+
+        renderBarrierStrategyDay(rows, dateSelect.value);
+
+    } catch (error) {
+        console.error(error);
+
+        const panel = document.getElementById(
+            "barrierStrategySelections"
+        );
+
+        if (panel) {
+            panel.textContent =
+                "Unable to load Barrier Strategy data.";
+        }
+    }
+}
+
+
+function barrierStrategyMoney(value) {
+    const number = Number(value) || 0;
+
+    return (number < 0 ? "-$" : "$") +
+        Math.abs(number).toLocaleString("en-AU", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+}
+
+
+function barrierStrategyColour(value) {
+    const number = Number(value) || 0;
+
+    if (number > 0) return "roi-positive";
+    if (number < 0) return "roi-negative";
+
+    return "roi-neutral";
+}
+
+
+function renderBarrierStrategySummary(rows, targetId, title) {
+    const panel = document.getElementById(targetId);
+
+    if (!panel) return;
+
+    const completed = rows.filter(row =>
+        ["Final", "Provisional"].includes(row.RaceStatus) &&
+        ["Final", "Provisional"].includes(row.Status)
+    );
+
+    const groups = [
+        { label: "BACK", direction: "BACK" },
+        { label: "LAY", direction: "LAY" },
+        { label: "COMBINED", direction: null }
+    ];
+
+    const summaryRows = groups.map(group => {
+        const selections = rows.filter(row =>
+            !group.direction ||
+            row.Direction === group.direction
+        );
+
+        const settled = completed.filter(row =>
+            !group.direction ||
+            row.Direction === group.direction
+        );
+
+        const risk = settled.reduce(
+            (sum, row) => sum + (Number(row.Risk) || 0), 0
+        );
+
+        const gross = settled.reduce(
+            (sum, row) => sum + (Number(row.GrossPnL) || 0), 0
+        );
+
+        const commission = settled.reduce(
+            (sum, row) => sum + (Number(row.Commission) || 0), 0
+        );
+
+        const net = settled.reduce(
+            (sum, row) => sum + (Number(row.NetPnL) || 0), 0
+        );
+
+        const roi = risk > 0
+            ? (100 * net / risk).toFixed(2) + "%"
+            : "—";
+
+        return `
+            <tr class="${group.direction ? "" : "barrier-total-row"}">
+                <td>${group.label}</td>
+                <td>${selections.length}</td>
+                <td>${settled.length}</td>
+                <td>${barrierStrategyMoney(risk)}</td>
+                <td class="${barrierStrategyColour(gross)}">
+                    ${barrierStrategyMoney(gross)}
+                </td>
+                <td>${barrierStrategyMoney(commission)}</td>
+                <td class="${barrierStrategyColour(net)}">
+                    ${barrierStrategyMoney(net)}
+                </td>
+                <td class="${barrierStrategyColour(net)}">
+                    ${roi}
+                </td>
+            </tr>
+        `;
+    }).join("");
+
+    const provisional = completed.some(
+        row => row.RaceStatus === "Provisional"
+    );
+
+    panel.innerHTML = `
+        <div class="barrier-strategy-summary">
+            <h3>${escapeHtml(title)}</h3>
+
+            <div class="barrier-strategy-table-wrap">
+                <table class="data-table barrier-strategy-table">
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Selections</th>
+                            <th>Settled</th>
+                            <th>Risked</th>
+                            <th>Gross P&L</th>
+                            <th>Commission</th>
+                            <th>Net P&L</th>
+                            <th>ROI</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${summaryRows}
+                    </tbody>
+                </table>
+            </div>
+
+            ${provisional ? `
+                <p class="barrier-strategy-note">
+                    Includes provisional SP settlements.
+                </p>
+            ` : ""}
+        </div>
+    `;
+}
+
+
+function renderBarrierStrategyDay(rows, date) {
+    const daily = rows.filter(row => row.Date === date);
+
+    renderBarrierStrategySummary(
+        daily,
+        "barrierStrategyDailySummary",
+        "Daily Performance"
+    );
+
+    const panel = document.getElementById(
+        "barrierStrategySelections"
+    );
+
+    if (!panel) return;
+
+    if (!daily.length) {
+        panel.innerHTML = `
+            <div class="coming-soon-card">
+                <div class="coming-soon-title">
+                    No recorded selections
+                </div>
+                <p>
+                    No Barrier Strategy selections have been
+                    recorded for this date.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    const races = new Map();
+
+    daily.forEach(row => {
+        const key = row.RaceAnchorFull;
+
+        if (!races.has(key)) {
+            races.set(key, []);
+        }
+
+        races.get(key).push(row);
+    });
+
+    const orderedRaces = [...races.values()].sort(
+        (a, b) =>
+            Date.parse(a[0].RaceStartUTC) -
+            Date.parse(b[0].RaceStartUTC)
+    );
+
+    panel.innerHTML = orderedRaces.map(runners => {
+        const first = runners[0];
+
+        const raceStatus = first.RaceStatus;
+
+        const complete = ["Final", "Provisional"].includes(
+            raceStatus
+        );
+
+        const raceNet = runners.reduce(
+            (sum, row) => sum + (Number(row.NetPnL) || 0), 0
+        );
+
+        const raceTime = new Date(
+            first.RaceStartUTC
+        ).toLocaleTimeString("en-AU", {
+            timeZone: "Australia/Melbourne",
+            hour: "numeric",
+            minute: "2-digit"
+        });
+
+        const runnerRows = runners.sort(
+            (a, b) => Number(a["Horse No"]) -
+                      Number(b["Horse No"])
+        ).map(row => {
+            const settled = ["Final", "Provisional"].includes(
+                row.Status
+            );
+
+            const historicalROI = Number(row["Historical ROI"]);
+
+            const directionClass = row.Direction === "BACK"
+                ? "roi-positive"
+                : "roi-negative";
+
+            const price = settled
+                ? Number(row.SettlementPrice).toFixed(2)
+                    + " " + escapeHtml(row.PriceType)
+                : "—";
+
+            const pnl = complete && settled
+                ? barrierStrategyMoney(row.NetPnL)
+                : row.Status === "Void" ? "Void" : "—";
+
+            return `
+                <tr>
+                    <td>
+                        ${escapeHtml(row["Horse No"])}.
+                        ${escapeHtml(row.Horse)}
+                    </td>
+
+                    <td>${escapeHtml(row.Barrier)}</td>
+
+                    <td class="${directionClass}">
+                        ${escapeHtml(row.Direction)}
+                    </td>
+
+                    <td>
+                        ${Number(row["BSP Starts"]).toLocaleString()}
+                    </td>
+
+                    <td class="${barrierStrategyColour(historicalROI)}">
+                        ${historicalROI.toFixed(2)}%
+                    </td>
+
+                    <td>${price}</td>
+
+                    <td>
+                        ${settled ? escapeHtml(row.Placing) : "—"}
+                    </td>
+
+                    <td>
+                        ${settled
+                            ? barrierStrategyMoney(row.Risk)
+                            : "—"}
+                    </td>
+
+                    <td class="${complete
+                        ? barrierStrategyColour(row.NetPnL)
+                        : "roi-neutral"}">
+                        ${pnl}
+                    </td>
+
+                    <td>${escapeHtml(row.Status)}</td>
+                </tr>
+            `;
+        }).join("");
+
+        return `
+            <div class="barrier-strategy-race">
+
+                <div class="barrier-strategy-race-header">
+                    <div>
+                        <h3>
+                            ${escapeHtml(first.Venue)}
+                            — Race ${escapeHtml(first["Race No"])}
+                        </h3>
+
+                        <div class="race-meta">
+                            ${escapeHtml(raceTime)} AEDT/AEST
+                            · ${escapeHtml(first.Distance)}m
+                            · ${escapeHtml(first.Gait)}
+                            · ${escapeHtml(first.Start)}
+                        </div>
+                    </div>
+
+                    <div class="barrier-strategy-race-result">
+                        <span class="${complete
+                            ? barrierStrategyColour(raceNet)
+                            : "roi-neutral"}">
+                            ${complete
+                                ? barrierStrategyMoney(raceNet)
+                                : escapeHtml(raceStatus)}
+                        </span>
+
+                        ${complete ? `
+                            <small>${escapeHtml(raceStatus)}</small>
+                        ` : ""}
+                    </div>
+                </div>
+
+                <div class="barrier-strategy-table-wrap">
+                    <table class="data-table barrier-strategy-table">
+                        <thead>
+                            <tr>
+                                <th>Horse</th>
+                                <th>Barrier</th>
+                                <th>Action</th>
+                                <th>BSP Starts</th>
+                                <th>Hist. ROI</th>
+                                <th>Price</th>
+                                <th>Place</th>
+                                <th>Risked</th>
+                                <th>Net P&L</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            ${runnerRows}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        `;
+    }).join("");
 }
