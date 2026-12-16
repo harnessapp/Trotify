@@ -1093,6 +1093,27 @@ function enterUpcomingRaceFocus() {
     layout.classList.remove("drawer-open");
 }
 
+function setRaceUrl(raceAnchorFull) {
+    const url = new URL(window.location.href);
+
+    url.searchParams.set(
+        "race",
+        normaliseRaceAnchor(raceAnchorFull)
+    );
+
+    window.history.replaceState(null, "", url);
+}
+
+function clearRaceUrl() {
+    const url = new URL(window.location.href);
+
+    if (!url.searchParams.has("race")) return;
+
+    url.searchParams.delete("race");
+
+    window.history.replaceState(null, "", url);
+}
+
 function selectRace(venue, state, dateValue, raceNo) {
     selectedRaceNo = raceNo;
 
