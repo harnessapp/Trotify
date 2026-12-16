@@ -22924,3 +22924,30 @@ function renderBarrierStrategyDay(rows, date, statusFilter = null) {
         `;
     }).join("");
 }
+
+function formatBarrierStrategyPlace(value) {
+    const raw = String(value ?? "").trim();
+
+    if (!raw) return "—";
+
+    if (raw === "*1") return "1st (DH)";
+
+    const place = Number(raw);
+
+    if (!Number.isInteger(place) || place < 1) {
+        return raw.toUpperCase();
+    }
+
+    const lastTwo = place % 100;
+
+    if (lastTwo >= 11 && lastTwo <= 13) {
+        return place + "th";
+    }
+
+    switch (place % 10) {
+        case 1: return place + "st";
+        case 2: return place + "nd";
+        case 3: return place + "rd";
+        default: return place + "th";
+    }
+}
