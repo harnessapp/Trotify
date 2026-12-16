@@ -22498,9 +22498,28 @@ function renderBarrierStrategySummary(rows, targetId, title) {
         row => row.RaceStatus === "Provisional"
     );
 
+    const combinedRisk = completed.reduce(
+        (sum, row) => sum + (Number(row.Risk) || 0), 0
+    );
+
+    const combinedNet = completed.reduce(
+        (sum, row) => sum + (Number(row.NetPnL) || 0), 0
+    );
+
+    const combinedROI = combinedRisk > 0
+        ? (100 * combinedNet / combinedRisk).toFixed(2) + "%"
+        : "—";
+
     panel.innerHTML = `
-        <div class="barrier-strategy-summary">
-            <h3>${escapeHtml(title)}</h3>
+        <details class="barrier-strategy-summary">
+            <summary class="barrier-strategy-collapse-heading">
+                <span>${escapeHtml(title)}</span>
+                <span class="barrier-strategy-collapse-result ${barrierStrategyColour(combinedNet)}">
+                    ${barrierStrategyMoney(combinedNet)}
+                    &nbsp;·&nbsp; ROI ${combinedROI}
+                    ${provisional ? " *" : ""}
+                </span>
+            </summary>
 
             <div class="barrier-strategy-table-wrap">
                 <table class="data-table barrier-strategy-table">
@@ -22528,7 +22547,7 @@ function renderBarrierStrategySummary(rows, targetId, title) {
                     Includes provisional SP settlements.
                 </p>
             ` : ""}
-        </div>
+        </details>
     `;
 }
 
