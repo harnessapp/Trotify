@@ -22595,6 +22595,8 @@ function renderBarrierStrategySummary(rows, targetId, title) {
             <summary class="barrier-strategy-collapse-heading">
                 <span>${escapeHtml(title)}</span>
                 <span class="barrier-strategy-collapse-result ${barrierStrategyColour(combinedNet)}">
+                    ${completed.length.toLocaleString()} bets
+                    &nbsp;·&nbsp;
                     ${barrierStrategyMoney(combinedNet)}
                     &nbsp;·&nbsp; ROI ${combinedROI}
                     ${provisional ? " *" : ""}
@@ -22844,7 +22846,7 @@ function renderBarrierStrategyDay(rows, date, statusFilter = null) {
                     <td>${price}</td>
 
                     <td>
-                        ${settled ? escapeHtml(row.Placing) : "—"}
+                        ${settled ? escapeHtml(formatBarrierStrategyPlace(row.Placing)) : "—"}
                     </td>
 
                     <td>
