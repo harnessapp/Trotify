@@ -13434,3 +13434,112 @@ body.legal-modal-open {
         font-size: 16px;
     }
 }
+
+/* Barrier Strategy - collapsible summaries and filters */
+
+.barrier-strategy-collapse-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    list-style: none;
+}
+
+.barrier-strategy-collapse-heading::-webkit-details-marker {
+    display: none;
+}
+
+.barrier-strategy-collapse-heading::before {
+    content: "▸";
+    font-size: 16px;
+}
+
+.barrier-strategy-summary[open]
+.barrier-strategy-collapse-heading::before {
+    content: "▾";
+}
+
+.barrier-strategy-collapse-result {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.barrier-strategy-summary {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+.barrier-strategy-summary[open]
+.barrier-strategy-table-wrap {
+    margin-top: 16px;
+}
+
+.barrier-strategy-status-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.barrier-status-button {
+    background: #101923;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.barrier-status-button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.barrier-status-button.active {
+    background: rgba(78, 201, 176, 0.14);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+#barrierStrategyDailySummary {
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .barrier-strategy-collapse-heading {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .barrier-strategy-collapse-result {
+        font-size: 11px;
+    }
+
+    .barrier-status-button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+.barrier-strategy-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.barrier-strategy-intro .race-chart-badge {
+    flex-shrink: 0;
+}

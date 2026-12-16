@@ -22284,20 +22284,11 @@ async function showBarrierStrategyView() {
     document.getElementById("meetingStrip").innerHTML = `
         <div class="barrier-strategy-page">
 
-            <div class="race-charts-intro">
-                <div>
-                    <div class="race-panel-eyebrow">
-                        Forward performance tracking
-                    </div>
-
-                    <h2>Barrier Strategy</h2>
-
-                    <p>
-                        Tracking simulated BACK and LAY selections
-                        based on historical barrier profitability
-                        since 16 December 2026.
-                    </p>
-                </div>
+            <div class="barrier-strategy-intro">
+                <span>
+                    Tracking simulated BACK and LAY selections
+                    based on historical barrier profitability.
+                </span>
 
                 <div class="race-chart-badge">
                     MINIMUM 100 BSP STARTS
@@ -22314,8 +22305,16 @@ async function showBarrierStrategyView() {
                         <option value="">Loading...</option>
                     </select>
                 </div>
-            </div>
 
+                <div class="race-chart-control-group">
+                    <label>Race status</label>
+
+                    <div id="barrierStrategyStatusFilter"
+                         class="barrier-strategy-status-filter">
+                    </div>
+                </div>
+
+            </div>
             <div id="barrierStrategyDailySummary"></div>
 
             <div id="barrierStrategySelections">
@@ -22335,7 +22334,18 @@ async function showBarrierStrategyView() {
     await loadBarrierStrategyData();
 }
 
+let barrierStrategyRefreshTimer = null;
+let barrierStrategyLastCSV = null;
+
 async function loadBarrierStrategyData() {
+    clearTimeout(barrierStrategyRefreshTimer);
+
+    const originalDateSelect = document.getElementById(
+        "barrierStrategyDate"
+    );
+
+    if (!originalDateSelect) return;
+
     try {
         const response = await fetch(
             "barrier_strategy_results.csv?v=" + Date.now(),
@@ -22346,13 +22356,13 @@ async function loadBarrierStrategyData() {
             throw new Error("Unable to load Barrier Strategy data.");
         }
 
-        const rows = parseCSV(await response.text());
+        const csv = await response.text();
 
         const dateSelect = document.getElementById(
             "barrierStrategyDate"
         );
 
-        if (!dateSelect) return;
+        if (dateSelect !== originalDateSelect) return;
 
         const today = new Intl.DateTimeFormat("en-CA", {
             timeZone: "Australia/Melbourne",
@@ -22361,50 +22371,120 @@ async function loadBarrierStrategyData() {
             day: "2-digit"
         }).format(new Date());
 
-        const dates = [...new Set([
-            today,
-            ...rows.map(row => row.Date).filter(Boolean)
-        ])].sort().reverse();
+        const previousDate = dateSelect.value;
 
-        dateSelect.innerHTML = dates.map(date => {
-            const label = date.split("-").reverse().join("/");
+        const previousFilter = document.querySelector(
+            "#barrierStrategyStatusFilter .active"
+        )?.dataset.status || null;
 
-            return `
-                <option value="${escapeHtml(date)}">
-                    ${escapeHtml(label)}
-                    ${date === today ? " (Today)" : ""}
-                </option>
-            `;
-        }).join("");
+        const cumulativeOpen = document.querySelector(
+            "#barrierStrategyCumulative details"
+        )?.open || false;
 
-        dateSelect.value = today;
+        const dailyOpen = document.querySelector(
+            "#barrierStrategyDailySummary details"
+        )?.open || false;
 
-        dateSelect.addEventListener("change", () => {
-            renderBarrierStrategyDay(rows, dateSelect.value);
-        });
-
-        renderBarrierStrategySummary(
-            rows,
-            "barrierStrategyCumulative",
-            "Cumulative Performance"
+        const firstLoad = !document.querySelector(
+            "#barrierStrategyCumulative details"
         );
 
-        renderBarrierStrategyDay(rows, dateSelect.value);
+        if (firstLoad || csv !== barrierStrategyLastCSV) {
+
+            const rows = parseCSV(csv);
+
+            const dates = [...new Set([
+                today,
+                ...rows.map(row => row.Date).filter(Boolean)
+            ])].sort().reverse();
+
+            dateSelect.innerHTML = dates.map(date => {
+                const label = date.split("-").reverse().join("/");
+
+                return `
+                    <option value="${escapeHtml(date)}">
+                        ${escapeHtml(label)}
+                        ${date === today ? " (Today)" : ""}
+                    </option>
+                `;
+            }).join("");
+
+            dateSelect.value = dates.includes(previousDate)
+                ? previousDate
+                : today;
+
+            dateSelect.onchange = () => {
+                renderBarrierStrategyDay(
+                    rows,
+                    dateSelect.value
+                );
+            };
+
+            renderBarrierStrategySummary(
+                rows,
+                "barrierStrategyCumulative",
+                "Cumulative Performance"
+            );
+
+            renderBarrierStrategyDay(
+                rows,
+                dateSelect.value,
+                previousFilter
+            );
+
+            const cumulativeDetails = document.querySelector(
+                "#barrierStrategyCumulative details"
+            );
+
+            const dailyDetails = document.querySelector(
+                "#barrierStrategyDailySummary details"
+            );
+
+            if (cumulativeDetails) {
+                cumulativeDetails.open = cumulativeOpen;
+            }
+
+            if (dailyDetails) {
+                dailyDetails.open = dailyOpen;
+            }
+
+            barrierStrategyLastCSV = csv;
+        }
 
     } catch (error) {
-        console.error(error);
+        console.error("Barrier Strategy refresh failed:", error);
 
-        const panel = document.getElementById(
-            "barrierStrategySelections"
-        );
+        if (
+            document.getElementById("barrierStrategyDate") ===
+            originalDateSelect
+        ) {
+            const panel = document.getElementById(
+                "barrierStrategySelections"
+            );
 
-        if (panel) {
-            panel.textContent =
-                "Unable to load Barrier Strategy data.";
+            if (
+                panel &&
+                !document.querySelector(
+                    "#barrierStrategyCumulative details"
+                )
+            ) {
+                panel.textContent =
+                    "Unable to load Barrier Strategy data. Retrying shortly...";
+            }
+        }
+
+    } finally {
+        if (
+            document.getElementById("barrierStrategyDate") ===
+            originalDateSelect
+        ) {
+            barrierStrategyRefreshTimer = setTimeout(
+                loadBarrierStrategyData,
+                60000
+            );
         }
     }
 }
-
 
 function barrierStrategyMoney(value) {
     const number = Number(value) || 0;
@@ -22552,8 +22632,70 @@ function renderBarrierStrategySummary(rows, targetId, title) {
 }
 
 
-function renderBarrierStrategyDay(rows, date) {
+function renderBarrierStrategyDay(rows, date, statusFilter = null) {
     const daily = rows.filter(row => row.Date === date);
+
+    const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Australia/Melbourne",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+    if (!statusFilter) {
+        statusFilter = date === today
+            ? "upcoming"
+            : "resulted";
+    }
+
+    const raceStatuses = new Map();
+
+    daily.forEach(row => {
+        raceStatuses.set(
+            row.RaceAnchorFull,
+            row.RaceStatus
+        );
+    });
+
+    const resultedStatuses = [
+        "Final", "Provisional", "Void"
+    ];
+
+    const resultedCount = [...raceStatuses.values()].filter(
+        status => resultedStatuses.includes(status)
+    ).length;
+
+    const upcomingCount = raceStatuses.size - resultedCount;
+
+    const filterPanel = document.getElementById(
+        "barrierStrategyStatusFilter"
+    );
+
+    if (filterPanel) {
+        const options = [
+            { value: "upcoming", label: "Upcoming", count: upcomingCount },
+            { value: "resulted", label: "Resulted", count: resultedCount },
+            { value: "all", label: "All", count: raceStatuses.size }
+        ];
+
+        filterPanel.innerHTML = options.map(option => `
+            <button type="button"
+                class="barrier-status-button ${statusFilter === option.value ? "active" : ""}"
+                data-status="${option.value}">
+                ${option.label} (${option.count})
+            </button>
+        `).join("");
+
+        filterPanel.querySelectorAll("button").forEach(button => {
+            button.addEventListener("click", () => {
+                renderBarrierStrategyDay(
+                    rows,
+                    date,
+                    button.dataset.status
+                );
+            });
+        });
+    }
 
     renderBarrierStrategySummary(
         daily,
@@ -22594,11 +22736,45 @@ function renderBarrierStrategyDay(rows, date) {
         races.get(key).push(row);
     });
 
-    const orderedRaces = [...races.values()].sort(
-        (a, b) =>
-            Date.parse(a[0].RaceStartUTC) -
-            Date.parse(b[0].RaceStartUTC)
-    );
+    const isResulted = runners =>
+        resultedStatuses.includes(runners[0].RaceStatus);
+
+    const orderedRaces = [...races.values()]
+        .filter(runners => {
+            if (statusFilter === "upcoming") {
+                return !isResulted(runners);
+            }
+
+            if (statusFilter === "resulted") {
+                return isResulted(runners);
+            }
+
+            return true;
+        })
+        .sort((a, b) => {
+            const statusDifference =
+                Number(isResulted(a)) - Number(isResulted(b));
+
+            if (statusDifference !== 0) {
+                return statusDifference;
+            }
+
+            return Date.parse(a[0].RaceStartUTC) -
+                   Date.parse(b[0].RaceStartUTC);
+        });
+
+    if (!orderedRaces.length) {
+        panel.innerHTML = `
+            <div class="coming-soon-card">
+                <div class="coming-soon-title">
+                    ${statusFilter === "resulted"
+                        ? "No resulted races yet"
+                        : "No remaining upcoming races"}
+                </div>
+            </div>
+        `;
+        return;
+    }
 
     panel.innerHTML = orderedRaces.map(runners => {
         const first = runners[0];
