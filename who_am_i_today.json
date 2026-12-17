@@ -1,55 +1,53 @@
 {
-  "date": "2026-12-17",
-  "puzzle_number": 77,
-  "type": "DRIVER",
-  "answer": "Jocelyn Young",
+  "date": "2026-12-18",
+  "puzzle_number": 78,
+  "type": "HORSE",
+  "answer": "Major Icon NZ",
   "stats": {
-    "career_starts": 1730,
-    "career_wins": 223,
-    "recent_starts": 261,
-    "recent_wins": 29,
-    "recent_places": 89
+    "starts": 90,
+    "wins": 11,
+    "places": 42
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "In the past 12 months, I've had 261 drives.",
+      "text": "I've had 90 race starts.",
       "difficulty": 15,
-      "source": "recent_starts",
-      "revealed_letters": 1,
-      "name_pattern": "J _ _ _ _ _ _    _ _ _ _ _"
+      "source": "career_starts",
+      "revealed_letters": 0,
+      "name_pattern": "_ _ _ _ _    _ _ _ _    N Z"
     },
     {
       "clue_number": 2,
-      "text": "The track I've driven at most in the past 12 months is Gloucester Park.",
-      "difficulty": 40,
-      "source": "favourite_venue",
-      "revealed_letters": 2,
-      "name_pattern": "J _ _ _ _ _ _    Y _ _ _ _"
+      "text": "I've won 11 races and placed 42 times.",
+      "difficulty": 25,
+      "source": "career_record",
+      "revealed_letters": 1,
+      "name_pattern": "M _ _ _ _    _ _ _ _    N Z"
     },
     {
       "clue_number": 3,
-      "text": "My win strike rate over the past 12 months is about 11%.",
-      "difficulty": 50,
-      "source": "win_pct",
-      "revealed_letters": 3,
-      "name_pattern": "J _ _ _ _ _ N    Y _ _ _ _"
+      "text": "I've won at tracks including Albion Park, Penrith, Globe Derby Park.",
+      "difficulty": 55,
+      "source": "winning_tracks",
+      "revealed_letters": 2,
+      "name_pattern": "M _ _ _ _    I _ _ _    N Z"
     },
     {
       "clue_number": 4,
-      "text": "One of my most recent winners was Little Darling at Gloucester Park.",
+      "text": "I'm currently associated most often with trainer Leon Jurd.",
       "difficulty": 75,
-      "source": "recent_winner",
-      "revealed_letters": 4,
-      "name_pattern": "J _ _ _ _ _ N    Y O _ _ _"
+      "source": "trainer",
+      "revealed_letters": 3,
+      "name_pattern": "M _ _ _ R    I _ _ _    N Z"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Jocelyn. ",
+      "text": "My most recent start was at Penrith on 17 December 2026, where I finished 2nd for trainer Leon Jurd and driver Mason Bigeni.",
       "difficulty": 95,
-      "source": "first_name",
-      "revealed_letters": 6,
-      "name_pattern": "J _ _ E _ _ N    Y O _ N _"
+      "source": "last_start",
+      "revealed_letters": 4,
+      "name_pattern": "M _ _ _ R    I C _ _    N Z"
     }
   ]
 }

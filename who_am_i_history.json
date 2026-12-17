@@ -4115,5 +4115,58 @@
         "name_pattern": "J _ _ E _ _ N    Y O _ N _"
       }
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "puzzle_number": 78,
+    "type": "HORSE",
+    "answer": "Major Icon NZ",
+    "stats": {
+      "starts": 90,
+      "wins": 11,
+      "places": 42
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "I've had 90 race starts.",
+        "difficulty": 15,
+        "source": "career_starts",
+        "revealed_letters": 0,
+        "name_pattern": "_ _ _ _ _    _ _ _ _    N Z"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've won 11 races and placed 42 times.",
+        "difficulty": 25,
+        "source": "career_record",
+        "revealed_letters": 1,
+        "name_pattern": "M _ _ _ _    _ _ _ _    N Z"
+      },
+      {
+        "clue_number": 3,
+        "text": "I've won at tracks including Albion Park, Penrith, Globe Derby Park.",
+        "difficulty": 55,
+        "source": "winning_tracks",
+        "revealed_letters": 2,
+        "name_pattern": "M _ _ _ _    I _ _ _    N Z"
+      },
+      {
+        "clue_number": 4,
+        "text": "I'm currently associated most often with trainer Leon Jurd.",
+        "difficulty": 75,
+        "source": "trainer",
+        "revealed_letters": 3,
+        "name_pattern": "M _ _ _ R    I _ _ _    N Z"
+      },
+      {
+        "clue_number": 5,
+        "text": "My most recent start was at Penrith on 17 December 2026, where I finished 2nd for trainer Leon Jurd and driver Mason Bigeni.",
+        "difficulty": 95,
+        "source": "last_start",
+        "revealed_letters": 4,
+        "name_pattern": "M _ _ _ R    I C _ _    N Z"
+      }
+    ]
   }
 ]
