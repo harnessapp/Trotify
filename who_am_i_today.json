@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-18",
-  "puzzle_number": 78,
-  "type": "HORSE",
-  "answer": "Major Icon NZ",
+  "date": "2026-12-19",
+  "puzzle_number": 79,
+  "type": "TRAINER",
+  "answer": "Charlie Castles",
   "stats": {
-    "starts": 90,
-    "wins": 11,
-    "places": 42
+    "recent_starts": 125,
+    "recent_wins": 23,
+    "horses": 26
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 90 race starts.",
+      "text": "My stable has had 125 race starts in the past 12 months.",
       "difficulty": 15,
-      "source": "career_starts",
-      "revealed_letters": 0,
-      "name_pattern": "_ _ _ _ _    _ _ _ _    N Z"
+      "source": "recent_starts",
+      "revealed_letters": 1,
+      "name_pattern": "C _ _ _ _ _ _    _ _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've won 11 races and placed 42 times.",
-      "difficulty": 25,
-      "source": "career_record",
-      "revealed_letters": 1,
-      "name_pattern": "M _ _ _ _    _ _ _ _    N Z"
+      "text": "I've trained 23 winners in the past 12 months.",
+      "difficulty": 40,
+      "source": "recent_wins",
+      "revealed_letters": 2,
+      "name_pattern": "C _ _ _ _ _ _    C _ _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Albion Park, Penrith, Globe Derby Park.",
+      "text": "The track where I've had the most runners in the past 12 months is Launceston.",
       "difficulty": 55,
-      "source": "winning_tracks",
-      "revealed_letters": 2,
-      "name_pattern": "M _ _ _ _    I _ _ _    N Z"
+      "source": "favourite_venue",
+      "revealed_letters": 4,
+      "name_pattern": "C _ _ _ _ _ E    C _ S _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Leon Jurd.",
-      "difficulty": 75,
-      "source": "trainer",
-      "revealed_letters": 3,
-      "name_pattern": "M _ _ _ R    I _ _ _    N Z"
+      "text": "I am the driver used most often by my stable recently.",
+      "difficulty": 70,
+      "source": "favourite_driver",
+      "revealed_letters": 5,
+      "name_pattern": "C _ _ R _ _ E    C _ S _ _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Penrith on 17 December 2026, where I finished 2nd for trainer Leon Jurd and driver Mason Bigeni.",
+      "text": "My first name is Charlie. ",
       "difficulty": 95,
-      "source": "last_start",
-      "revealed_letters": 4,
-      "name_pattern": "M _ _ _ R    I C _ _    N Z"
+      "source": "first_name",
+      "revealed_letters": 7,
+      "name_pattern": "C H _ R _ _ E    C _ S _ _ E _"
     }
   ]
 }
