@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-19",
-  "puzzle_number": 79,
-  "type": "TRAINER",
-  "answer": "Charlie Castles",
+  "date": "2026-12-20",
+  "puzzle_number": 80,
+  "type": "HORSE",
+  "answer": "October Racketeer",
   "stats": {
-    "recent_starts": 125,
-    "recent_wins": 23,
-    "horses": 26
+    "starts": 153,
+    "wins": 18,
+    "places": 60
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "My stable has had 125 race starts in the past 12 months.",
+      "text": "I've had 153 race starts.",
       "difficulty": 15,
-      "source": "recent_starts",
+      "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "C _ _ _ _ _ _    _ _ _ _ _ _ _"
+      "name_pattern": "O _ _ _ _ _ _    _ _ _ _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've trained 23 winners in the past 12 months.",
-      "difficulty": 40,
-      "source": "recent_wins",
-      "revealed_letters": 2,
-      "name_pattern": "C _ _ _ _ _ _    C _ _ _ _ _ _"
+      "text": "All of my recorded starts have been in Queensland.",
+      "difficulty": 35,
+      "source": "state",
+      "revealed_letters": 3,
+      "name_pattern": "O _ _ _ _ _ _    R A _ _ _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "The track where I've had the most runners in the past 12 months is Launceston.",
+      "text": "I've won at tracks including Redcliffe, Marburg, Albion Park.",
       "difficulty": 55,
-      "source": "favourite_venue",
+      "source": "winning_tracks",
       "revealed_letters": 4,
-      "name_pattern": "C _ _ _ _ _ E    C _ S _ _ _ _"
+      "name_pattern": "O _ _ _ _ _ _    R A _ _ E _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I am the driver used most often by my stable recently.",
-      "difficulty": 70,
-      "source": "favourite_driver",
-      "revealed_letters": 5,
-      "name_pattern": "C _ _ R _ _ E    C _ S _ _ _ _"
+      "text": "I'm currently associated most often with trainer Nathan Rothwell.",
+      "difficulty": 75,
+      "source": "trainer",
+      "revealed_letters": 6,
+      "name_pattern": "O _ _ _ B _ _    R A _ _ E _ E _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Charlie. ",
+      "text": "My most recent start was at Albion Park on 15 December 2026, where I finished 6th for trainer Nathan Rothwell and driver Nathan Rothwell.",
       "difficulty": 95,
-      "source": "first_name",
-      "revealed_letters": 7,
-      "name_pattern": "C H _ R _ _ E    C _ S _ _ E _"
+      "source": "last_start",
+      "revealed_letters": 8,
+      "name_pattern": "O _ T _ B _ _    R A C _ E _ E _ _"
     }
   ]
 }
