@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-20",
-  "puzzle_number": 80,
+  "date": "2026-12-21",
+  "puzzle_number": 81,
   "type": "HORSE",
-  "answer": "October Racketeer",
+  "answer": "Keayang Viper",
   "stats": {
-    "starts": 153,
-    "wins": 18,
-    "places": 60
+    "starts": 15,
+    "wins": 8,
+    "places": 10
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 153 race starts.",
+      "text": "I've had 15 race starts.",
       "difficulty": 15,
       "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "O _ _ _ _ _ _    _ _ _ _ _ _ _ _ _"
+      "name_pattern": "K _ _ _ _ _ _    _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "All of my recorded starts have been in Queensland.",
-      "difficulty": 35,
-      "source": "state",
-      "revealed_letters": 3,
-      "name_pattern": "O _ _ _ _ _ _    R A _ _ _ _ _ _ _"
+      "text": "I've won 8 races and placed 10 times.",
+      "difficulty": 25,
+      "source": "career_record",
+      "revealed_letters": 2,
+      "name_pattern": "K _ _ _ _ _ _    V _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Redcliffe, Marburg, Albion Park.",
+      "text": "I've won at tracks including Horsham, Mount Gambier, Terang.",
       "difficulty": 55,
       "source": "winning_tracks",
-      "revealed_letters": 4,
-      "name_pattern": "O _ _ _ _ _ _    R A _ _ E _ _ _ _"
+      "revealed_letters": 3,
+      "name_pattern": "K _ _ _ _ _ G    V _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Nathan Rothwell.",
+      "text": "I'm currently associated most often with trainer M A Lee, P D Lee.",
       "difficulty": 75,
       "source": "trainer",
-      "revealed_letters": 6,
-      "name_pattern": "O _ _ _ B _ _    R A _ _ E _ E _ _"
+      "revealed_letters": 4,
+      "name_pattern": "K _ _ _ _ _ G    V I _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Albion Park on 15 December 2026, where I finished 6th for trainer Nathan Rothwell and driver Nathan Rothwell.",
+      "text": "My most recent start was at Melton on 12 December 2026, where I finished 8th for trainer M A Lee, P D Lee and driver Glen Craven.",
       "difficulty": 95,
       "source": "last_start",
-      "revealed_letters": 8,
-      "name_pattern": "O _ T _ B _ _    R A C _ E _ E _ _"
+      "revealed_letters": 6,
+      "name_pattern": "K _ _ Y _ _ G    V I _ E _"
     }
   ]
 }
