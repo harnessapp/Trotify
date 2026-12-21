@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-21",
-  "puzzle_number": 81,
+  "date": "2026-12-22",
+  "puzzle_number": 82,
   "type": "HORSE",
-  "answer": "Keayang Viper",
+  "answer": "Bee Bee Beroc",
   "stats": {
-    "starts": 15,
-    "wins": 8,
-    "places": 10
+    "starts": 121,
+    "wins": 13,
+    "places": 44
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 15 race starts.",
+      "text": "I've had 121 race starts.",
       "difficulty": 15,
       "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "K _ _ _ _ _ _    _ _ _ _ _"
+      "name_pattern": "B _ _    _ _ _    _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've won 8 races and placed 10 times.",
+      "text": "I've won 13 races and placed 44 times.",
       "difficulty": 25,
       "source": "career_record",
       "revealed_letters": 2,
-      "name_pattern": "K _ _ _ _ _ _    V _ _ _ _"
+      "name_pattern": "B _ _    B _ _    _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Horsham, Mount Gambier, Terang.",
+      "text": "I've won at tracks including Bendigo, Maryborough, Kilmore.",
       "difficulty": 55,
       "source": "winning_tracks",
       "revealed_letters": 3,
-      "name_pattern": "K _ _ _ _ _ G    V _ _ _ _"
+      "name_pattern": "B _ _    B _ _    B _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer M A Lee, P D Lee.",
+      "text": "I'm currently associated most often with trainer Garry Johnson.",
       "difficulty": 75,
       "source": "trainer",
       "revealed_letters": 4,
-      "name_pattern": "K _ _ _ _ _ G    V I _ _ _"
+      "name_pattern": "B _ _    B _ E    B _ _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Melton on 12 December 2026, where I finished 8th for trainer M A Lee, P D Lee and driver Glen Craven.",
+      "text": "My most recent start was at Gloucester Park on 15 December 2026, where I finished 8th for trainer Garry Johnson and driver Brock Johnson.",
       "difficulty": 95,
       "source": "last_start",
-      "revealed_letters": 6,
-      "name_pattern": "K _ _ Y _ _ G    V I _ E _"
+      "revealed_letters": 5,
+      "name_pattern": "B _ _    B _ E    B E _ _ _"
     }
   ]
 }
