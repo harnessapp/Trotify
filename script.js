@@ -739,11 +739,14 @@ async function loadUpcomingFields() {
 }
 
 let h2hHeroesData = [];
+let selectedH2HHeroesPeriod = "365";
 
 async function loadH2HHeroes() {
     try {
         const response = await fetch(
-            "h2h_heroes.json?v=" + Date.now(),
+            (selectedH2HHeroesPeriod === "lifetime"
+                ? "h2h_heroes_lifetime.json"
+                : "h2h_heroes.json") + "?v=" + Date.now(),
             { cache: "no-store" }
         );
 
@@ -5833,6 +5836,20 @@ function setH2HHeroesState(state) {
     renderH2HHeroesView();
 }
 
+async function setH2HHeroesPeriod(period) {
+    if (selectedH2HHeroesPeriod === period) return;
+
+    selectedH2HHeroesPeriod = period;
+
+    await loadH2HHeroes();
+
+    if (!document.querySelector(
+        '.nav-item[data-view="h2h-heroes"].active'
+    )) return;
+
+    renderH2HHeroesView();
+}
+
 function renderH2HHeroesDetails(item) {
 
     const opponents = [...(item.opponents || [])]
@@ -6016,9 +6033,26 @@ function renderH2HHeroesView() {
                         Horses with at least 5 recognised head-to-head
                         encounters, at least 75% favourable results
                         and experience against at least 50% of their
-                        upcoming opponents over the last 365 days.
+                        upcoming opponents ${selectedH2HHeroesPeriod === "lifetime"
+                            ? "across all available historical data."
+                            : "over the last 365 days."}
                     </div>
                 </div>
+            </div>
+
+            <div class="driver-state-filter stable-change-filter">
+
+                ${[
+                    ["365", "Last 365 Days"],
+                    ["lifetime", "Lifetime"]
+                ].map(([period, label]) => `
+                    <button
+                        class="driver-state-button ${selectedH2HHeroesPeriod === period ? "selected" : ""}"
+                        onclick="setH2HHeroesPeriod('${period}')">
+                        ${label}
+                    </button>
+                `).join("")}
+
             </div>
 
             <div class="driver-state-filter stable-change-filter">
