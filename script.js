@@ -5859,7 +5859,9 @@ function renderH2HHeroesDetails(item) {
         <div class="driver-affinity-details" hidden>
 
             <div class="driver-affinity-period-title">
-                HEAD-TO-HEAD — LAST 365 DAYS
+                HEAD-TO-HEAD — ${selectedH2HHeroesPeriod === "lifetime"
+                    ? "LIFETIME"
+                    : "LAST 365 DAYS"}
             </div>
 
             <table class="driver-affinity-table h2h-heroes-table">
