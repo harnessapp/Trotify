@@ -68,6 +68,7 @@ REM Copy latest Head 2 Head Heroes data.
 echo Copying latest Head 2 Head Heroes data...
 
 copy /Y "C:\harness_scraper\harness_api\h2h_heroes.json" "C:\trotify_dashboard\h2h_heroes.json"
+copy /Y "C:\harness_scraper\harness_api\h2h_heroes_lifetime.json" "C:\trotify_dashboard\h2h_heroes_lifetime.json"
 
 if errorlevel 1 (
     echo ERROR: Failed to copy Head 2 Head Heroes data.
