@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-22",
-  "puzzle_number": 82,
+  "date": "2026-12-23",
+  "puzzle_number": 83,
   "type": "HORSE",
-  "answer": "Bee Bee Beroc",
+  "answer": "Vinke B NZ",
   "stats": {
-    "starts": 121,
-    "wins": 13,
+    "starts": 96,
+    "wins": 10,
     "places": 44
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 121 race starts.",
+      "text": "I've had 96 race starts.",
       "difficulty": 15,
       "source": "career_starts",
-      "revealed_letters": 1,
-      "name_pattern": "B _ _    _ _ _    _ _ _ _ _"
+      "revealed_letters": 0,
+      "name_pattern": "_ _ _ _ _    _    N Z"
     },
     {
       "clue_number": 2,
-      "text": "I've won 13 races and placed 44 times.",
+      "text": "I've won 10 races and placed 44 times.",
       "difficulty": 25,
       "source": "career_record",
-      "revealed_letters": 2,
-      "name_pattern": "B _ _    B _ _    _ _ _ _ _"
+      "revealed_letters": 1,
+      "name_pattern": "V _ _ _ _    _    N Z"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Bendigo, Maryborough, Kilmore.",
+      "text": "I've won at tracks including Menangle, Penrith, Albion Park.",
       "difficulty": 55,
       "source": "winning_tracks",
-      "revealed_letters": 3,
-      "name_pattern": "B _ _    B _ _    B _ _ _ _"
+      "revealed_letters": 1,
+      "name_pattern": "V _ _ _ _    _    N Z"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Garry Johnson.",
+      "text": "I'm currently associated most often with trainer Shawn Grimsey.",
       "difficulty": 75,
       "source": "trainer",
-      "revealed_letters": 4,
-      "name_pattern": "B _ _    B _ E    B _ _ _ _"
+      "revealed_letters": 2,
+      "name_pattern": "V _ _ _ _    B    N Z"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Gloucester Park on 15 December 2026, where I finished 8th for trainer Garry Johnson and driver Brock Johnson.",
+      "text": "My most recent start was at Albion Park on 19 December 2026, where I finished 7th for trainer Shawn Grimsey and driver Nathan Dawson.",
       "difficulty": 95,
       "source": "last_start",
-      "revealed_letters": 5,
-      "name_pattern": "B _ _    B _ E    B E _ _ _"
+      "revealed_letters": 3,
+      "name_pattern": "V _ _ K _    B    N Z"
     }
   ]
 }
