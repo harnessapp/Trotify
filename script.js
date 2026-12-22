@@ -5870,7 +5870,7 @@ function renderH2HHeroesDetails(item) {
                         <th>Opponent</th>
                         <th>Ahead</th>
                         <th>Behind</th>
-                        <th>Favourable</th>
+                        <th>Fav</th>
                     </tr>
                 </thead>
 
