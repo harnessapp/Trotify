@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-23",
-  "puzzle_number": 83,
+  "date": "2026-12-24",
+  "puzzle_number": 84,
   "type": "HORSE",
-  "answer": "Vinke B NZ",
+  "answer": "Rom Baro",
   "stats": {
-    "starts": 96,
-    "wins": 10,
-    "places": 44
+    "starts": 16,
+    "wins": 5,
+    "places": 8
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 96 race starts.",
+      "text": "I've had 16 race starts.",
       "difficulty": 15,
       "source": "career_starts",
       "revealed_letters": 0,
-      "name_pattern": "_ _ _ _ _    _    N Z"
+      "name_pattern": "_ _ _    _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've won 10 races and placed 44 times.",
+      "text": "I've won 5 races and placed 8 times.",
       "difficulty": 25,
       "source": "career_record",
       "revealed_letters": 1,
-      "name_pattern": "V _ _ _ _    _    N Z"
+      "name_pattern": "R _ _    _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Menangle, Penrith, Albion Park.",
+      "text": "I've won at tracks including Kilmore, Shepparton, Riverina Paceway.",
       "difficulty": 55,
       "source": "winning_tracks",
-      "revealed_letters": 1,
-      "name_pattern": "V _ _ _ _    _    N Z"
+      "revealed_letters": 2,
+      "name_pattern": "R _ _    B _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Shawn Grimsey.",
+      "text": "I'm currently associated most often with trainer Charlene Gusman.",
       "difficulty": 75,
       "source": "trainer",
       "revealed_letters": 2,
-      "name_pattern": "V _ _ _ _    B    N Z"
+      "name_pattern": "R _ _    B _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Albion Park on 19 December 2026, where I finished 7th for trainer Shawn Grimsey and driver Nathan Dawson.",
+      "text": "My most recent start was at Melton on 11 December 2026, where I finished 7th for trainer Charlene Gusman and driver Liam Older.",
       "difficulty": 95,
       "source": "last_start",
       "revealed_letters": 3,
-      "name_pattern": "V _ _ K _    B    N Z"
+      "name_pattern": "R _ M    B _ _ _"
     }
   ]
 }
