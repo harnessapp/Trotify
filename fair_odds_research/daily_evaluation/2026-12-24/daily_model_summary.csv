@@ -1,0 +1,11 @@
+﻿venue,comparison,model,races,top_pick_wins,top_pick_win_pct,top_pick_top3_pct,avg_top_pick_finish,winner_in_top3_pct,avg_winner_rank,avg_podium_hits,podium_overlap_pct,pairwise_pct,log_loss,brier
+All,Current CSV - all eligible,Form Only,16,6,37.5,75,2.4375,81.25,2.4375,1.625,54.166667,69.53373,1.6083838,0.74178648
+All,Current CSV - all eligible,Form + Past SP,16,5,31.25,62.5,3.5,81.25,2.5,1.6875,56.25,68.27877,1.642268,0.75984759
+All,Current CSV - all eligible,Legacy Trotify,16,3.5,21.875,50,3.375,50,3.625,1.3125,43.75,64.151786,2.0430763,0.8746091
+All,Current CSV - all eligible,Official SP,16,7,43.75,68.75,2.5625,81.25,2.5625,1.625,54.166667,71.855159,1.5653486,0.6944928
+All,Current CSV - all eligible,Uniform (random),16,1.7388889,10.868056,32.604167,5.125,32.604167,5.125,0.978125,32.604167,50,2.2220119,0.89131944
+All,Same-day retrospective,Form Only,16,6,37.5,75,2.4375,81.25,2.4375,1.625,54.166667,69.53373,1.6083838,0.74178648
+All,Same-day retrospective,Form + Past SP,16,5,31.25,62.5,3.5,81.25,2.5,1.6875,56.25,68.27877,1.642268,0.75984759
+All,Same-day retrospective,Legacy Trotify,16,3.5,21.875,50,3.375,50,3.625,1.3125,43.75,64.151786,2.0430763,0.8746091
+All,Same-day retrospective,Official SP,16,7,43.75,68.75,2.5625,81.25,2.5625,1.625,54.166667,71.855159,1.5653486,0.6944928
+All,Same-day retrospective,Uniform (random),16,1.7388889,10.868056,32.604167,5.125,32.604167,5.125,0.978125,32.604167,50,2.2220119,0.89131944
