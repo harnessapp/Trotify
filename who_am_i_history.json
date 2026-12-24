@@ -4486,5 +4486,58 @@
         "name_pattern": "R _ M    B _ _ _"
       }
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "puzzle_number": 85,
+    "type": "HORSE",
+    "answer": "Dynamite Danni",
+    "stats": {
+      "starts": 42,
+      "wins": 3,
+      "places": 17
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "I've had 42 race starts.",
+        "difficulty": 15,
+        "source": "career_starts",
+        "revealed_letters": 1,
+        "name_pattern": "D _ _ _ _ _ _ _    _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "All of my recorded starts have been in New South Wales.",
+        "difficulty": 35,
+        "source": "state",
+        "revealed_letters": 2,
+        "name_pattern": "D _ _ _ _ _ _ _    D _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "I've won at tracks including Penrith, Newcastle.",
+        "difficulty": 55,
+        "source": "winning_tracks",
+        "revealed_letters": 3,
+        "name_pattern": "D _ _ _ _ _ T _    D _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "I'm currently associated most often with trainer Michael Teuma.",
+        "difficulty": 75,
+        "source": "trainer",
+        "revealed_letters": 5,
+        "name_pattern": "D _ _ A _ _ T _    D A _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My most recent start was at Menangle on 8 December 2026, where I finished 3rd for trainer Michael Teuma and driver Jim Douglass.",
+        "difficulty": 95,
+        "source": "last_start",
+        "revealed_letters": 6,
+        "name_pattern": "D _ _ A _ _ T _    D A _ N _"
+      }
+    ]
   }
 ]
