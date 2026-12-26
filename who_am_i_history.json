@@ -4539,5 +4539,60 @@
         "name_pattern": "D _ _ A _ _ T _    D A _ N _"
       }
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "puzzle_number": 86,
+    "type": "DRIVER",
+    "answer": "Will Rothwell",
+    "stats": {
+      "career_starts": 433,
+      "career_wins": 54,
+      "recent_starts": 274,
+      "recent_wins": 36,
+      "recent_places": 105
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "In the past 12 months, I've had 274 drives.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 1,
+        "name_pattern": "W _ _ _    _ _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "The track I've driven at most in the past 12 months is Redcliffe.",
+        "difficulty": 40,
+        "source": "favourite_venue",
+        "revealed_letters": 2,
+        "name_pattern": "W _ _ _    R _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "My win strike rate over the past 12 months is about 13%.",
+        "difficulty": 50,
+        "source": "win_pct",
+        "revealed_letters": 3,
+        "name_pattern": "W _ _ _    R O _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "One of my most recent winners was Awholelottahappy at Redcliffe.",
+        "difficulty": 75,
+        "source": "recent_winner",
+        "revealed_letters": 4,
+        "name_pattern": "W _ _ _    R O _ _ W _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Will. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 6,
+        "name_pattern": "W _ _ L    R O _ _ W _ L _"
+      }
+    ]
   }
 ]
