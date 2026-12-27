@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Trotify — Fair Odds Review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f4f5;
+      --card: #ffffff;
+      --ink: #202326;
+      --muted: #666c70;
+      --line: #e2e4e5;
+      --dark: #303333;
+      --green: #26664b;
+      --green-bg: #e7f4e8;
+      --blue-bg: #e5f1fc;
+      --radius: 15px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif; font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(1140px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 48px; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 22px; }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.65px; font-weight: 750; }
+    .refresh { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select, input[type=number] {
+      background: #f9f9f9; border: 1px solid #dadcde; border-radius: 9px; min-height: 42px;
+    }
+    button { cursor: pointer; padding: 9px 13px; font-weight: 600; }
+    button:hover:not(:disabled) { background: #eeefef; }
+    button:disabled { cursor: wait; opacity: .65; }
+    button:focus-visible, select:focus-visible, input:focus-visible,
+    .segment input:focus-visible + span { outline: 2px solid #28664b; outline-offset: 2px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 3px #19232a06; }
+    .filters { padding: 19px 20px 20px; margin-bottom: 16px; }
+    h2 { margin: 0 0 15px; font-size: 18px; letter-spacing: -.15px; }
+    .filter-grid { display: grid; grid-template-columns: 1.14fr 1fr .9fr 1fr; gap: 15px 17px; align-items: start; }
+    .field { min-width: 0; }
+    .field label, .fieldset-label { display: block; font-size: 13px; margin: 0 0 6px; font-weight: 500; }
+    select { width: 100%; padding: 8px 10px; min-width: 0; }
+    .amount-input { display: flex; align-items: center; min-width: 0; position: relative; }
+    .amount-input span { position: absolute; left: 11px; pointer-events: none; color: var(--muted); }
+    .amount-input input { width: 100%; min-width: 0; padding: 9px 9px 9px 25px; font-variant-numeric: tabular-nums; }
+    .hint { color: var(--muted); font-size: 11.5px; margin-top: 6px; line-height: 1.4; }
+    .filter-bottom { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: 15px; }
+    fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+    fieldset legend { padding: 0; }
+    .segmented { display: inline-flex; border: 1px solid #dcddde; background: #f6f7f7; border-radius: 9px; padding: 3px; gap: 3px; }
+    .segment { position: relative; cursor: pointer; }
+    .segment input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .segment span { display: block; padding: 9px 15px; min-height: 35px; text-align: center; font-weight: 600; border-radius: 6px; white-space: nowrap; }
+    .segment input:checked + span { background: var(--dark); color: #fff; }
+    .update { color: var(--muted); font-size: 12px; line-height: 1.5; text-align: right; }
+    .notice { margin: 0 0 14px; padding: 12px 16px; background: #fffaeb; border: 1px solid #e7d9a6; border-radius: 11px; color: #694b17; line-height: 1.5; }
+    .notice[hidden] { display: none; }
+    .results { padding: 0; overflow: hidden; }
+    .results-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; gap: 14px; border-bottom: 1px solid var(--line); }
+    .results-heading h2 { margin: 0 0 4px; }
+    .results-heading small { color: var(--muted); line-height: 1.4; display: block; }
+    .row-key { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 9px; font-size: 11px; color: var(--muted); }
+    .row-key span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 13px; height: 13px; border: 1px solid #0002; border-radius: 3px; flex-shrink: 0; }
+    .swatch.first-start { background: var(--blue-bg); }
+    .swatch.trial-since { background: var(--green-bg); }
+    .total { text-align: right; flex-shrink: 0; }
+    .total-label { color: var(--muted); font-size: 11.5px; display: block; margin-bottom: 3px; }
+    .total strong { font-size: 21px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.35px; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; text-align: left; width: 100%; font-size: 13px; }
+    thead th { padding: 11px 12px; background: #f8f9f9; font-weight: 650; color: #565b5e; font-size: 12px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+    thead th:first-child, tbody td:first-child { padding-left: 20px; }
+    thead th:last-child, tbody td:last-child { padding-right: 20px; }
+    tbody td { padding: 14px 12px; border-bottom: 1px solid #eceeee; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: #fafbfa; }
+    tbody tr.first-start { background-color: var(--blue-bg); }
+    tbody tr.trial-since { background-color: var(--green-bg); }
+    tbody tr.first-start:hover { background-color: #d8eafb; }
+    tbody tr.trial-since:hover { background-color: #d8eddc; }
+    .time, .race, .number, .quote, .stake { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .number, .race { text-align: center; }
+    .horse { font-weight: 750; font-size: 14px; max-width: 260px; overflow-wrap: anywhere; }
+    .driver { color: #505559; }
+    .quote, .stake, .right { text-align: right; }
+    .quote { color: var(--green); font-weight: 750; }
+    .stake { font-weight: 700; }
+    tr.past .time { color: #7b8082; }
+    .past-tag { display: block; color: #6a7174; font-size: 10px; padding-top: 4px; text-transform: uppercase; letter-spacing: .2px; font-weight: 500; }
+    .empty { text-align: center; color: var(--muted); padding: 48px 20px; line-height: 1.6; }
+    .empty strong { display: block; color: var(--ink); margin-bottom: 5px; font-size: 16px; }
+    .footnote { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 12px 4px 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 880px) {
+      main { width: min(100% - 32px, 1140px); }
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      tbody td, thead th { padding-left: 8px; padding-right: 8px; }
+    }
+    @media (max-width: 620px) {
+      main { width: calc(100% - 24px); padding-top: 20px; }
+      .page-header { margin-bottom: 16px; gap: 8px; }
+      h1 { font-size: 22px; line-height: 1.12; }
+      .refresh { min-height: 38px; font-size: 12px; padding: 7px 10px; }
+      .filters { padding: 15px 13px; }
+      .filter-grid { gap: 13px 11px; }
+      .filter-bottom { flex-direction: column; align-items: stretch; gap: 12px; }
+      .update { text-align: left; }
+      .segmented { display: flex; width: 100%; }
+      .segment { flex: 1; }
+      .results-header { padding: 15px 13px; }
+      .results-heading h2 { font-size: 16px; }
+      .total strong { font-size: 18px; }
+      table { display: block; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      tbody { display: block; padding: 9px; }
+      tbody tr { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px 8px; border: 1px solid var(--line); border-radius: 11px; padding: 12px; margin-bottom: 8px; }
+      tbody tr:last-child { margin-bottom: 0; }
+      tbody td, tbody td:first-child, tbody td:last-child { display: block; border: 0; padding: 0; min-width: 0; }
+      td.time { grid-column: 1 / 3; font-weight: 650; }
+      td.venue { grid-column: 3 / 7; text-align: right; color: var(--muted); overflow-wrap: anywhere; }
+      td.race { grid-column: 1 / 2; text-align: left; align-self: center; }
+      td.number { grid-column: 2 / 3; text-align: left; align-self: center; }
+      td.race::before { content: "R"; font-weight: 500; }
+      td.number::before { content: "#"; font-weight: 500; }
+      td.horse { grid-column: 3 / 7; font-size: 15px; max-width: none; }
+      td.driver { grid-column: 3 / 7; font-size: 12px; }
+      td.quote { grid-column: 1 / 4; text-align: left; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 3px; }
+      td.stake { grid-column: 4 / 7; text-align: right; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 3px; }
+      td.quote::before, td.stake::before { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 3px; }
+      td.quote::before { content: "100% fair odds"; }
+      td.stake::before { content: "Calculated stake"; }
+      .past-tag { display: inline; padding: 0 0 0 4px; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <h1>Trotify — Fair Odds Review</h1>
+    <button type="button" class="refresh" id="refresh" title="Reload the latest published fields">
+      <span aria-hidden="true">↻</span> Refresh
+    </button>
+  </header>
+  <section class="card filters" aria-labelledby="filter-heading">
+    <h2 id="filter-heading">Filters</h2>
+    <div class="filter-grid">
+      <div class="field">
+        <label for="date">Date</label>
+        <select id="date"></select>
+      </div>
+      <div class="field">
+        <label for="venue">Meeting</label>
+        <select id="venue"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="maxOdds">Maximum fair odds</label>
+        <div class="amount-input"><span aria-hidden="true">$</span><input id="maxOdds" type="number" min="1.01" step="0.01" inputmode="decimal" placeholder="Any odds" aria-describedby="max-hint"></div>
+        <div id="max-hint" class="hint">Blank shows all prices.</div>
+      </div>
+      <div class="field">
+        <label for="stakeChoice">Stake calculation</label>
+        <select id="stakeChoice">
+          <optgroup label="To Win">
+            <option value="win-50">To Win $50</option>
+            <option value="win-100">To Win $100</option>
+            <option value="win-200">To Win $200</option>
+            <option value="win-500">To Win $500</option>
+            <option value="win-1000">To Win $1,000</option>
+          </optgroup>
+          <optgroup label="To Collect">
+            <option value="collect-50">To Collect $50</option>
+            <option value="collect-100">To Collect $100</option>
+            <option value="collect-200">To Collect $200</option>
+            <option value="collect-500">To Collect $500</option>
+            <option value="collect-1000">To Collect $1,000</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="filter-bottom">
+      <fieldset>
+        <legend class="fieldset-label">Race status</legend>
+        <div class="segmented">
+          <label class="segment"><input name="status" type="radio" value="upcoming" checked><span>Upcoming</span></label>
+          <label class="segment"><input name="status" type="radio" value="all"><span>All day</span></label>
+        </div>
+      </fieldset>
+      <div id="updated" class="update" aria-live="polite">Loading fields…</div>
+    </div>
+  </section>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section class="card results" aria-labelledby="result-title">
+    <header class="results-header">
+      <div class="results-heading">
+        <h2 id="result-title" aria-live="polite">Qualifying runners</h2>
+        <small id="result-context">Sydney/Melbourne time · 100% fair odds</small>
+        <div class="row-key" aria-label="Runner highlight key">
+          <span title="No prior race found in the published race history or Harness form"><i class="swatch first-start" aria-hidden="true"></i> Likely first starter</span>
+          <span title="Latest recorded trial is after the latest known race"><i class="swatch trial-since" aria-hidden="true"></i> Trialled since last race</span>
+        </div>
+      </div>
+      <div class="total">
+        <span class="total-label">Total calculated stake</span>
+        <strong id="total-stake" aria-live="polite">$0</strong>
+      </div>
+    </header>
+    <div id="empty" class="empty"><strong>Loading fields…</strong> Reading the published Trotify CSV.</div>
+    <div id="table-wrap" class="table-scroll" hidden>
+      <table aria-label="Runners matching the selected fair odds criteria">
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Venue</th>
+            <th scope="col" class="race">Race</th>
+            <th scope="col" class="number">No.</th>
+            <th scope="col">Horse</th>
+            <th scope="col">Driver</th>
+            <th scope="col" class="right">100% Odds</th>
+            <th scope="col" class="right">Stake required</th>
+          </tr>
+        </thead>
+        <tbody id="runners"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="footnote">Stakes use the unrounded 100% Form + Past SP estimate, not live market odds, and are rounded to the nearest dollar per runner. Highlights use the published race and trial history; first starters are inferred, not confirmed career debutants.</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const ZONE = "Australia/Sydney";
+  const CURRENCY = new Intl.NumberFormat("en-AU", {style:"currency",currency:"AUD",currencyDisplay:"narrowSymbol",minimumFractionDigits:2,maximumFractionDigits:2});
+  const STAKE_CURRENCY = new Intl.NumberFormat("en-AU", {style:"currency",currency:"AUD",currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:0});
+  const localDateParts = new Intl.DateTimeFormat("en-AU", {timeZone:ZONE,year:"numeric",month:"2-digit",day:"2-digit"});
+  const dateLabel = new Intl.DateTimeFormat("en-AU", {timeZone:ZONE,weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const timeLabel = new Intl.DateTimeFormat("en-AU", {timeZone:ZONE,hour:"numeric",minute:"2-digit",hour12:true});
+  const updateLabel = new Intl.DateTimeFormat("en-AU", {timeZone:ZONE,day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
+  const fieldsURL = new URL("upcoming_fields.csv", document.baseURI);
+  const STORAGE_STAKE = "trotify.fairOddsReview.stake.v1";
+  const STORAGE_LIMIT = "trotify.fairOddsReview.maxOdds.v1";
+  const REQUIRED = ["Date","Venue","RaceAnchorFull","RunnerAnchor","Race No","Horse No","Horse","Driver",
+                    "RaceStartUTC","IsScratching","FormPastSPOdds","FormModelStatus"];
+  const COLUMNS = [...REQUIRED,"FormModelAsOfUTC","Barrier",
+                    "LR Date","LR API Date","LR API Meeting","LR API Race","LR API Place","LR API Venue",
+                    "LR Placing","LR Venue","LastFiveStarts","Horse W","Horse P","Venue Horse Sts","T1 Date"];
+  const $ = id => document.getElementById(id);
+  const controls = { date:$("date"), venue:$("venue"), max:$("maxOdds"), stake:$("stakeChoice"),
+                     refreshed:$("refresh"), updated:$("updated"), notice:$("notice") };
+  let allFields = [], loaded = false, loading = false, problem = "", warning = "", lastToday = today();
+  let requestID = 0;
+
+  function saved(key, fallback) {
+    try { const v=localStorage.getItem(key); return v===null ? fallback : v; }
+    catch { return fallback; }
+  }
+  function remember(key,value) { try { localStorage.setItem(key,value); } catch { /* Storage may be disabled. */ } }
+  function text(s) { return String(s??"").trim(); }
+  function norm(s) { return text(s).toLowerCase(); }
+  function today() {
+    const p = Object.fromEntries(localDateParts.formatToParts(new Date()).filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));
+    return p.year+"-"+p.month+"-"+p.day;
+  }
+  function validISO(y,m,d) {
+    const candidate = new Date(Date.UTC(y,m-1,d,12));
+    return candidate.getUTCFullYear()===y && candidate.getUTCMonth()===m-1 && candidate.getUTCDate()===d
+      ? String(y).padStart(4,"0")+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0") : "";
+  }
+  function parseDate(raw) {
+    const v=text(raw);
+    let m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(m) return validISO(+m[1],+m[2],+m[3]);
+    m=v.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2}|\d{4})$/);
+    if(m) return validISO(m[3].length===2?2000+(+m[3]):+m[3],+m[2],+m[1]);
+    return "";
+  }
+  function epoch(raw) {
+    const v=text(raw);
+    if(!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(v)) return NaN;
+    const n=Date.parse(v);
+    return Number.isFinite(n)?n:NaN;
+  }
+  function displayNumber(v) { return text(v).replace(/^r/i,"").replace(/^(\d+)\.0+$/,"$1"); }
+  function numeric(v) {
+    const s=text(v);
+    return s!=="" && Number.isFinite(Number(s))?Number(s):NaN;
+  }
+  function absentHistory(raw) {
+    return /^(?:|nan|null|none|n\/a|na|[-–—]+)$/i.test(text(raw));
+  }
+  function runnerHistory(row,raceDate) {
+    // The API's last run can be more up to date than merged_file (especially
+    // during the day). Use whichever source reports the later race.
+    const rawDates=[row["LR Date"],row["LR API Date"]];
+    const dates=rawDates.map(parseDate).filter(Boolean).sort();
+    const lastRace=dates[dates.length-1];
+    const trial=parseDate(row["T1 Date"]);
+    const invalidDate=rawDates.some(v=>!absentHistory(v)&&!parseDate(v));
+    if(!invalidDate&&lastRace&&lastRace<trial&&trial<raceDate) {
+      return {kind:"trial-since",label:"Trialled since last race ("+trial+"; last race "+lastRace+")"};
+    }
+
+    // A missing LR Date by itself is insufficient: imported horses may have
+    // raced elsewhere. Check the official API form and last-run fields too.
+    const form=norm(row.LastFiveStarts);
+    const noForm=absentHistory(form)||/^(?:first[ -]?start(?:er)?|debut(?:ant)?|unraced)$/.test(form);
+    const hasHistoryColumns=["LR Date","LR API Date","LastFiveStarts"].every(c=>Object.hasOwn(row,c));
+    const otherRunEvidence=["LR API Meeting","LR API Race","LR API Place","LR API Venue","LR Placing","LR Venue"]
+      .some(c=>!absentHistory(row[c]));
+    const knownStarts=["Horse W","Horse P","Venue Horse Sts"].some(c=>numeric(row[c])>0);
+    if(hasHistoryColumns&&rawDates.every(absentHistory)&&noForm&&!otherRunEvidence&&!knownStarts) {
+      return {kind:"first-start",label:"Likely first starter — no prior race found in the published history or Harness form"};
+    }
+    return {kind:"",label:""};
+  }
+  // RFC-style CSV, including escaped quotes, CRLF and embedded line endings.
+  // Retain only the columns this page uses, rather than the 500+ enrichment
+  // columns in every runner. This avoids pulling in an external CSV library.
+  function selectedCSV(source) {
+    const s=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+    let headers=null, wanted=null, records=[], row=[], field="", inQuotes=false, atStart=true, column=0;
+    let selectedRow={};
+    function finishField() {
+      if(headers===null) row.push(field.trim());
+      else if(wanted.has(column)) selectedRow[wanted.get(column)] = field;
+      field=""; atStart=true; column++;
+    }
+    function finishRow() {
+      finishField();
+      if(headers===null) {
+        headers=row;
+        const absent=REQUIRED.filter(c=>!headers.includes(c));
+        if(absent.length) throw new Error("Published CSV is missing: "+absent.join(", "));
+        wanted=new Map();
+        headers.forEach((name,i)=>{if(COLUMNS.includes(name))wanted.set(i,name);});
+      } else if(column>1 || Object.keys(selectedRow).length>0) {
+        if(column!==headers.length) throw new Error("The published CSV has an incomplete or malformed row.");
+        records.push(selectedRow);
+      }
+      row=[]; selectedRow={}; column=0; field=""; atStart=true;
+    }
+    for(let i=0; i<s.length; i++) {
+      const c=s[i];
+      const keep=headers===null || wanted.has(column);
+      if(inQuotes) {
+        if(c==='"') {
+          if(s[i+1]==='"') { if(keep)field+='"'; i++; }
+          else inQuotes=false;
+        } else if(keep) field+=c;
+      } else if(c==='"' && atStart) {
+        inQuotes=true; atStart=false;
+      } else if(c===',') {
+        finishField();
+      } else if(c==='\r' || c==='\n') {
+        if(c==='\r' && s[i+1]==='\n') i++;
+        // Ignore an entirely blank line between CSV records.
+        if(column!==0 || !atStart || field!=="") finishRow();
+      } else {
+        if(keep)field+=c;
+        atStart=false;
+      }
+    }
+    if(inQuotes) throw new Error("The published CSV ended inside a quoted value.");
+    if(column!==0 || !atStart || field!=="") finishRow();
+    if(headers===null) throw new Error("The published CSV is empty.");
+    return records;
+  }
+  function normalize(rows) {
+    const converted=[];
+    const counts=new Map();
+    for(const row of rows) {
+      const key=norm(row.RunnerAnchor);
+      if(key) counts.set(key,(counts.get(key)||0)+1);
+      const date=parseDate(row.Date);
+      const venue=text(row.Venue);
+      if(!date || !venue || !key) continue;
+      const flag=norm(row.IsScratching);
+      const scratched=["true","1","yes","y"].includes(flag)||norm(row.Barrier)==="scr"||norm(row.Driver)==="scratched";
+      const known=["true","1","yes","y","false","0","no","n"].includes(flag);
+      const odds=numeric(row.FormPastSPOdds);
+      converted.push({key,date,venue,raceKey:text(row.RaceAnchorFull),race:displayNumber(row["Race No"]),
+        number:displayNumber(row["Horse No"]),horse:text(row.Horse),driver:text(row.Driver),
+        start:epoch(row.RaceStartUTC),scoredAt:epoch(row.FormModelAsOfUTC),odds,history:runnerHistory(row,date),
+        priced:known&&!scratched&&norm(row.FormModelStatus)==="scored"&&Number.isFinite(odds)&&odds>1,
+        scratched});
+    }
+    const duplicates=[...counts.values()].filter(n=>n>1).reduce((s,n)=>s+n,0);
+    return {rows:converted.filter(r=>counts.get(r.key)===1),duplicates};
+  }
+  function option(value,label) {
+    const el=document.createElement("option");
+    el.value=value; el.textContent=label; return el;
+  }
+  function refreshDates(preserve=true) {
+    const t=today();
+    const prior=preserve?controls.date.value:t;
+    const choices=[...new Set([t,...allFields.map(r=>r.date).filter(d=>d>=t)])].sort();
+    controls.date.replaceChildren(...choices.map(d=>option(d,(d===t?"Today — ":"")+dateLabel.format(new Date(d+"T00:00:00Z")))));
+    controls.date.value=choices.includes(prior)?prior:t;
+    lastToday=t;
+  }
+  function refreshVenues(preserve=false) {
+    const prior=preserve?controls.venue.value:"";
+    const venues=[...new Set(allFields.filter(r=>r.date===controls.date.value).map(r=>r.venue))]
+      .sort((a,b)=>a.localeCompare(b,"en-AU"));
+    controls.venue.replaceChildren(option("","All"),...venues.map(v=>option(v,v)));
+    controls.venue.value=venues.includes(prior)?prior:"";
+  }
+  function selectedStatus() {
+    return document.querySelector('input[name="status"]:checked').value;
+  }
+  function stakePerRunner(odds) {
+    const [kind,amount]=controls.stake.value.split("-");
+    const target=Number(amount);
+    const v=(kind==="win"?target/(odds-1):target/odds);
+    return Math.round(v);
+  }
+  function fmtMoney(v) { return CURRENCY.format(v); }
+  function fmtStake(v) { return STAKE_CURRENCY.format(v); }
+  function rowCell(className,value,title) {
+    const c=document.createElement("td");
+    c.className=className;
+    c.textContent=value;
+    if(title)c.title=title;
+    return c;
+  }
+  function orderRows(a,b) {
+    const timeA=Number.isFinite(a.start)?a.start:Infinity;
+    const timeB=Number.isFinite(b.start)?b.start:Infinity;
+    if(timeA!==timeB)return timeA<timeB?-1:1;
+    return a.venue.localeCompare(b.venue,"en-AU")||
+      a.race.localeCompare(b.race,"en-AU",{numeric:true})||
+      a.number.localeCompare(b.number,"en-AU",{numeric:true})||a.horse.localeCompare(b.horse,"en-AU");
+  }
+  function createRunner(r,now) {
+    const tr=document.createElement("tr");
+    const past=Number.isFinite(r.start)&&r.start<=now;
+    if(past)tr.classList.add("past");
+    if(r.history.kind) {
+      tr.classList.add(r.history.kind);
+      tr.title=r.history.label;
+    }
+    const cell=rowCell("time",Number.isFinite(r.start)?timeLabel.format(new Date(r.start)):"—");
+    if(past) {
+      const tag=document.createElement("span"); tag.className="past-tag"; tag.textContent="Past start";
+      cell.appendChild(tag);
+    }
+    const horseCell=rowCell("horse",r.horse||"—",r.history.label);
+    if(r.history.kind)horseCell.setAttribute("aria-label",(r.horse||"—")+" — "+r.history.label);
+    tr.append(cell,rowCell("venue",r.venue),rowCell("race",r.race||"—"),
+      rowCell("number",r.number||"—"),horseCell,rowCell("driver",r.driver||"—"),
+      rowCell("quote",fmtMoney(r.odds),"Unrounded model price: "+r.odds),
+      rowCell("stake",fmtStake(stakePerRunner(r.odds))));
+    return tr;
+  }
+  function showEmpty(title,message) {
+    const el=$("empty"), strong=document.createElement("strong");
+    strong.textContent=title;
+    el.replaceChildren(strong,document.createTextNode(message));
+    el.hidden=false; $("table-wrap").hidden=true; $("runners").replaceChildren();
+  }
+  function flash(message) {
+    controls.notice.textContent=message;
+    controls.notice.hidden=!message;
+  }
+  function render() {
+    if(today()!==lastToday) {refreshDates(false);refreshVenues(false);}
+    const d=controls.date.value;
+    const meeting=controls.venue.value;
+    const rawLimit=controls.max.value;
+    const max=rawLimit===""?Infinity:Number(rawLimit);
+    const badLimit=rawLimit!==""&&(!Number.isFinite(max)||max<=1);
+    const now=Date.now(), status=selectedStatus();
+    const scope=allFields.filter(r=>r.date===d&&(!meeting||r.venue===meeting));
+    const newest=scope.filter(r=>r.priced&&Number.isFinite(r.scoredAt)).reduce((n,r)=>Math.max(n,r.scoredAt),-Infinity);
+    if(loading)controls.updated.textContent="Refreshing published prices…";
+    else if(Number.isFinite(newest))controls.updated.textContent="Prices as of "+updateLabel.format(new Date(newest))+" (Sydney)";
+    else controls.updated.textContent=loaded?"No scored prices for this selection":"Prices not loaded";
+    flash(problem || warning);
+    if(badLimit || controls.max.validity.badInput) {
+      controls.max.setAttribute("aria-invalid","true");
+      $("result-title").textContent="Qualifying runners";
+      $("total-stake").textContent=fmtStake(0);
+      showEmpty("Invalid maximum odds","Enter a price greater than $1.00 or leave the field blank.");
+      return;
+    }
+    controls.max.removeAttribute("aria-invalid");
+    if(!loaded) {
+      $("total-stake").textContent=fmtStake(0);
+      $("result-title").textContent="Qualifying runners";
+      showEmpty(loading?"Loading fields…":"Unable to load prices",loading?"Reading the published Trotify CSV.":"Select Refresh to try again.");
+      return;
+    }
+    const matches=scope.filter(r=>r.priced&&r.odds<=max&&(status==="all"||(Number.isFinite(r.start)&&r.start>now))).sort(orderRows);
+    $("result-title").textContent=matches.length.toLocaleString("en-AU")+" qualifying "+(matches.length===1?"runner":"runners");
+    const numberOfRaces=new Set(matches.map(r=>r.raceKey)).size;
+    $("result-context").textContent=numberOfRaces+" "+(numberOfRaces===1?"race":"races")+" · Sydney/Melbourne time · 100% fair odds";
+    const total=matches.reduce((sum,r)=>sum+stakePerRunner(r.odds),0);
+    $("total-stake").textContent=fmtStake(total);
+    if(!matches.length) {
+      showEmpty("No qualifying runners",scope.length?"Try a different maximum price, meeting or race-status filter.":"No published fields for the selected date or meeting.");
+      return;
+    }
+    $("empty").hidden=true; $("table-wrap").hidden=false;
+    const fragment=document.createDocumentFragment();
+    for(const r of matches) fragment.appendChild(createRunner(r,now));
+    $("runners").replaceChildren(fragment);
+  }
+  async function load(preserve) {
+    const id=++requestID;
+    loading=true; controls.refreshed.disabled=true; problem="";
+    render();
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),30000);
+    try {
+      // Same-directory static file, no scraping or model recalculation.
+      const response=await fetch(fieldsURL,{cache:"no-cache",signal:controller.signal});
+      if(!response.ok)throw new Error("CSV request returned HTTP "+response.status+".");
+      const parsed=normalize(selectedCSV(await response.text()));
+      if(id!==requestID)return;
+      allFields=parsed.rows;
+      warning=parsed.duplicates?parsed.duplicates+" duplicate runner rows were hidden.":"";
+      loaded=true;problem="";
+      refreshDates(preserve);refreshVenues(preserve);
+    } catch(err) {
+      if(id!==requestID)return;
+      const reason=err.name==="AbortError"?"Request timed out.":err.message;
+      problem="Could not refresh published fields: "+reason+(loaded?" Showing the last successfully loaded fields.":"");
+      if(location.protocol==="file:") problem+=" Open this page through Trotify or your local HTTP server rather than directly as a file.";
+    } finally {
+      clearTimeout(timer);
+      if(id===requestID){loading=false;controls.refreshed.disabled=false;render();}
+    }
+  }
+  const storedStake=saved(STORAGE_STAKE,"collect-100");
+  controls.stake.value=[...controls.stake.options].some(o=>o.value===storedStake)?storedStake:"collect-100";
+  const storedLimit=saved(STORAGE_LIMIT,"2.00");
+  controls.max.value=(storedLimit===""||(Number.isFinite(Number(storedLimit))&&Number(storedLimit)>1))?storedLimit:"2.00";
+  controls.date.addEventListener("change",()=>{refreshVenues(false);render();});
+  controls.venue.addEventListener("change",render);
+  controls.max.addEventListener("input",()=>{
+    if(!controls.max.validity.badInput&&(controls.max.value===""||Number(controls.max.value)>1)) remember(STORAGE_LIMIT,controls.max.value);
+    render();
+  });
+  controls.stake.addEventListener("change",()=>{remember(STORAGE_STAKE,controls.stake.value);render();});
+  document.querySelectorAll('input[name="status"]').forEach(el=>el.addEventListener("change",render));
+  controls.refreshed.addEventListener("click",()=>load(true));
+  refreshDates(false);refreshVenues(false);load(false);
+  // Update the scheduled-start filter without fetching another large CSV.
+  setInterval(()=>{if(!document.hidden)render();},30000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});
+})();
+</script>
+</body>
+</html>
