@@ -4649,5 +4649,58 @@
         "name_pattern": "J _ _ T    T U _ _ B _ L _"
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "puzzle_number": 88,
+    "type": "HORSE",
+    "answer": "Titian Raider",
+    "stats": {
+      "starts": 137,
+      "wins": 20,
+      "places": 47
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "I've had 137 race starts.",
+        "difficulty": 15,
+        "source": "career_starts",
+        "revealed_letters": 1,
+        "name_pattern": "T _ _ _ _ _    _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've won 20 races and placed 47 times.",
+        "difficulty": 25,
+        "source": "career_record",
+        "revealed_letters": 2,
+        "name_pattern": "T _ _ _ _ _    R _ _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "I've won at tracks including Menangle, Penrith, Albion Park.",
+        "difficulty": 55,
+        "source": "winning_tracks",
+        "revealed_letters": 3,
+        "name_pattern": "T _ _ _ _ N    R _ _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "I'm currently associated most often with trainer Harry Martin.",
+        "difficulty": 75,
+        "source": "trainer",
+        "revealed_letters": 4,
+        "name_pattern": "T _ _ _ _ N    R _ I _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My most recent start was at Goulburn on 7 December 2026, where I finished 1st for trainer Harry Martin and driver Sofia Arvidsson.",
+        "difficulty": 95,
+        "source": "last_start",
+        "revealed_letters": 6,
+        "name_pattern": "T _ _ I _ N    R _ I _ E _"
+      }
+    ]
   }
 ]

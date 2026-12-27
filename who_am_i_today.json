@@ -1,55 +1,53 @@
 {
-  "date": "2026-12-27",
-  "puzzle_number": 87,
-  "type": "DRIVER",
-  "answer": "Jett Turnbull",
+  "date": "2026-12-28",
+  "puzzle_number": 88,
+  "type": "HORSE",
+  "answer": "Titian Raider",
   "stats": {
-    "career_starts": 2818,
-    "career_wins": 656,
-    "recent_starts": 1005,
-    "recent_wins": 248,
-    "recent_places": 508
+    "starts": 137,
+    "wins": 20,
+    "places": 47
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "In the past 12 months, I've had 1,005 drives.",
+      "text": "I've had 137 race starts.",
       "difficulty": 15,
-      "source": "recent_starts",
+      "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "J _ _ _    _ _ _ _ _ _ _ _"
+      "name_pattern": "T _ _ _ _ _    _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "The track I've driven at most in the past 12 months is Bathurst.",
-      "difficulty": 40,
-      "source": "favourite_venue",
+      "text": "I've won 20 races and placed 47 times.",
+      "difficulty": 25,
+      "source": "career_record",
       "revealed_letters": 2,
-      "name_pattern": "J _ _ _    T _ _ _ _ _ _ _"
+      "name_pattern": "T _ _ _ _ _    R _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "My win strike rate over the past 12 months is about 25%.",
-      "difficulty": 50,
-      "source": "win_pct",
+      "text": "I've won at tracks including Menangle, Penrith, Albion Park.",
+      "difficulty": 55,
+      "source": "winning_tracks",
       "revealed_letters": 3,
-      "name_pattern": "J _ _ _    T U _ _ _ _ _ _"
+      "name_pattern": "T _ _ _ _ N    R _ _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "One of my most recent winners was Betting On Courage at Young.",
+      "text": "I'm currently associated most often with trainer Harry Martin.",
       "difficulty": 75,
-      "source": "recent_winner",
+      "source": "trainer",
       "revealed_letters": 4,
-      "name_pattern": "J _ _ _    T U _ _ B _ _ _"
+      "name_pattern": "T _ _ _ _ N    R _ I _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Jett. ",
+      "text": "My most recent start was at Goulburn on 7 December 2026, where I finished 1st for trainer Harry Martin and driver Sofia Arvidsson.",
       "difficulty": 95,
-      "source": "first_name",
+      "source": "last_start",
       "revealed_letters": 6,
-      "name_pattern": "J _ _ T    T U _ _ B _ L _"
+      "name_pattern": "T _ _ I _ N    R _ I _ E _"
     }
   ]
 }
