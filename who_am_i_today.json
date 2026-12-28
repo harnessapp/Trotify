@@ -1,53 +1,53 @@
 {
-  "date": "2026-12-28",
-  "puzzle_number": 88,
-  "type": "HORSE",
-  "answer": "Titian Raider",
+  "date": "2026-12-29",
+  "puzzle_number": 89,
+  "type": "TRAINER",
+  "answer": "Jason Ainsworth",
   "stats": {
-    "starts": 137,
-    "wins": 20,
-    "places": 47
+    "recent_starts": 173,
+    "recent_wins": 14,
+    "horses": 25
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "I've had 137 race starts.",
+      "text": "My stable has had 173 race starts in the past 12 months.",
       "difficulty": 15,
-      "source": "career_starts",
+      "source": "recent_starts",
       "revealed_letters": 1,
-      "name_pattern": "T _ _ _ _ _    _ _ _ _ _ _"
+      "name_pattern": "J _ _ _ _    _ _ _ _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've won 20 races and placed 47 times.",
-      "difficulty": 25,
-      "source": "career_record",
+      "text": "I've trained 14 winners in the past 12 months.",
+      "difficulty": 40,
+      "source": "recent_wins",
       "revealed_letters": 2,
-      "name_pattern": "T _ _ _ _ _    R _ _ _ _ _"
+      "name_pattern": "J _ _ _ _    A _ _ _ _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "I've won at tracks including Menangle, Penrith, Albion Park.",
+      "text": "The track where I've had the most runners in the past 12 months is Maryborough.",
       "difficulty": 55,
-      "source": "winning_tracks",
-      "revealed_letters": 3,
-      "name_pattern": "T _ _ _ _ N    R _ _ _ _ _"
+      "source": "favourite_venue",
+      "revealed_letters": 4,
+      "name_pattern": "J _ _ _ _    A I _ _ W _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "I'm currently associated most often with trainer Harry Martin.",
-      "difficulty": 75,
-      "source": "trainer",
-      "revealed_letters": 4,
-      "name_pattern": "T _ _ _ _ N    R _ I _ _ _"
+      "text": "I am the driver used most often by my stable recently.",
+      "difficulty": 70,
+      "source": "favourite_driver",
+      "revealed_letters": 5,
+      "name_pattern": "J _ _ O _    A I _ _ W _ _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My most recent start was at Goulburn on 7 December 2026, where I finished 1st for trainer Harry Martin and driver Sofia Arvidsson.",
+      "text": "My first name is Jason. ",
       "difficulty": 95,
-      "source": "last_start",
-      "revealed_letters": 6,
-      "name_pattern": "T _ _ I _ N    R _ I _ E _"
+      "source": "first_name",
+      "revealed_letters": 7,
+      "name_pattern": "J A _ O _    A I _ _ W _ _ T _"
     }
   ]
 }
