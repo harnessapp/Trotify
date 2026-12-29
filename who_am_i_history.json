@@ -4755,5 +4755,58 @@
         "name_pattern": "J A _ O _    A I _ _ W _ _ T _"
       }
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "puzzle_number": 90,
+    "type": "HORSE",
+    "answer": "Saychelles",
+    "stats": {
+      "starts": 77,
+      "wins": 5,
+      "places": 20
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "I've had 77 race starts.",
+        "difficulty": 15,
+        "source": "career_starts",
+        "revealed_letters": 1,
+        "name_pattern": "S _ _ _ _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've won 5 races and placed 20 times.",
+        "difficulty": 25,
+        "source": "career_record",
+        "revealed_letters": 2,
+        "name_pattern": "S _ _ _ H _ _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "I've won at tracks including Marburg, Redcliffe.",
+        "difficulty": 55,
+        "source": "winning_tracks",
+        "revealed_letters": 3,
+        "name_pattern": "S _ _ _ H _ _ L _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "I'm currently associated most often with trainer Gary Gerrard.",
+        "difficulty": 75,
+        "source": "trainer",
+        "revealed_letters": 4,
+        "name_pattern": "S _ Y _ H _ _ L _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My most recent start was at Redcliffe on 23 December 2026, where I finished 6th for trainer Gary Gerrard and driver Jack Chapple.",
+        "difficulty": 95,
+        "source": "last_start",
+        "revealed_letters": 5,
+        "name_pattern": "S _ Y _ H _ _ L E _"
+      }
+    ]
   }
 ]
