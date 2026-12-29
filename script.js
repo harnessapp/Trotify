@@ -214,6 +214,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     setupNavigation();
     setupMeetingCalendarButton();
+    if (new URLSearchParams(window.location.search).has("youngguns")) {
+        void showYoungGunsView();
+    }
 
     loadMergedMeta().then(meta => {
         if (!meta) return;
@@ -248,7 +251,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     allRows = await loadUpcomingFields();
 
     // Get useful content onto the screen immediately
-    renderDashboard(allRows);
+    if (!isYoungGunsActive()) renderDashboard(allRows);
 
     setInterval(refreshNextToGoCard, 60000);
 
@@ -1210,6 +1213,7 @@ function setupNavigation() {
             e.preventDefault();
 
             stopTrotifyTipsRefresh();
+            stopYoungGunsRefresh();
 
             document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
             this.classList.add("active");
@@ -1217,6 +1221,7 @@ function setupNavigation() {
             const view = this.dataset.view;
 
             clearRaceUrl();
+            setYoungGunsUrl(view === "youngguns");
 
             if (view === "home") {
                 showHomeView();
@@ -1256,6 +1261,8 @@ function setupNavigation() {
                 showAdcView();
             } else if (view === "horsham") {
                 showHorshamView();
+            } else if (view === "youngguns") {
+                showYoungGunsView();
             } else if (view === "club-championship") {
                 showClubChampionshipView();
             } else if (view === "watchlist") {
@@ -22989,3 +22996,226 @@ function formatBarrierStrategyPlace(value) {
         default: return place + "th";
     }
 }
+
+
+// ===== YOUNG GUNS SERIES 2026 =====
+let youngGunsRefreshTimer = null;
+let youngGunsRequestId = 0;
+let youngGunsData = null;
+
+function isYoungGunsActive() {
+    return !!document.querySelector('.nav-item[data-view="youngguns"].active');
+}
+
+function stopYoungGunsRefresh() {
+    if (youngGunsRefreshTimer !== null) {
+        clearInterval(youngGunsRefreshTimer);
+        youngGunsRefreshTimer = null;
+    }
+    // Invalidate an in-flight request when the user changes views.
+    youngGunsRequestId += 1;
+}
+
+function setYoungGunsUrl(active) {
+    const url = new URL(window.location.href);
+    const hasParam = url.searchParams.has("youngguns");
+    if (active === hasParam) return;
+    if (active) url.searchParams.set("youngguns", "");
+    else url.searchParams.delete("youngguns");
+    window.history.replaceState(null, "", url);
+}
+
+async function showYoungGunsView() {
+    resetMobileViewScroll();
+    stopTimelineRefresh();
+    clearNextUpTimer();
+    stopTrotifyTipsRefresh();
+    stopYoungGunsRefresh();
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("active", item.dataset.view === "youngguns");
+    });
+    setYoungGunsUrl(true);
+
+    document.querySelector(".hero").style.display = "none";
+    document.querySelector(".dashboard-grid").style.display = "none";
+    document.querySelector(".meetings-panel").style.display = "";
+    document.querySelector(".panel-heading").innerHTML =
+        '<span>🏆</span><span>Young Guns Series</span>';
+
+    youngGunsData = null;
+    const container = document.getElementById("meetingStrip");
+    container.innerHTML = '<div class="adc-card"><h2>Loading Young Guns...</h2></div>';
+
+    // Fetch on every visit; poll only while the Young Guns view is open.
+    youngGunsRefreshTimer = setInterval(() => {
+        if (!isYoungGunsActive()) {
+            stopYoungGunsRefresh();
+            return;
+        }
+        void refreshYoungGunsView();
+    }, 60000);
+
+    await refreshYoungGunsView(true);
+}
+
+async function refreshYoungGunsView(force = false) {
+    if (!isYoungGunsActive()) return;
+    const requestId = ++youngGunsRequestId;
+    try {
+        const response = await fetch(
+            'young_guns_today.json?v=' + Date.now(),
+            { cache: "no-store" }
+        );
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data.drivers) || !Array.isArray(data.races) ||
+            data.date !== "2026-12-31" || data.races.length !== 8) {
+            throw new Error("Unexpected Young Guns data");
+        }
+
+        if (requestId !== youngGunsRequestId || !isYoungGunsActive()) return;
+
+        const old = youngGunsData;
+        youngGunsData = data;
+        if (force || !old || old.generated !== data.generated ||
+            old.dc_status !== data.dc_status) {
+            renderYoungGuns(data);
+        } else {
+            const status = document.getElementById("youngGunsRefreshStatus");
+            if (status) status.textContent = "";
+        }
+    } catch (error) {
+        console.error("Young Guns data unavailable:", error);
+        if (requestId !== youngGunsRequestId || !isYoungGunsActive()) return;
+
+        if (youngGunsData) {
+            const status = document.getElementById("youngGunsRefreshStatus");
+            if (status) status.textContent = "Refresh unsuccessful — showing last available data.";
+        } else {
+            document.getElementById("meetingStrip").innerHTML =
+                '<div class="adc-card"><h2>Young Guns data unavailable</h2>' +
+                '<p>Please try again shortly.</p>' +
+                '<button type="button" class="club-tab" onclick="refreshYoungGunsView(true)">Retry</button></div>';
+        }
+    }
+}
+
+function renderYoungGuns(data) {
+    const container = document.getElementById("meetingStrip");
+    if (!container) return;
+
+    const drivers = data.drivers;
+    const races = [...data.races].sort((a, b) => a.number - b.number);
+    const dcReady = data.dc_status === "confirmed";
+    const completed = Number(data.completed_races || 0);
+    const marketPercent = Number(data.target_market_percent) || 125;
+    const allocationsOpen = !!document.getElementById("youngGunsAllocations")?.open;
+
+    function raceEntry(driver, race) {
+        return (driver.races || []).find(r => r.anchor === race.anchor);
+    }
+
+    function odds(entry) {
+        if (!entry) return "—";
+        if (entry.eliminated) return "ELIM";
+        if (entry.market_odds_125 == null) return "—";
+        const price = Number(entry.market_odds_125);
+        return Number.isFinite(price) && price >= 1
+            ? '$' + price.toFixed(2) : "—";
+    }
+
+    function racePoints(driver, race) {
+        const entry = raceEntry(driver, race);
+        if (!entry) return "—";
+        // Award actual points only once the backend confirms the race.
+        if (entry.points != null && Number.isFinite(Number(entry.points))) {
+            return escapeHtml(entry.points);
+        }
+        if (entry.status === "no_drive") {
+            return '<span title="No drive: five points when the race is completed">ND</span>';
+        }
+        return "—";
+    }
+
+    function horseAllocation(driver, race) {
+        const entry = raceEntry(driver, race);
+        if (!entry || !entry.horse) return "—";
+        return escapeHtml((entry.horse_no == null ? "" : entry.horse_no + ". ") + entry.horse);
+    }
+
+    const timestamp = new Date(data.generated);
+    const generated = Number.isFinite(timestamp.getTime())
+        ? new Intl.DateTimeFormat("en-AU", {
+            timeZone: "Australia/Melbourne",
+            dateStyle: "medium", timeStyle: "short"
+        }).format(timestamp)
+        : "Unknown";
+
+    const raceHeaders = races.map(r => '<th scope="col">R' + escapeHtml(r.number) + '</th>').join("");
+    const marketRows = drivers.map(d => `
+        <tr>
+            <td>${escapeHtml(d.name)}</td>
+            <td class="odds-cell">${odds(d.trotify)}</td>
+            <td class="odds-cell">${odds(d.hra)}</td>
+            <td class="odds-cell">${dcReady ? odds(d.dc) : "—"}</td>
+        </tr>`).join("");
+
+    const standingsRows = drivers.map(d => `
+        <tr>
+            <td>${escapeHtml(d.name)}</td>
+            <td class="points-cell total-cell"><strong>${escapeHtml(d.total ?? 0)}</strong></td>
+            ${races.map(r => '<td class="points-cell">' + racePoints(d, r) + '</td>').join("")}
+        </tr>`).join("");
+
+    const allocationRows = drivers.map(d => `
+        <tr>
+            <td>${escapeHtml(d.name)}</td>
+            ${races.map(r => '<td>' + horseAllocation(d, r) + '</td>').join("")}
+        </tr>`).join("");
+
+    container.innerHTML = `
+        <div class="adc-card" id="youngGunsCard">
+            <h2>Melton · 31 December 2026</h2>
+            <p>${escapeHtml(completed)}/${escapeHtml(data.total_races)} races complete
+                · ${data.stage === "pre-series" ? "Pre-series projections" : "Series standings"}
+                · ${dcReady ? "DC confirmed" : "DC awaiting prices"}</p>
+            <h2>Series Market (UNOFFICIAL) · ${escapeHtml(marketPercent)}%</h2>
+            <div class="table-scroll">
+                <table class="adc-market-table" aria-label="Young Guns series odds">
+                    <thead>
+                        <tr><th scope="col">Driver</th><th scope="col">Trotify</th>
+                            <th scope="col">HRA</th><th scope="col">DC</th></tr>
+                    </thead>
+                    <tbody>${marketRows}</tbody>
+                </table>
+            </div>
+            <h2>Live Standings (UNOFFICIAL)</h2>
+            <div class="table-scroll">
+                <table class="adc-table" aria-label="Young Guns standings">
+                    <thead>
+                        <tr><th scope="col" class="driver-col">Driver</th>
+                            <th scope="col">Total</th>${raceHeaders}</tr>
+                    </thead>
+                    <tbody>${standingsRows}</tbody>
+                </table>
+            </div>
+            <p style="font-size:0.85em;">ND = no drive; five points when that race is completed.</p>
+            <details id="youngGunsAllocations" ${allocationsOpen ? "open" : ""}>
+                <summary style="cursor:pointer;font-weight:600;">Horse allocations</summary>
+                <div class="table-scroll" style="margin-top:10px;">
+                    <table class="adc-table" aria-label="Young Guns horse allocations">
+                        <thead><tr><th scope="col" class="driver-col">Driver</th>${raceHeaders}</tr></thead>
+                        <tbody>${allocationRows}</tbody>
+                    </table>
+                </div>
+            </details>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap;">
+                <span style="font-size:0.85em;">Updated: ${escapeHtml(generated)} (Melbourne)</span>
+                <button type="button" class="club-tab" onclick="refreshYoungGunsView(true)">Refresh</button>
+            </div>
+            <p id="youngGunsRefreshStatus" role="status" style="font-size:0.85em;"></p>
+        </div>`;
+}
+// ===== END YOUNG GUNS SERIES 2026 =====
+
