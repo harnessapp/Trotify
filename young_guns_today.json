@@ -2,7 +2,6 @@
   "event": "Melton Young Guns Series 2026",
   "date": "2026-12-31",
   "venue": "Melton",
-  "generated": "2026-12-30T08:20:10+11:00",
   "stage": "pre-series",
   "completed_races": 0,
   "total_races": 8,
@@ -67,14 +66,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 39.585,
         "fair_odds_100": 2.526209422761147,
         "market_odds_125": 2.0209675382089176,
-        "probability_pct": 39.585
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 14.468,
         "fair_odds_100": 6.911805363560962,
         "market_odds_125": 5.52944429084877,
-        "probability_pct": 14.468
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -150,14 +151,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 15.014,
         "fair_odds_100": 6.6604502464366595,
         "market_odds_125": 5.328360197149328,
-        "probability_pct": 15.014
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 22.387999999999998,
         "fair_odds_100": 4.466678577809541,
         "market_odds_125": 3.5733428622476326,
-        "probability_pct": 22.387999999999998
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -233,14 +236,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 14.893,
         "fair_odds_100": 6.7145638890754045,
         "market_odds_125": 5.371651111260324,
-        "probability_pct": 14.893
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 8.584,
         "fair_odds_100": 11.649580615097857,
         "market_odds_125": 9.319664492078285,
-        "probability_pct": 8.584
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -316,14 +321,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 9.446,
         "fair_odds_100": 10.586491636671607,
         "market_odds_125": 8.469193309337285,
-        "probability_pct": 9.446
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 22.509,
         "fair_odds_100": 4.442667377493446,
         "market_odds_125": 3.5541339019947573,
-        "probability_pct": 22.509
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -399,14 +406,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 7.521999999999999,
         "fair_odds_100": 13.294336612603033,
         "market_odds_125": 10.635469290082426,
-        "probability_pct": 7.521999999999999
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 7.474,
         "fair_odds_100": 13.37971635001338,
         "market_odds_125": 10.703773080010704,
-        "probability_pct": 7.474
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -482,14 +491,16 @@
       "total": 0,
       "drives_remaining": 7,
       "trotify": {
+        "probability_pct": 5.258,
         "fair_odds_100": 19.01863826550019,
         "market_odds_125": 15.214910612400152,
-        "probability_pct": 5.258
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 2.965,
         "fair_odds_100": 33.72681281618887,
         "market_odds_125": 26.981450252951095,
-        "probability_pct": 2.965
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -565,14 +576,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 2.907,
         "fair_odds_100": 34.39972480220158,
         "market_odds_125": 27.519779841761267,
-        "probability_pct": 2.907
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 4.034,
         "fair_odds_100": 24.789291026276647,
         "market_odds_125": 19.831432821021316,
-        "probability_pct": 4.034
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -648,14 +661,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 1.863,
         "fair_odds_100": 53.676865271068166,
         "market_odds_125": 42.941492216854535,
-        "probability_pct": 1.863
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 0.959,
         "fair_odds_100": 104.27528675703859,
         "market_odds_125": 83.42022940563086,
-        "probability_pct": 0.959
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -731,14 +746,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 1.8450000000000002,
         "fair_odds_100": 54.200542005420054,
         "market_odds_125": 43.360433604336045,
-        "probability_pct": 1.8450000000000002
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 14.16,
         "fair_odds_100": 7.062146892655367,
         "market_odds_125": 5.649717514124293,
-        "probability_pct": 14.16
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -814,14 +831,16 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
+        "probability_pct": 1.667,
         "fair_odds_100": 59.98800239952009,
         "market_odds_125": 47.990401919616076,
-        "probability_pct": 1.667
+        "eliminated": false
       },
       "hra": {
+        "probability_pct": 2.459,
         "fair_odds_100": 40.6669377795852,
         "market_odds_125": 32.53355022366816,
-        "probability_pct": 2.459
+        "eliminated": false
       },
       "dc": null,
       "races": [
@@ -891,5 +910,6 @@
         }
       ]
     }
-  ]
+  ],
+  "generated": "2026-12-30T08:43:23+11:00"
 }
