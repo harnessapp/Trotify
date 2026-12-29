@@ -139,6 +139,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Refresh Young Guns Series during event window.
+python -u "C:\harness_scraper\harness_api\update_young_guns.py" --scheduled
+if errorlevel 1 (
+    echo WARNING: Young Guns update unsuccessful - retaining previous data.
+)
+
 REM Stage all website/data changes. Files in .gitignore remain excluded.
 git add .
 if errorlevel 1 (
