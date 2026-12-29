@@ -23207,7 +23207,7 @@ function renderYoungGuns(data) {
             <div class="table-scroll">
                 <table class="adc-market-table" aria-label="Young Guns series odds">
                     <thead>
-                        <tr><th scope="col">Driver</th><th scope="col">Trotify</th>
+                        <tr><th scope="col" style="text-align:left;">Driver</th><th scope="col">Trotify</th>
                             <th scope="col">HRA</th><th scope="col">DC</th></tr>
                     </thead>
                     <tbody>${marketRows}</tbody>
