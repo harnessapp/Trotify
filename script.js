@@ -23120,9 +23120,32 @@ function renderYoungGuns(data) {
         if (!entry) return "—";
         if (entry.eliminated) return "ELIM";
         if (entry.market_odds_125 == null) return "—";
+
         const price = Number(entry.market_odds_125);
-        return Number.isFinite(price) && price >= 1
-            ? '$' + price.toFixed(2) : "—";
+
+        if (!Number.isFinite(price) || price < 1) return "—";
+
+        const ladder = [
+            1, 1.01, 1.02, 1.03, 1.04, 1.05,
+            1.10, 1.15, 1.20, 1.25, 1.30, 1.35,
+            1.40, 1.45, 1.50, 1.55, 1.60, 1.65,
+            1.70, 1.75, 1.80, 1.90, 2, 2.10,
+            2.20, 2.30, 2.40, 2.50, 2.60, 2.70,
+            2.80, 2.90, 3, 3.20, 3.40, 3.60,
+            3.80, 4, 4.50, 5, 5.50, 6, 6.50, 7,
+            8, 9, 10, 11, 12, 13, 14, 15,
+            17, 19, 21, 26, 31, 41, 51, 67,
+            81, 101, 201, 501, 1001
+        ];
+
+        const rounded = ladder.reduce((best, value) =>
+            Math.abs(value - price) < Math.abs(best - price)
+                ? value : best
+        );
+
+        return rounded >= 10
+            ? `$${rounded}`
+            : `$${rounded.toFixed(2)}`;
     }
 
     function racePoints(driver, race) {
