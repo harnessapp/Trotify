@@ -4808,5 +4808,60 @@
         "name_pattern": "S _ Y _ H _ _ L E _"
       }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "puzzle_number": 91,
+    "type": "DRIVER",
+    "answer": "Graham Dwyer",
+    "stats": {
+      "career_starts": 195,
+      "career_wins": 14,
+      "recent_starts": 116,
+      "recent_wins": 12,
+      "recent_places": 38
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "In the past 12 months, I've had 116 drives.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 1,
+        "name_pattern": "G _ _ _ _ _    _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "The track I've driven at most in the past 12 months is Redcliffe.",
+        "difficulty": 40,
+        "source": "favourite_venue",
+        "revealed_letters": 2,
+        "name_pattern": "G _ _ _ _ _    D _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "My win strike rate over the past 12 months is about 10%.",
+        "difficulty": 50,
+        "source": "win_pct",
+        "revealed_letters": 3,
+        "name_pattern": "G _ _ _ _ M    D _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "One of my most recent winners was Mista Wicked at Redcliffe.",
+        "difficulty": 75,
+        "source": "recent_winner",
+        "revealed_letters": 4,
+        "name_pattern": "G _ _ _ _ M    D W _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Graham. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 5,
+        "name_pattern": "G _ _ H _ M    D W _ _ _"
+      }
+    ]
   }
 ]
