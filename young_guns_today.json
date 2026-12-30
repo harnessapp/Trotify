@@ -66,9 +66,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 39.585,
-        "fair_odds_100": 2.526209422761147,
-        "market_odds_125": 2.0209675382089176,
+        "probability_pct": 41.666,
+        "fair_odds_100": 2.40003840061441,
+        "market_odds_125": 1.920030720491528,
         "eliminated": false
       },
       "hra": {
@@ -151,104 +151,14 @@
       ]
     },
     {
-      "name": "Ryan Sanderson",
-      "qualification_rank": 5,
-      "total": 0,
-      "drives_remaining": 8,
-      "trotify": {
-        "probability_pct": 15.014,
-        "fair_odds_100": 6.6604502464366595,
-        "market_odds_125": 5.328360197149328,
-        "eliminated": false
-      },
-      "hra": {
-        "probability_pct": 22.387999999999998,
-        "fair_odds_100": 4.466678577809541,
-        "market_odds_125": 3.5733428622476326,
-        "eliminated": false
-      },
-      "dc": {
-        "probability_pct": 7.471,
-        "fair_odds_100": 13.385089010841922,
-        "market_odds_125": 10.708071208673537,
-        "eliminated": false
-      },
-      "races": [
-        {
-          "race": 1,
-          "anchor": "MX311226_R1",
-          "horse": "ABBIE",
-          "horse_no": 3,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 2,
-          "anchor": "MX311226_R2",
-          "horse": "ANAKIN",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 3,
-          "anchor": "MX311226_R3",
-          "horse": "FIRST IN FLIGHT",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 4,
-          "anchor": "MX311226_R4",
-          "horse": "TOMMYS LOOKOUT",
-          "horse_no": 6,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 5,
-          "anchor": "MX311226_R5",
-          "horse": "BAYSTYLE",
-          "horse_no": 8,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 6,
-          "anchor": "MX311226_R6",
-          "horse": "NEW YORKER",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 7,
-          "anchor": "MX311226_R7",
-          "horse": "MAJOR DRAMA",
-          "horse_no": 8,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 8,
-          "anchor": "MX311226_R8",
-          "horse": "METRO MEMORY",
-          "horse_no": 9,
-          "status": "upcoming",
-          "points": null
-        }
-      ]
-    },
-    {
       "name": "Luke Dunne",
       "qualification_rank": 6,
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 14.893,
-        "fair_odds_100": 6.7145638890754045,
-        "market_odds_125": 5.371651111260324,
+        "probability_pct": 16.539,
+        "fair_odds_100": 6.046314771146986,
+        "market_odds_125": 4.8370518169175885,
         "eliminated": false
       },
       "hra": {
@@ -331,14 +241,104 @@
       ]
     },
     {
+      "name": "Ryan Sanderson",
+      "qualification_rank": 5,
+      "total": 0,
+      "drives_remaining": 8,
+      "trotify": {
+        "probability_pct": 13.441,
+        "fair_odds_100": 7.439922624804702,
+        "market_odds_125": 5.951938099843762,
+        "eliminated": false
+      },
+      "hra": {
+        "probability_pct": 22.387999999999998,
+        "fair_odds_100": 4.466678577809541,
+        "market_odds_125": 3.5733428622476326,
+        "eliminated": false
+      },
+      "dc": {
+        "probability_pct": 7.471,
+        "fair_odds_100": 13.385089010841922,
+        "market_odds_125": 10.708071208673537,
+        "eliminated": false
+      },
+      "races": [
+        {
+          "race": 1,
+          "anchor": "MX311226_R1",
+          "horse": "ABBIE",
+          "horse_no": 3,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 2,
+          "anchor": "MX311226_R2",
+          "horse": "ANAKIN",
+          "horse_no": 10,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 3,
+          "anchor": "MX311226_R3",
+          "horse": "FIRST IN FLIGHT",
+          "horse_no": 10,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 4,
+          "anchor": "MX311226_R4",
+          "horse": "TOMMYS LOOKOUT",
+          "horse_no": 6,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 5,
+          "anchor": "MX311226_R5",
+          "horse": "BAYSTYLE",
+          "horse_no": 8,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 6,
+          "anchor": "MX311226_R6",
+          "horse": "NEW YORKER",
+          "horse_no": 10,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 7,
+          "anchor": "MX311226_R7",
+          "horse": "MAJOR DRAMA",
+          "horse_no": 8,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 8,
+          "anchor": "MX311226_R8",
+          "horse": "METRO MEMORY",
+          "horse_no": 9,
+          "status": "upcoming",
+          "points": null
+        }
+      ]
+    },
+    {
       "name": "Taylor Youl",
       "qualification_rank": 7,
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 9.446,
-        "fair_odds_100": 10.586491636671607,
-        "market_odds_125": 8.469193309337285,
+        "probability_pct": 8.877,
+        "fair_odds_100": 11.265067027148811,
+        "market_odds_125": 9.01205362171905,
         "eliminated": false
       },
       "hra": {
@@ -426,9 +426,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 7.521999999999999,
-        "fair_odds_100": 13.294336612603033,
-        "market_odds_125": 10.635469290082426,
+        "probability_pct": 6.676,
+        "fair_odds_100": 14.979029358897543,
+        "market_odds_125": 11.983223487118035,
         "eliminated": false
       },
       "hra": {
@@ -516,9 +516,9 @@
       "total": 0,
       "drives_remaining": 7,
       "trotify": {
-        "probability_pct": 5.258,
-        "fair_odds_100": 19.01863826550019,
-        "market_odds_125": 15.214910612400152,
+        "probability_pct": 5.2490000000000006,
+        "fair_odds_100": 19.051247856734616,
+        "market_odds_125": 15.240998285387693,
         "eliminated": false
       },
       "hra": {
@@ -606,9 +606,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 2.907,
-        "fair_odds_100": 34.39972480220158,
-        "market_odds_125": 27.519779841761267,
+        "probability_pct": 2.7119999999999997,
+        "fair_odds_100": 36.873156342182895,
+        "market_odds_125": 29.498525073746315,
         "eliminated": false
       },
       "hra": {
@@ -696,9 +696,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 1.863,
-        "fair_odds_100": 53.676865271068166,
-        "market_odds_125": 42.941492216854535,
+        "probability_pct": 1.685,
+        "fair_odds_100": 59.347181008902076,
+        "market_odds_125": 47.47774480712166,
         "eliminated": false
       },
       "hra": {
@@ -786,9 +786,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 1.8450000000000002,
-        "fair_odds_100": 54.200542005420054,
-        "market_odds_125": 43.360433604336045,
+        "probability_pct": 1.657,
+        "fair_odds_100": 60.350030175015085,
+        "market_odds_125": 48.28002414001207,
         "eliminated": false
       },
       "hra": {
@@ -876,9 +876,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 1.667,
-        "fair_odds_100": 59.98800239952009,
-        "market_odds_125": 47.990401919616076,
+        "probability_pct": 1.498,
+        "fair_odds_100": 66.75567423230974,
+        "market_odds_125": 53.4045393858478,
         "eliminated": false
       },
       "hra": {
@@ -961,5 +961,5 @@
       ]
     }
   ],
-  "generated": "2026-12-30T08:51:35+11:00"
+  "generated": "2026-12-31T01:29:33+11:00"
 }
