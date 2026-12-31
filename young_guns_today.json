@@ -66,9 +66,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 41.666,
-        "fair_odds_100": 2.40003840061441,
-        "market_odds_125": 1.920030720491528,
+        "probability_pct": 41.789,
+        "fair_odds_100": 2.392974227667568,
+        "market_odds_125": 1.9143793821340545,
         "eliminated": false
       },
       "hra": {
@@ -156,9 +156,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 16.539,
-        "fair_odds_100": 6.046314771146986,
-        "market_odds_125": 4.8370518169175885,
+        "probability_pct": 16.673,
+        "fair_odds_100": 5.997720866070893,
+        "market_odds_125": 4.798176692856715,
         "eliminated": false
       },
       "hra": {
@@ -246,9 +246,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 13.441,
-        "fair_odds_100": 7.439922624804702,
-        "market_odds_125": 5.951938099843762,
+        "probability_pct": 14.074,
+        "fair_odds_100": 7.105300554213443,
+        "market_odds_125": 5.684240443370754,
         "eliminated": false
       },
       "hra": {
@@ -336,9 +336,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 8.877,
-        "fair_odds_100": 11.265067027148811,
-        "market_odds_125": 9.01205362171905,
+        "probability_pct": 8.395,
+        "fair_odds_100": 11.911852293031567,
+        "market_odds_125": 9.529481834425253,
         "eliminated": false
       },
       "hra": {
@@ -426,9 +426,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 6.676,
-        "fair_odds_100": 14.979029358897543,
-        "market_odds_125": 11.983223487118035,
+        "probability_pct": 6.855,
+        "fair_odds_100": 14.587892049598834,
+        "market_odds_125": 11.670313639679067,
         "eliminated": false
       },
       "hra": {
@@ -516,9 +516,9 @@
       "total": 0,
       "drives_remaining": 7,
       "trotify": {
-        "probability_pct": 5.2490000000000006,
-        "fair_odds_100": 19.051247856734616,
-        "market_odds_125": 15.240998285387693,
+        "probability_pct": 5.026,
+        "fair_odds_100": 19.896538002387587,
+        "market_odds_125": 15.91723040191007,
         "eliminated": false
       },
       "hra": {
@@ -606,9 +606,9 @@
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 2.7119999999999997,
-        "fair_odds_100": 36.873156342182895,
-        "market_odds_125": 29.498525073746315,
+        "probability_pct": 2.573,
+        "fair_odds_100": 38.8651379712398,
+        "market_odds_125": 31.092110376991837,
         "eliminated": false
       },
       "hra": {
@@ -691,104 +691,14 @@
       ]
     },
     {
-      "name": "Connor Clarke",
-      "qualification_rank": 8,
-      "total": 0,
-      "drives_remaining": 8,
-      "trotify": {
-        "probability_pct": 1.685,
-        "fair_odds_100": 59.347181008902076,
-        "market_odds_125": 47.47774480712166,
-        "eliminated": false
-      },
-      "hra": {
-        "probability_pct": 0.959,
-        "fair_odds_100": 104.27528675703859,
-        "market_odds_125": 83.42022940563086,
-        "eliminated": false
-      },
-      "dc": {
-        "probability_pct": 6.718,
-        "fair_odds_100": 14.885382554331645,
-        "market_odds_125": 11.908306043465316,
-        "eliminated": false
-      },
-      "races": [
-        {
-          "race": 1,
-          "anchor": "MX311226_R1",
-          "horse": "THE DARK THUNDER",
-          "horse_no": 1,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 2,
-          "anchor": "MX311226_R2",
-          "horse": "RYTA",
-          "horse_no": 11,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 3,
-          "anchor": "MX311226_R3",
-          "horse": "DREAMS OF LOVE",
-          "horse_no": 5,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 4,
-          "anchor": "MX311226_R4",
-          "horse": "JOEYS HANGOVER",
-          "horse_no": 2,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 5,
-          "anchor": "MX311226_R5",
-          "horse": "BETATHANABOUGHTONE",
-          "horse_no": 6,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 6,
-          "anchor": "MX311226_R6",
-          "horse": "TELEMACHUS",
-          "horse_no": 3,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 7,
-          "anchor": "MX311226_R7",
-          "horse": "IM DUSTEE",
-          "horse_no": 2,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 8,
-          "anchor": "MX311226_R8",
-          "horse": "WINGATE GUY",
-          "horse_no": 3,
-          "status": "upcoming",
-          "points": null
-        }
-      ]
-    },
-    {
       "name": "Ewa Justice",
       "qualification_rank": 1,
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 1.657,
-        "fair_odds_100": 60.350030175015085,
-        "market_odds_125": 48.28002414001207,
+        "probability_pct": 1.6729999999999998,
+        "fair_odds_100": 59.77286312014346,
+        "market_odds_125": 47.81829049611477,
         "eliminated": false
       },
       "hra": {
@@ -871,14 +781,104 @@
       ]
     },
     {
+      "name": "Connor Clarke",
+      "qualification_rank": 8,
+      "total": 0,
+      "drives_remaining": 8,
+      "trotify": {
+        "probability_pct": 1.547,
+        "fair_odds_100": 64.64124111182934,
+        "market_odds_125": 51.71299288946348,
+        "eliminated": false
+      },
+      "hra": {
+        "probability_pct": 0.959,
+        "fair_odds_100": 104.27528675703859,
+        "market_odds_125": 83.42022940563086,
+        "eliminated": false
+      },
+      "dc": {
+        "probability_pct": 6.718,
+        "fair_odds_100": 14.885382554331645,
+        "market_odds_125": 11.908306043465316,
+        "eliminated": false
+      },
+      "races": [
+        {
+          "race": 1,
+          "anchor": "MX311226_R1",
+          "horse": "THE DARK THUNDER",
+          "horse_no": 1,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 2,
+          "anchor": "MX311226_R2",
+          "horse": "RYTA",
+          "horse_no": 11,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 3,
+          "anchor": "MX311226_R3",
+          "horse": "DREAMS OF LOVE",
+          "horse_no": 5,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 4,
+          "anchor": "MX311226_R4",
+          "horse": "JOEYS HANGOVER",
+          "horse_no": 2,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 5,
+          "anchor": "MX311226_R5",
+          "horse": "BETATHANABOUGHTONE",
+          "horse_no": 6,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 6,
+          "anchor": "MX311226_R6",
+          "horse": "TELEMACHUS",
+          "horse_no": 3,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 7,
+          "anchor": "MX311226_R7",
+          "horse": "IM DUSTEE",
+          "horse_no": 2,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 8,
+          "anchor": "MX311226_R8",
+          "horse": "WINGATE GUY",
+          "horse_no": 3,
+          "status": "upcoming",
+          "points": null
+        }
+      ]
+    },
+    {
       "name": "Liam Older",
       "qualification_rank": 2,
       "total": 0,
       "drives_remaining": 8,
       "trotify": {
-        "probability_pct": 1.498,
-        "fair_odds_100": 66.75567423230974,
-        "market_odds_125": 53.4045393858478,
+        "probability_pct": 1.395,
+        "fair_odds_100": 71.68458781362007,
+        "market_odds_125": 57.34767025089606,
         "eliminated": false
       },
       "hra": {
@@ -961,5 +961,5 @@
       ]
     }
   ],
-  "generated": "2026-12-31T01:29:33+11:00"
+  "generated": "2026-12-31T12:30:43+11:00"
 }
