@@ -3,7 +3,7 @@
   "date": "2026-12-31",
   "venue": "Melton",
   "stage": "live",
-  "completed_races": 2,
+  "completed_races": 3,
   "total_races": 8,
   "simulations_per_source": 100000,
   "target_market_percent": 125.0,
@@ -26,7 +26,7 @@
       "anchor": "MX311226_R3",
       "number": 3,
       "starters": 10,
-      "status": "upcoming"
+      "status": "complete"
     },
     {
       "anchor": "MX311226_R4",
@@ -61,116 +61,26 @@
   ],
   "drivers": [
     {
-      "name": "Luke Dunne",
-      "qualification_rank": 6,
-      "total": 24,
-      "drives_remaining": 6,
-      "trotify": {
-        "probability_pct": 10.805,
-        "fair_odds_100": 9.254974548819991,
-        "market_odds_125": 7.403979639055993,
-        "eliminated": false
-      },
-      "hra": {
-        "probability_pct": 20.401,
-        "fair_odds_100": 4.901720503896868,
-        "market_odds_125": 3.9213764031174945,
-        "eliminated": false
-      },
-      "dc": {
-        "probability_pct": 25.123,
-        "fair_odds_100": 3.980416351550372,
-        "market_odds_125": 3.1843330812402977,
-        "eliminated": false
-      },
-      "races": [
-        {
-          "race": 1,
-          "anchor": "MX311226_R1",
-          "horse": "MONARO DEAN NZ",
-          "horse_no": 6,
-          "status": "complete",
-          "points": 17
-        },
-        {
-          "race": 2,
-          "anchor": "MX311226_R2",
-          "horse": "DIVINE TILLY",
-          "horse_no": 6,
-          "status": "complete",
-          "points": 7
-        },
-        {
-          "race": 3,
-          "anchor": "MX311226_R3",
-          "horse": "NEDZA THRILLER",
-          "horse_no": 2,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 4,
-          "anchor": "MX311226_R4",
-          "horse": "GOODTIME MAE",
-          "horse_no": 4,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 5,
-          "anchor": "MX311226_R5",
-          "horse": "ROSBERG NZ",
-          "horse_no": 1,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 6,
-          "anchor": "MX311226_R6",
-          "horse": "ROADMASTER",
-          "horse_no": 11,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 7,
-          "anchor": "MX311226_R7",
-          "horse": "MASON JOLIE",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 8,
-          "anchor": "MX311226_R8",
-          "horse": "BEAU BECA",
-          "horse_no": 2,
-          "status": "upcoming",
-          "points": null
-        }
-      ]
-    },
-    {
       "name": "Tasmyn Potter",
       "qualification_rank": 3,
-      "total": 21,
-      "drives_remaining": 5,
+      "total": 28,
+      "drives_remaining": 4,
       "trotify": {
-        "probability_pct": 2.59,
-        "fair_odds_100": 38.61003861003861,
-        "market_odds_125": 30.888030888030887,
+        "probability_pct": 4.652,
+        "fair_odds_100": 21.496130696474633,
+        "market_odds_125": 17.196904557179707,
         "eliminated": false
       },
       "hra": {
-        "probability_pct": 5.2010000000000005,
-        "fair_odds_100": 19.227071716977505,
-        "market_odds_125": 15.381657373582005,
+        "probability_pct": 3.7159999999999997,
+        "fair_odds_100": 26.91065662002153,
+        "market_odds_125": 21.528525296017225,
         "eliminated": false
       },
       "dc": {
-        "probability_pct": 7.127,
-        "fair_odds_100": 14.031149151115477,
-        "market_odds_125": 11.224919320892381,
+        "probability_pct": 10.563,
+        "fair_odds_100": 9.467007478935908,
+        "market_odds_125": 7.573605983148727,
         "eliminated": false
       },
       "races": [
@@ -195,8 +105,8 @@
           "anchor": "MX311226_R3",
           "horse": "COURAGES LAW",
           "horse_no": 1,
-          "status": "upcoming",
-          "points": null
+          "status": "complete",
+          "points": 7
         },
         {
           "race": 4,
@@ -241,116 +151,26 @@
       ]
     },
     {
-      "name": "Hannah Lewis",
-      "qualification_rank": 9,
-      "total": 19,
-      "drives_remaining": 6,
-      "trotify": {
-        "probability_pct": 75.603,
-        "fair_odds_100": 1.3226988347023267,
-        "market_odds_125": 1.0581590677618613,
-        "eliminated": false
-      },
-      "hra": {
-        "probability_pct": 34.266000000000005,
-        "fair_odds_100": 2.9183447148777213,
-        "market_odds_125": 2.334675771902177,
-        "eliminated": false
-      },
-      "dc": {
-        "probability_pct": 38.711,
-        "fair_odds_100": 2.5832450724600244,
-        "market_odds_125": 2.0665960579680194,
-        "eliminated": false
-      },
-      "races": [
-        {
-          "race": 1,
-          "anchor": "MX311226_R1",
-          "horse": "DOSSIER",
-          "horse_no": 7,
-          "status": "complete",
-          "points": 2
-        },
-        {
-          "race": 2,
-          "anchor": "MX311226_R2",
-          "horse": "GOZO MAJOR",
-          "horse_no": 1,
-          "status": "complete",
-          "points": 17
-        },
-        {
-          "race": 3,
-          "anchor": "MX311226_R3",
-          "horse": "SAMBEZIA",
-          "horse_no": 7,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 4,
-          "anchor": "MX311226_R4",
-          "horse": "MIDNITE DESIRE",
-          "horse_no": 3,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 5,
-          "anchor": "MX311226_R5",
-          "horse": "KINGS GALLERY",
-          "horse_no": 2,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 6,
-          "anchor": "MX311226_R6",
-          "horse": "ZENARIO",
-          "horse_no": 9,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 7,
-          "anchor": "MX311226_R7",
-          "horse": "ANGELS WATCHING",
-          "horse_no": 6,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 8,
-          "anchor": "MX311226_R8",
-          "horse": "MATRIARCH DAISY",
-          "horse_no": 1,
-          "status": "upcoming",
-          "points": null
-        }
-      ]
-    },
-    {
       "name": "Tristan Larsen",
       "qualification_rank": 10,
-      "total": 19,
-      "drives_remaining": 6,
+      "total": 28,
+      "drives_remaining": 5,
       "trotify": {
-        "probability_pct": 2.273,
-        "fair_odds_100": 43.994720633523976,
-        "market_odds_125": 35.19577650681918,
+        "probability_pct": 6.471,
+        "fair_odds_100": 15.453562046051614,
+        "market_odds_125": 12.362849636841291,
         "eliminated": false
       },
       "hra": {
-        "probability_pct": 6.659,
-        "fair_odds_100": 15.017269860339391,
-        "market_odds_125": 12.013815888271512,
+        "probability_pct": 11.956999999999999,
+        "fair_odds_100": 8.363301831563101,
+        "market_odds_125": 6.690641465250481,
         "eliminated": false
       },
       "dc": {
-        "probability_pct": 8.312999999999999,
-        "fair_odds_100": 12.029351617947793,
-        "market_odds_125": 9.623481294358234,
+        "probability_pct": 13.136000000000001,
+        "fair_odds_100": 7.612667478684531,
+        "market_odds_125": 6.090133982947625,
         "eliminated": false
       },
       "races": [
@@ -375,8 +195,8 @@
           "anchor": "MX311226_R3",
           "horse": "WHATS THE TEA",
           "horse_no": 3,
-          "status": "upcoming",
-          "points": null
+          "status": "complete",
+          "points": 9
         },
         {
           "race": 4,
@@ -423,24 +243,24 @@
     {
       "name": "Taylor Youl",
       "qualification_rank": 7,
-      "total": 10,
-      "drives_remaining": 6,
+      "total": 27,
+      "drives_remaining": 5,
       "trotify": {
-        "probability_pct": 3.341,
-        "fair_odds_100": 29.931158335827593,
-        "market_odds_125": 23.944926668662074,
+        "probability_pct": 25.283,
+        "fair_odds_100": 3.95522683225883,
+        "market_odds_125": 3.164181465807064,
         "eliminated": false
       },
       "hra": {
-        "probability_pct": 13.950000000000001,
-        "fair_odds_100": 7.168458781362006,
-        "market_odds_125": 5.734767025089605,
+        "probability_pct": 45.573,
+        "fair_odds_100": 2.1942817018848877,
+        "market_odds_125": 1.75542536150791,
         "eliminated": false
       },
       "dc": {
-        "probability_pct": 8.076,
-        "fair_odds_100": 12.382367508667658,
-        "market_odds_125": 9.905894006934126,
+        "probability_pct": 36.902,
+        "fair_odds_100": 2.7098802232941304,
+        "market_odds_125": 2.1679041786353044,
         "eliminated": false
       },
       "races": [
@@ -465,8 +285,8 @@
           "anchor": "MX311226_R3",
           "horse": "HAPPY ESCAPE",
           "horse_no": 11,
-          "status": "upcoming",
-          "points": null
+          "status": "complete",
+          "points": 17
         },
         {
           "race": 4,
@@ -511,26 +331,296 @@
       ]
     },
     {
-      "name": "Liam Older",
-      "qualification_rank": 2,
-      "total": 10,
-      "drives_remaining": 6,
+      "name": "Luke Dunne",
+      "qualification_rank": 6,
+      "total": 26,
+      "drives_remaining": 5,
       "trotify": {
-        "probability_pct": 0.477,
-        "fair_odds_100": 209.64360587002096,
-        "market_odds_125": 167.71488469601678,
+        "probability_pct": 8.026,
+        "fair_odds_100": 12.4595066035385,
+        "market_odds_125": 9.9676052828308,
         "eliminated": false
       },
       "hra": {
-        "probability_pct": 0.9339999999999999,
-        "fair_odds_100": 107.06638115631692,
-        "market_odds_125": 85.65310492505354,
+        "probability_pct": 13.109000000000002,
+        "fair_odds_100": 7.628346937218704,
+        "market_odds_125": 6.102677549774963,
         "eliminated": false
       },
       "dc": {
-        "probability_pct": 1.568,
-        "fair_odds_100": 63.775510204081634,
-        "market_odds_125": 51.02040816326531,
+        "probability_pct": 13.578000000000001,
+        "fair_odds_100": 7.364854912358226,
+        "market_odds_125": 5.89188392988658,
+        "eliminated": false
+      },
+      "races": [
+        {
+          "race": 1,
+          "anchor": "MX311226_R1",
+          "horse": "MONARO DEAN NZ",
+          "horse_no": 6,
+          "status": "complete",
+          "points": 17
+        },
+        {
+          "race": 2,
+          "anchor": "MX311226_R2",
+          "horse": "DIVINE TILLY",
+          "horse_no": 6,
+          "status": "complete",
+          "points": 7
+        },
+        {
+          "race": 3,
+          "anchor": "MX311226_R3",
+          "horse": "NEDZA THRILLER",
+          "horse_no": 2,
+          "status": "complete",
+          "points": 2
+        },
+        {
+          "race": 4,
+          "anchor": "MX311226_R4",
+          "horse": "GOODTIME MAE",
+          "horse_no": 4,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 5,
+          "anchor": "MX311226_R5",
+          "horse": "ROSBERG NZ",
+          "horse_no": 1,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 6,
+          "anchor": "MX311226_R6",
+          "horse": "ROADMASTER",
+          "horse_no": 11,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 7,
+          "anchor": "MX311226_R7",
+          "horse": "MASON JOLIE",
+          "horse_no": 10,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 8,
+          "anchor": "MX311226_R8",
+          "horse": "BEAU BECA",
+          "horse_no": 2,
+          "status": "upcoming",
+          "points": null
+        }
+      ]
+    },
+    {
+      "name": "Hannah Lewis",
+      "qualification_rank": 9,
+      "total": 20,
+      "drives_remaining": 5,
+      "trotify": {
+        "probability_pct": 49.883,
+        "fair_odds_100": 2.004690976885913,
+        "market_odds_125": 1.6037527815087305,
+        "eliminated": false
+      },
+      "hra": {
+        "probability_pct": 15.21,
+        "fair_odds_100": 6.574621959237343,
+        "market_odds_125": 5.259697567389875,
+        "eliminated": false
+      },
+      "dc": {
+        "probability_pct": 12.797,
+        "fair_odds_100": 7.814331483941549,
+        "market_odds_125": 6.251465187153239,
+        "eliminated": false
+      },
+      "races": [
+        {
+          "race": 1,
+          "anchor": "MX311226_R1",
+          "horse": "DOSSIER",
+          "horse_no": 7,
+          "status": "complete",
+          "points": 2
+        },
+        {
+          "race": 2,
+          "anchor": "MX311226_R2",
+          "horse": "GOZO MAJOR",
+          "horse_no": 1,
+          "status": "complete",
+          "points": 17
+        },
+        {
+          "race": 3,
+          "anchor": "MX311226_R3",
+          "horse": "SAMBEZIA",
+          "horse_no": 7,
+          "status": "complete",
+          "points": 1
+        },
+        {
+          "race": 4,
+          "anchor": "MX311226_R4",
+          "horse": "MIDNITE DESIRE",
+          "horse_no": 3,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 5,
+          "anchor": "MX311226_R5",
+          "horse": "KINGS GALLERY",
+          "horse_no": 2,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 6,
+          "anchor": "MX311226_R6",
+          "horse": "ZENARIO",
+          "horse_no": 9,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 7,
+          "anchor": "MX311226_R7",
+          "horse": "ANGELS WATCHING",
+          "horse_no": 6,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 8,
+          "anchor": "MX311226_R8",
+          "horse": "MATRIARCH DAISY",
+          "horse_no": 1,
+          "status": "upcoming",
+          "points": null
+        }
+      ]
+    },
+    {
+      "name": "Jordan Leedham",
+      "qualification_rank": 4,
+      "total": 17,
+      "drives_remaining": 5,
+      "trotify": {
+        "probability_pct": 2.63,
+        "fair_odds_100": 38.02281368821293,
+        "market_odds_125": 30.418250950570343,
+        "eliminated": false
+      },
+      "hra": {
+        "probability_pct": 1.965,
+        "fair_odds_100": 50.89058524173028,
+        "market_odds_125": 40.712468193384225,
+        "eliminated": false
+      },
+      "dc": {
+        "probability_pct": 4.997,
+        "fair_odds_100": 20.012007204322593,
+        "market_odds_125": 16.009605763458076,
+        "eliminated": false
+      },
+      "races": [
+        {
+          "race": 1,
+          "anchor": "MX311226_R1",
+          "horse": "BANOS",
+          "horse_no": 5,
+          "status": "complete",
+          "points": 1
+        },
+        {
+          "race": 2,
+          "anchor": "MX311226_R2",
+          "horse": "ARE WEASLEY",
+          "horse_no": 8,
+          "status": "complete",
+          "points": 4
+        },
+        {
+          "race": 3,
+          "anchor": "MX311226_R3",
+          "horse": "LIFE ON THE HILL",
+          "horse_no": 9,
+          "status": "complete",
+          "points": 12
+        },
+        {
+          "race": 4,
+          "anchor": "MX311226_R4",
+          "horse": "ENABLE ME NZ",
+          "horse_no": 8,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 5,
+          "anchor": "MX311226_R5",
+          "horse": "SPEEDY HEALEY",
+          "horse_no": 10,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 6,
+          "anchor": "MX311226_R6",
+          "horse": "EMILY VINCENT",
+          "horse_no": 1,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 7,
+          "anchor": "MX311226_R7",
+          "horse": "INSIDER TRADING",
+          "horse_no": 4,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 8,
+          "anchor": "MX311226_R8",
+          "horse": "I SEA RED",
+          "horse_no": 8,
+          "status": "upcoming",
+          "points": null
+        }
+      ]
+    },
+    {
+      "name": "Liam Older",
+      "qualification_rank": 2,
+      "total": 14,
+      "drives_remaining": 5,
+      "trotify": {
+        "probability_pct": 0.48900000000000005,
+        "fair_odds_100": 204.49897750511246,
+        "market_odds_125": 163.59918200408998,
+        "eliminated": false
+      },
+      "hra": {
+        "probability_pct": 0.305,
+        "fair_odds_100": 327.86885245901635,
+        "market_odds_125": 262.2950819672131,
+        "eliminated": false
+      },
+      "dc": {
+        "probability_pct": 1.054,
+        "fair_odds_100": 94.87666034155598,
+        "market_odds_125": 75.90132827324479,
         "eliminated": false
       },
       "races": [
@@ -555,8 +645,8 @@
           "anchor": "MX311226_R3",
           "horse": "ALDEBARAN JAZMINE",
           "horse_no": 8,
-          "status": "upcoming",
-          "points": null
+          "status": "complete",
+          "points": 4
         },
         {
           "race": 4,
@@ -601,116 +691,26 @@
       ]
     },
     {
-      "name": "Ryan Sanderson",
-      "qualification_rank": 5,
-      "total": 10,
-      "drives_remaining": 6,
-      "trotify": {
-        "probability_pct": 3.299,
-        "fair_odds_100": 30.31221582297666,
-        "market_odds_125": 24.24977265838133,
-        "eliminated": false
-      },
-      "hra": {
-        "probability_pct": 9.325999999999999,
-        "fair_odds_100": 10.72271070126528,
-        "market_odds_125": 8.578168561012223,
-        "eliminated": false
-      },
-      "dc": {
-        "probability_pct": 3.702,
-        "fair_odds_100": 27.012425715829284,
-        "market_odds_125": 21.609940572663426,
-        "eliminated": false
-      },
-      "races": [
-        {
-          "race": 1,
-          "anchor": "MX311226_R1",
-          "horse": "ABBIE",
-          "horse_no": 3,
-          "status": "complete",
-          "points": 5
-        },
-        {
-          "race": 2,
-          "anchor": "MX311226_R2",
-          "horse": "ANAKIN",
-          "horse_no": 10,
-          "status": "complete",
-          "points": 5
-        },
-        {
-          "race": 3,
-          "anchor": "MX311226_R3",
-          "horse": "FIRST IN FLIGHT",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 4,
-          "anchor": "MX311226_R4",
-          "horse": "TOMMYS LOOKOUT",
-          "horse_no": 6,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 5,
-          "anchor": "MX311226_R5",
-          "horse": "BAYSTYLE",
-          "horse_no": 8,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 6,
-          "anchor": "MX311226_R6",
-          "horse": "NEW YORKER",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 7,
-          "anchor": "MX311226_R7",
-          "horse": "MAJOR DRAMA",
-          "horse_no": 8,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 8,
-          "anchor": "MX311226_R8",
-          "horse": "METRO MEMORY",
-          "horse_no": 9,
-          "status": "upcoming",
-          "points": null
-        }
-      ]
-    },
-    {
       "name": "Connor Clarke",
       "qualification_rank": 8,
-      "total": 8,
-      "drives_remaining": 6,
+      "total": 13,
+      "drives_remaining": 5,
       "trotify": {
-        "probability_pct": 0.264,
-        "fair_odds_100": 378.7878787878788,
-        "market_odds_125": 303.03030303030306,
+        "probability_pct": 0.251,
+        "fair_odds_100": 398.40637450199205,
+        "market_odds_125": 318.7250996015936,
         "eliminated": false
       },
       "hra": {
-        "probability_pct": 0.724,
-        "fair_odds_100": 138.12154696132598,
-        "market_odds_125": 110.49723756906079,
+        "probability_pct": 0.348,
+        "fair_odds_100": 287.35632183908046,
+        "market_odds_125": 229.88505747126436,
         "eliminated": false
       },
       "dc": {
-        "probability_pct": 2.225,
-        "fair_odds_100": 44.943820224719104,
-        "market_odds_125": 35.95505617977528,
+        "probability_pct": 2.174,
+        "fair_odds_100": 45.998160073597056,
+        "market_odds_125": 36.79852805887764,
         "eliminated": false
       },
       "races": [
@@ -735,8 +735,8 @@
           "anchor": "MX311226_R3",
           "horse": "DREAMS OF LOVE",
           "horse_no": 5,
-          "status": "upcoming",
-          "points": null
+          "status": "complete",
+          "points": 5
         },
         {
           "race": 4,
@@ -781,26 +781,116 @@
       ]
     },
     {
-      "name": "Ewa Justice",
-      "qualification_rank": 1,
-      "total": 6,
-      "drives_remaining": 6,
+      "name": "Ryan Sanderson",
+      "qualification_rank": 5,
+      "total": 13,
+      "drives_remaining": 5,
       "trotify": {
-        "probability_pct": 0.42,
-        "fair_odds_100": 238.0952380952381,
-        "market_odds_125": 190.47619047619048,
+        "probability_pct": 1.687,
+        "fair_odds_100": 59.27682276229994,
+        "market_odds_125": 47.421458209839955,
         "eliminated": false
       },
       "hra": {
-        "probability_pct": 7.417,
-        "fair_odds_100": 13.48254011055683,
-        "market_odds_125": 10.786032088445463,
+        "probability_pct": 3.9219999999999997,
+        "fair_odds_100": 25.497195308516066,
+        "market_odds_125": 20.397756246812854,
         "eliminated": false
       },
       "dc": {
-        "probability_pct": 3.504,
-        "fair_odds_100": 28.538812785388128,
-        "market_odds_125": 22.831050228310502,
+        "probability_pct": 2.2560000000000002,
+        "fair_odds_100": 44.326241134751776,
+        "market_odds_125": 35.46099290780142,
+        "eliminated": false
+      },
+      "races": [
+        {
+          "race": 1,
+          "anchor": "MX311226_R1",
+          "horse": "ABBIE",
+          "horse_no": 3,
+          "status": "complete",
+          "points": 5
+        },
+        {
+          "race": 2,
+          "anchor": "MX311226_R2",
+          "horse": "ANAKIN",
+          "horse_no": 10,
+          "status": "complete",
+          "points": 5
+        },
+        {
+          "race": 3,
+          "anchor": "MX311226_R3",
+          "horse": "FIRST IN FLIGHT",
+          "horse_no": 10,
+          "status": "complete",
+          "points": 3
+        },
+        {
+          "race": 4,
+          "anchor": "MX311226_R4",
+          "horse": "TOMMYS LOOKOUT",
+          "horse_no": 6,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 5,
+          "anchor": "MX311226_R5",
+          "horse": "BAYSTYLE",
+          "horse_no": 8,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 6,
+          "anchor": "MX311226_R6",
+          "horse": "NEW YORKER",
+          "horse_no": 10,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 7,
+          "anchor": "MX311226_R7",
+          "horse": "MAJOR DRAMA",
+          "horse_no": 8,
+          "status": "upcoming",
+          "points": null
+        },
+        {
+          "race": 8,
+          "anchor": "MX311226_R8",
+          "horse": "METRO MEMORY",
+          "horse_no": 9,
+          "status": "upcoming",
+          "points": null
+        }
+      ]
+    },
+    {
+      "name": "Ewa Justice",
+      "qualification_rank": 1,
+      "total": 12,
+      "drives_remaining": 5,
+      "trotify": {
+        "probability_pct": 0.628,
+        "fair_odds_100": 159.23566878980893,
+        "market_odds_125": 127.38853503184714,
+        "eliminated": false
+      },
+      "hra": {
+        "probability_pct": 3.895,
+        "fair_odds_100": 25.673940949935815,
+        "market_odds_125": 20.539152759948653,
+        "eliminated": false
+      },
+      "dc": {
+        "probability_pct": 2.543,
+        "fair_odds_100": 39.32363350373574,
+        "market_odds_125": 31.458906802988594,
         "eliminated": false
       },
       "races": [
@@ -825,8 +915,8 @@
           "anchor": "MX311226_R3",
           "horse": "AT THE DISTANCE",
           "horse_no": 4,
-          "status": "upcoming",
-          "points": null
+          "status": "complete",
+          "points": 6
         },
         {
           "race": 4,
@@ -869,97 +959,7 @@
           "points": null
         }
       ]
-    },
-    {
-      "name": "Jordan Leedham",
-      "qualification_rank": 4,
-      "total": 5,
-      "drives_remaining": 6,
-      "trotify": {
-        "probability_pct": 0.928,
-        "fair_odds_100": 107.75862068965517,
-        "market_odds_125": 86.20689655172414,
-        "eliminated": false
-      },
-      "hra": {
-        "probability_pct": 1.122,
-        "fair_odds_100": 89.12655971479501,
-        "market_odds_125": 71.301247771836,
-        "eliminated": false
-      },
-      "dc": {
-        "probability_pct": 1.651,
-        "fair_odds_100": 60.56935190793458,
-        "market_odds_125": 48.45548152634767,
-        "eliminated": false
-      },
-      "races": [
-        {
-          "race": 1,
-          "anchor": "MX311226_R1",
-          "horse": "BANOS",
-          "horse_no": 5,
-          "status": "complete",
-          "points": 1
-        },
-        {
-          "race": 2,
-          "anchor": "MX311226_R2",
-          "horse": "ARE WEASLEY",
-          "horse_no": 8,
-          "status": "complete",
-          "points": 4
-        },
-        {
-          "race": 3,
-          "anchor": "MX311226_R3",
-          "horse": "LIFE ON THE HILL",
-          "horse_no": 9,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 4,
-          "anchor": "MX311226_R4",
-          "horse": "ENABLE ME NZ",
-          "horse_no": 8,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 5,
-          "anchor": "MX311226_R5",
-          "horse": "SPEEDY HEALEY",
-          "horse_no": 10,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 6,
-          "anchor": "MX311226_R6",
-          "horse": "EMILY VINCENT",
-          "horse_no": 1,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 7,
-          "anchor": "MX311226_R7",
-          "horse": "INSIDER TRADING",
-          "horse_no": 4,
-          "status": "upcoming",
-          "points": null
-        },
-        {
-          "race": 8,
-          "anchor": "MX311226_R8",
-          "horse": "I SEA RED",
-          "horse_no": 8,
-          "status": "upcoming",
-          "points": null
-        }
-      ]
     }
   ],
-  "generated": "2026-12-31T19:32:54+11:00"
+  "generated": "2026-12-31T20:02:55+11:00"
 }
