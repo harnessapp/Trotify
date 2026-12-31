@@ -4863,5 +4863,58 @@
         "name_pattern": "G _ _ H _ M    D W _ _ _"
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "puzzle_number": 92,
+    "type": "TRAINER",
+    "answer": "Colin Reeves",
+    "stats": {
+      "recent_starts": 129,
+      "recent_wins": 11,
+      "horses": 10
+    },
+    "clues": [
+      {
+        "clue_number": 1,
+        "text": "My stable has had 129 race starts in the past 12 months.",
+        "difficulty": 15,
+        "source": "recent_starts",
+        "revealed_letters": 1,
+        "name_pattern": "C _ _ _ _    _ _ _ _ _ _"
+      },
+      {
+        "clue_number": 2,
+        "text": "I've trained 11 winners in the past 12 months.",
+        "difficulty": 40,
+        "source": "recent_wins",
+        "revealed_letters": 2,
+        "name_pattern": "C _ _ _ _    R _ _ _ _ _"
+      },
+      {
+        "clue_number": 3,
+        "text": "The track where I've had the most runners in the past 12 months is Pinjarra.",
+        "difficulty": 55,
+        "source": "favourite_venue",
+        "revealed_letters": 3,
+        "name_pattern": "C _ _ _ N    R _ _ _ _ _"
+      },
+      {
+        "clue_number": 4,
+        "text": "The driver used most often by my stable recently is Lauren Harper.",
+        "difficulty": 70,
+        "source": "favourite_driver",
+        "revealed_letters": 4,
+        "name_pattern": "C _ _ _ N    R _ E _ _ _"
+      },
+      {
+        "clue_number": 5,
+        "text": "My first name is Colin. ",
+        "difficulty": 95,
+        "source": "first_name",
+        "revealed_letters": 5,
+        "name_pattern": "C _ _ I N    R _ E _ _ _"
+      }
+    ]
   }
 ]

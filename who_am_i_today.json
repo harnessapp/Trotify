@@ -1,55 +1,53 @@
 {
-  "date": "2026-12-31",
-  "puzzle_number": 91,
-  "type": "DRIVER",
-  "answer": "Graham Dwyer",
+  "date": "2027-01-01",
+  "puzzle_number": 92,
+  "type": "TRAINER",
+  "answer": "Colin Reeves",
   "stats": {
-    "career_starts": 195,
-    "career_wins": 14,
-    "recent_starts": 116,
-    "recent_wins": 12,
-    "recent_places": 38
+    "recent_starts": 129,
+    "recent_wins": 11,
+    "horses": 10
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "In the past 12 months, I've had 116 drives.",
+      "text": "My stable has had 129 race starts in the past 12 months.",
       "difficulty": 15,
       "source": "recent_starts",
       "revealed_letters": 1,
-      "name_pattern": "G _ _ _ _ _    _ _ _ _ _"
+      "name_pattern": "C _ _ _ _    _ _ _ _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "The track I've driven at most in the past 12 months is Redcliffe.",
+      "text": "I've trained 11 winners in the past 12 months.",
       "difficulty": 40,
-      "source": "favourite_venue",
+      "source": "recent_wins",
       "revealed_letters": 2,
-      "name_pattern": "G _ _ _ _ _    D _ _ _ _"
+      "name_pattern": "C _ _ _ _    R _ _ _ _ _"
     },
     {
       "clue_number": 3,
-      "text": "My win strike rate over the past 12 months is about 10%.",
-      "difficulty": 50,
-      "source": "win_pct",
+      "text": "The track where I've had the most runners in the past 12 months is Pinjarra.",
+      "difficulty": 55,
+      "source": "favourite_venue",
       "revealed_letters": 3,
-      "name_pattern": "G _ _ _ _ M    D _ _ _ _"
+      "name_pattern": "C _ _ _ N    R _ _ _ _ _"
     },
     {
       "clue_number": 4,
-      "text": "One of my most recent winners was Mista Wicked at Redcliffe.",
-      "difficulty": 75,
-      "source": "recent_winner",
+      "text": "The driver used most often by my stable recently is Lauren Harper.",
+      "difficulty": 70,
+      "source": "favourite_driver",
       "revealed_letters": 4,
-      "name_pattern": "G _ _ _ _ M    D W _ _ _"
+      "name_pattern": "C _ _ _ N    R _ E _ _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Graham. ",
+      "text": "My first name is Colin. ",
       "difficulty": 95,
       "source": "first_name",
       "revealed_letters": 5,
-      "name_pattern": "G _ _ H _ M    D W _ _ _"
+      "name_pattern": "C _ _ I N    R _ E _ _ _"
     }
   ]
 }
