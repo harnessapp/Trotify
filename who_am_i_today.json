@@ -1,53 +1,53 @@
 {
-  "date": "2027-01-01",
-  "puzzle_number": 92,
-  "type": "TRAINER",
-  "answer": "Colin Reeves",
+  "date": "2027-01-02",
+  "puzzle_number": 93,
+  "type": "HORSE",
+  "answer": "Brooklyns Gem",
   "stats": {
-    "recent_starts": 129,
-    "recent_wins": 11,
-    "horses": 10
+    "starts": 18,
+    "wins": 2,
+    "places": 3
   },
   "clues": [
     {
       "clue_number": 1,
-      "text": "My stable has had 129 race starts in the past 12 months.",
+      "text": "I've had 18 race starts.",
       "difficulty": 15,
-      "source": "recent_starts",
+      "source": "career_starts",
       "revealed_letters": 1,
-      "name_pattern": "C _ _ _ _    _ _ _ _ _ _"
+      "name_pattern": "B _ _ _ _ _ _ _ _    _ _ _"
     },
     {
       "clue_number": 2,
-      "text": "I've trained 11 winners in the past 12 months.",
-      "difficulty": 40,
-      "source": "recent_wins",
+      "text": "All of my recorded starts have been in New South Wales.",
+      "difficulty": 35,
+      "source": "state",
       "revealed_letters": 2,
-      "name_pattern": "C _ _ _ _    R _ _ _ _ _"
+      "name_pattern": "B _ _ _ _ _ _ _ _    G _ _"
     },
     {
       "clue_number": 3,
-      "text": "The track where I've had the most runners in the past 12 months is Pinjarra.",
+      "text": "I've won at tracks including Goulburn, Canberra.",
       "difficulty": 55,
-      "source": "favourite_venue",
+      "source": "winning_tracks",
       "revealed_letters": 3,
-      "name_pattern": "C _ _ _ N    R _ _ _ _ _"
+      "name_pattern": "B _ _ _ _ _ Y _ _    G _ _"
     },
     {
       "clue_number": 4,
-      "text": "The driver used most often by my stable recently is Lauren Harper.",
-      "difficulty": 70,
-      "source": "favourite_driver",
+      "text": "I'm currently associated most often with trainer Steven Lee.",
+      "difficulty": 75,
+      "source": "trainer",
       "revealed_letters": 4,
-      "name_pattern": "C _ _ _ N    R _ E _ _ _"
+      "name_pattern": "B _ _ _ _ _ Y _ S    G _ _"
     },
     {
       "clue_number": 5,
-      "text": "My first name is Colin. ",
+      "text": "My most recent start was at Menangle on 15 December 2026, where I finished 8th for trainer Steven Lee and driver George Lee.",
       "difficulty": 95,
-      "source": "first_name",
-      "revealed_letters": 5,
-      "name_pattern": "C _ _ I N    R _ E _ _ _"
+      "source": "last_start",
+      "revealed_letters": 6,
+      "name_pattern": "B _ _ O _ _ Y _ S    G E _"
     }
   ]
 }
